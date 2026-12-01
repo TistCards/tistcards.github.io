@@ -1,0 +1,886 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><title>TistCards Tienda</title>
+<meta name="description" content="TistCards: booster boxes japonesas de Pokémon y One Piece y cartas sueltas (singles) en Capital Federal.">
+<link rel="icon" href="logo.webp" type="image/webp">
+<meta property="og:title" content="TistCards Tienda">
+<meta property="og:description" content="Booster boxes japonesas de Pokémon y One Piece y singles en CABA.">
+<meta property="og:image" content="logo.webp">
+</head><body>
+<link rel="stylesheet" href="singles.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Bitter:wght@400;600;700;800&display=swap">
+<style>
+/* Layout: a pirate shop ledger. Parchment page, each product framed like the Instagram price posts, compass rose as the recurring mark. */
+:root{
+  color-scheme: light;
+  --paper:#f1e4cc;
+  --paper-2:#e8d6b6;
+  --paper-3:#f7eedd;
+  --ink:#1a1412;
+  --ink-soft:#5a4a3f;
+  --red:#9b1c1c;
+  --red-deep:#6e1010;
+  --gold:#e6b24a;
+  --night:#140d0c;
+  --ok:#2f6b3a;
+  --display:"Alfa Slab One", "Rockwell", "Georgia", serif;
+  --body:"Bitter", "Georgia", "Times New Roman", serif;
+}
+*{box-sizing:border-box}
+html{background:var(--paper)}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--body);
+  font-size:16px;
+  line-height:1.55;
+  background-image:
+    radial-gradient(ellipse at 20% 0%, rgba(255,255,255,.45), transparent 55%),
+    radial-gradient(ellipse at 100% 100%, rgba(155,28,28,.06), transparent 50%);
+}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+h1,h2,h3{text-wrap:balance;margin:0}
+a{color:var(--red)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:4px}
+
+/* ---------- hero (dark, like the black/red IG posts) ---------- */
+.hero{
+  background:
+    radial-gradient(ellipse at 50% 120%, rgba(155,28,28,.55), transparent 60%),
+    radial-gradient(ellipse at 50% -20%, rgba(230,178,74,.12), transparent 55%),
+    var(--night);
+  color:var(--paper-3);
+  margin-top:calc(-1 * env(safe-area-inset-top, 0px));
+  padding-top:calc(env(safe-area-inset-top, 0px) + 2.25rem);
+  padding-bottom:2.5rem;
+  border-bottom:4px solid var(--red);
+}
+.hero-inner{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center}
+.logo{width:150px;height:150px;object-fit:contain;display:block;filter:drop-shadow(0 12px 22px rgba(0,0,0,.5))}
+.eyebrow{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:700}
+.hero h1{font-family:var(--display);font-weight:400;font-size:clamp(2.4rem,6vw,3.6rem);line-height:1;margin:.3rem 0 .6rem;letter-spacing:.01em}
+.hero h1 .t{color:#d94b3b}
+.hero p{margin:0;max-width:52ch;color:#e9dcc6}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tag{border:1px solid rgba(230,178,74,.5);color:var(--gold);padding:3px 11px;border-radius:999px;font-size:.82rem;font-weight:600}
+.ig{display:inline-flex;align-items:center;gap:8px;margin-top:18px;background:var(--red);color:#fff;text-decoration:none;font-weight:700;padding:10px 18px;border-radius:999px;box-shadow:0 2px 0 var(--red-deep)}
+.ig:hover{background:#b02424}
+
+/* ---------- stock notice ---------- */
+.notice{
+  margin:-22px auto 0;position:relative;
+  background:var(--paper-3);border:2px solid var(--ink);
+  box-shadow:5px 5px 0 var(--red);
+  padding:16px 20px;display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;
+  max-width:860px;
+}
+.notice svg{width:46px;height:46px;flex:none}
+.notice strong{display:block;font-size:1.05rem}
+.notice span{color:var(--ink-soft);font-size:.95rem}
+
+/* ---------- divider (ornament from the posts) ---------- */
+.rule{display:flex;align-items:center;gap:12px;margin:46px 0 22px}
+.rule::before,.rule::after{content:"";flex:1;height:2px;background:linear-gradient(90deg,transparent,var(--ink) 15%,var(--ink) 85%,transparent)}
+.rule h2{font-family:var(--display);font-weight:400;color:var(--red);font-size:clamp(1.5rem,4vw,2rem);text-align:center;padding:0 4px}
+
+/* ---------- Black Friday offers ---------- */
+.bf-head{text-align:center;margin:46px 0 22px}
+.bf-head .kicker{display:inline-block;background:var(--night);color:var(--gold);font-weight:800;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;padding:4px 14px;border-radius:999px}
+.bf-head h2{font-family:var(--display);font-weight:400;color:var(--red);font-size:clamp(1.8rem,5vw,2.6rem);line-height:1.05;margin-top:10px}
+.bf-head p{margin:6px auto 0;color:var(--ink-soft);max-width:48ch}
+.offers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px}
+.offer{
+  position:relative;min-width:0;
+  background:
+    radial-gradient(ellipse at 50% 115%, rgba(155,28,28,.6), transparent 60%),
+    radial-gradient(ellipse at 50% -10%, rgba(230,178,74,.16), transparent 55%),
+    var(--night);
+  color:var(--paper-3);
+  border:2px solid var(--night);
+  outline:2px solid var(--gold);outline-offset:-10px;
+  padding:30px 26px 24px;display:flex;flex-direction:column;gap:14px;
+}
+.offer::before,.offer::after{content:"";position:absolute;width:10px;height:10px;background:var(--gold);transform:rotate(45deg);left:calc(50% - 5px);top:-6px}
+.offer::after{top:auto;bottom:-6px}
+.bf-badge{
+  align-self:flex-start;background:var(--gold);color:var(--night);
+  font-family:var(--display);font-weight:400;font-size:.95rem;letter-spacing:.06em;
+  padding:4px 12px;transform:rotate(-2deg);box-shadow:3px 3px 0 var(--red);
+}
+.off{position:absolute;top:22px;right:22px;width:72px;height:72px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;text-align:center;font-family:var(--display);font-size:1.3rem;line-height:.95;box-shadow:0 0 0 3px var(--night),0 0 0 5px var(--gold);transform:rotate(8deg)}
+.off small{display:block;font-family:var(--body);font-weight:800;font-size:.62rem;letter-spacing:.1em}
+.offer h3{font-family:var(--display);font-weight:400;font-size:clamp(1.35rem,3.4vw,1.7rem);line-height:1.1;color:#fff;padding-right:80px}
+.offer .sub{margin:-6px 0 0;color:#e9dcc6;font-size:.95rem}
+.offer-shot{display:flex;justify-content:center;align-items:center;gap:4%;height:240px;padding:4px}
+.offer-shot img{max-height:100%;max-width:100%;object-fit:contain;filter:drop-shadow(0 10px 18px rgba(0,0,0,.55));min-width:0}
+.offer-shot.duo img{max-width:48%}
+.offer-shot .plus{font-family:var(--display);color:var(--gold);font-size:2rem;align-self:center;flex:none}
+.offer-price{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;border-top:2px solid rgba(230,178,74,.5);padding-top:12px}
+.offer-price .now{font-family:var(--display);color:var(--gold);font-size:clamp(2.2rem,6vw,2.8rem);line-height:1;font-variant-numeric:tabular-nums}
+.offer-price s{color:#bba98f;font-weight:700;font-size:1.1rem;font-variant-numeric:tabular-nums;text-decoration-color:#d94b3b;text-decoration-thickness:2px}
+.offer-price .save{flex-basis:100%;font-size:.88rem;font-weight:700;color:#f0c66b}
+.offer .cta{background:var(--gold);color:var(--night);box-shadow:0 3px 0 #a87a1f}
+.offer .cta:hover{background:#f0c26a}
+
+/* ---------- filters ---------- */
+.filters{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:26px}
+.chip{
+  font:inherit;font-weight:700;font-size:.95rem;cursor:pointer;
+  background:transparent;color:var(--ink);border:2px solid var(--ink);
+  padding:7px 16px;border-radius:999px;display:inline-flex;gap:8px;align-items:center;
+}
+.chip .n{font-variant-numeric:tabular-nums;background:var(--paper-2);border-radius:999px;padding:0 8px;font-size:.8rem}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper-3)}
+.chip[aria-pressed="true"] .n{background:var(--red);color:#fff}
+
+/* ---------- product cards (the IG price post, as a card) ---------- */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:28px}
+.card{
+  position:relative;background:var(--paper);
+  border:2px solid var(--ink);
+  outline:2px solid var(--red);outline-offset:-10px;
+  padding:26px 24px 20px;display:flex;flex-direction:column;gap:12px;min-width:0;
+  transition:transform .2s ease, box-shadow .2s ease;
+}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgba(60,20,10,.18)}
+.card::before,.card::after{ /* corner diamonds */
+  content:"";position:absolute;width:10px;height:10px;background:var(--ink);transform:rotate(45deg);top:-6px;
+}
+.card::before{left:calc(50% - 5px)}
+.card::after{top:auto;bottom:-6px;left:calc(50% - 5px)}
+.card-head{display:grid;grid-template-columns:58px 1fr;gap:12px;align-items:start}
+.card-head img{width:58px;height:58px;object-fit:contain}
+.card h3{font-family:var(--body);font-weight:800;font-size:1.12rem;line-height:1.25}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.pill{font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:2px 8px;border-radius:3px;border:1.5px solid currentColor}
+.pill.lang{color:var(--ink-soft)}
+.pill.fr{color:var(--red)}
+.pill.bf{background:var(--night);color:var(--gold);border-color:var(--night)}
+.status{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;font-weight:700;color:var(--ok)}
+.status::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.status.sold{color:var(--red-deep)}
+.status.soon{color:#8a5a00}
+.price{font-family:var(--display);font-weight:400;color:var(--red);font-size:2.4rem;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.price s{display:block;font-family:var(--body);font-size:1rem;font-weight:700;color:var(--ink-soft);margin-bottom:4px;letter-spacing:0}
+.price small{display:block;font-family:var(--body);font-size:.8rem;color:var(--ink-soft);font-weight:600;margin-top:6px;letter-spacing:0}
+.shot{background:var(--paper);position:relative;aspect-ratio:4/3;width:100%}
+.shot img{position:absolute;top:8%;left:12%;width:76%;height:84%;object-fit:contain;object-position:center}
+.shot.photo img{top:0;left:0;width:100%;height:100%;object-fit:cover;border:2px solid var(--ink)}
+.nota{margin:0;font-size:.92rem;color:var(--ink-soft);line-height:1.45}
+.card.is-sold .shot img{filter:grayscale(1);opacity:.55}
+.specs{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);padding:8px 4px}
+.spec{display:flex;align-items:center;gap:8px;font-weight:800;font-size:1.05rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+.spec span{white-space:normal}
+.spec:last-child{justify-content:flex-end}
+.spec span{font-weight:600;font-size:.78rem;color:var(--ink-soft);line-height:1.15}
+.spec svg{width:22px;height:22px;flex:none}
+.specs .rose{width:28px;height:28px}
+.cta{
+  display:flex;justify-content:center;align-items:center;gap:8px;text-decoration:none;
+  background:var(--red);color:#fff;font-weight:700;padding:11px 14px;border-radius:6px;box-shadow:0 3px 0 var(--red-deep);
+}
+.cta:hover{background:#b02424}
+.cta[aria-disabled="true"]{background:var(--ink-soft);box-shadow:none;pointer-events:none}
+
+/* coming soon card */
+.card.soon-card{background:var(--night);color:var(--paper-3);outline-color:var(--gold);justify-content:center;text-align:center;align-items:center;min-height:320px}
+.card.soon-card::before,.card.soon-card::after{background:var(--gold)}
+.soon-card h3{font-family:var(--display);font-weight:400;color:var(--gold);font-size:1.6rem;line-height:1.1}
+.soon-card p{margin:0;color:#e9dcc6;max-width:30ch}
+.soon-card .rose{width:64px;height:64px}
+.soon-card a{color:var(--gold);font-weight:700}
+
+.empty{text-align:center;border:2px dashed var(--ink-soft);padding:28px;color:var(--ink-soft);grid-column:1/-1}
+
+/* ---------- how to buy ---------- */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.step{background:var(--paper-3);border:2px solid var(--ink);padding:18px 18px 16px;min-width:0}
+.step b{font-family:var(--display);font-weight:400;color:var(--red);font-size:1.7rem;line-height:1;display:block;margin-bottom:6px}
+.step h3{font-size:1.05rem;font-weight:800;margin-bottom:4px}
+.step p{margin:0;color:var(--ink-soft);font-size:.95rem}
+
+/* ---------- pickup ---------- */
+.pickup{display:grid;grid-template-columns:1.1fr 1fr;gap:0;border:2px solid var(--ink);background:var(--paper-3)}
+.pickup > div{padding:22px;min-width:0}
+.pickup .map{background:var(--paper-2);border-right:2px solid var(--ink);position:relative;min-height:220px;padding:0}
+.pickup .map svg{width:100%;height:100%;display:block}
+.pickup h3{font-family:var(--display);font-weight:400;color:var(--red);font-size:1.55rem;line-height:1.1}
+.pickup .addr{font-weight:800;font-size:1.1rem;margin:.4rem 0 .9rem;text-transform:uppercase;letter-spacing:.04em}
+.pickup dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:.95rem}
+.pickup dt{font-weight:700;color:var(--red)}
+.pickup dd{margin:0}
+.maplink{display:inline-block;margin-top:14px;font-weight:700}
+
+/* ---------- redes y contacto ---------- */
+.topbar{display:flex;justify-content:flex-end;align-items:center;gap:10px;margin-top:-1rem;margin-bottom:.75rem}
+.topbar-l{font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-right:4px}
+.soc-ico{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--gold);background:rgba(230,178,74,.08);border:2px solid var(--gold);transition:background .15s ease, color .15s ease, border-color .15s ease}
+.soc-ico:hover{background:var(--red);border-color:var(--red);color:var(--paper-3)}
+.soc-ico svg{width:22px;height:22px}
+@media (max-width:720px){.topbar{margin-top:-.75rem;margin-bottom:1.25rem}}
+@media (prefers-reduced-motion:reduce){.soc-ico{transition:none}}
+.soc{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:center;text-decoration:none;color:var(--ink);background:var(--paper-3);border:2px solid var(--ink);padding:16px;box-shadow:4px 4px 0 var(--ink);transition:transform .15s ease, box-shadow .15s ease}
+.soc:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.soc .ico{width:52px;height:52px;border-radius:12px;display:grid;place-items:center;color:#fff}
+.soc .ico svg{width:30px;height:30px}
+.soc b{display:block;font-size:1.05rem;font-weight:800}
+.soc span{display:block;color:var(--ink-soft);font-size:.9rem;overflow-wrap:anywhere}
+.soc.wa{grid-column:1/-1;background:#e3f3e6;box-shadow:4px 4px 0 #1b7a3c;border-color:#1b7a3c}
+.soc.wa:hover{box-shadow:6px 6px 0 #1b7a3c}
+.soc.wa b{font-size:1.2rem}
+.soc.wa .num{font-family:var(--display);font-size:1.35rem;color:#1b7a3c;white-space:nowrap}
+.i-wa{background:#25d366}.i-ig{background:linear-gradient(45deg,#f9a825,#e4405f 45%,#8a3ab9)}.i-tt{background:#111}.i-yt{background:#e62117}
+.wa-btn{background:#1f9d4c;box-shadow:0 2px 0 #13652f}
+.wa-btn:hover{background:#23b257}
+.wa-btn svg,.ig svg{width:18px;height:18px}
+.wa-float{position:fixed;z-index:20;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));width:60px;height:60px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.wa-float svg{width:34px;height:34px}
+.cta-wa{display:block;text-align:center;font-size:.88rem;font-weight:700;color:#1b7a3c;margin-top:-4px}
+@media (max-width:720px){.wa-btn{margin-left:0}.hero .btns{justify-content:center}}
+@media (prefers-reduced-motion:reduce){.soc{transition:none}}
+
+/* ---------- carrito ---------- */
+[hidden]{display:none!important}
+.topbar{padding-right:66px}
+button.cta{font:inherit;font-weight:700;border:0;cursor:pointer;width:100%}
+button.cta:disabled{background:var(--ink-soft);box-shadow:none;cursor:default}
+.cta svg{width:20px;height:20px}
+.cart-btn{position:fixed;z-index:30;top:calc(12px + env(safe-area-inset-top,0px));right:calc(16px + env(safe-area-inset-right,0px));width:54px;height:54px;border-radius:50%;background:var(--red);color:#fff;border:2px solid var(--gold);display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.35)}
+.cart-btn:hover{background:#b02424}
+.cart-btn svg{width:26px;height:26px}
+.cart-n{position:absolute;top:-6px;right:-6px;min-width:24px;height:24px;padding:0 6px;border-radius:999px;background:var(--gold);color:var(--night);font:800 .8rem/20px var(--body);text-align:center;border:2px solid var(--night);font-variant-numeric:tabular-nums}
+.cart-btn.bump{animation:bump .35s ease}
+@keyframes bump{50%{transform:scale(1.15)}}
+.cart-bg{position:fixed;inset:0;z-index:40;background:rgba(20,13,12,.55);opacity:0;pointer-events:none;transition:opacity .2s}
+.cart-bg.open{opacity:1;pointer-events:auto}
+.cart{position:fixed;z-index:41;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--paper);border-left:4px solid var(--red);display:flex;flex-direction:column;transform:translateX(105%);transition:transform .25s ease;padding-bottom:env(safe-area-inset-bottom,0px)}
+.cart.open{transform:none}
+.cart-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:calc(14px + env(safe-area-inset-top,0px)) 16px 14px 20px;background:var(--night);color:var(--paper-3)}
+.cart-head h2{font-family:var(--display);font-weight:400;color:var(--gold);font-size:1.5rem}
+.cart-x{width:44px;height:44px;border:0;background:none;color:var(--paper-3);font-size:2rem;line-height:1;cursor:pointer;border-radius:50%}
+.cart-x:hover{background:rgba(255,255,255,.1)}
+.cart-list{flex:1;overflow-y:auto;padding:4px 20px}
+.ci{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 0;border-bottom:1.5px dashed rgba(26,20,18,.3)}
+.ci img{width:56px;height:56px;object-fit:contain}
+.ci b{display:block;font-size:.95rem;line-height:1.25}
+.ci small{display:block;color:var(--ink-soft);font-size:.82rem}
+.qty{display:inline-flex;align-items:center;border:2px solid var(--ink);border-radius:999px;margin-top:6px;background:var(--paper-3)}
+.qty button{width:34px;height:30px;border:0;background:none;font:800 1.1rem var(--body);cursor:pointer;color:var(--ink);border-radius:999px}
+.qty button:hover{background:var(--paper-2)}
+.qty span{min-width:22px;text-align:center;font-weight:800;font-variant-numeric:tabular-nums}
+.ci-r{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.ci-sub{font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ci-del{border:0;background:none;color:var(--red);font:700 .8rem var(--body);cursor:pointer;text-decoration:underline;padding:6px 0}
+.cart-empty{text-align:center;padding:48px 10px;color:var(--ink-soft)}
+.cart-empty .rose{width:52px;height:52px;color:var(--red);display:block;margin:0 auto 10px}
+.cart-foot{border-top:2px solid var(--ink);padding:14px 20px 18px;background:var(--paper-3);display:grid;gap:10px}
+.cart-total{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.cart-total span{font-weight:700}
+.cart-total b{font-family:var(--display);font-weight:400;color:var(--red);font-size:1.9rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cart-how{margin:0;font-weight:700;font-size:.92rem}
+.buys{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.buy{display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;color:#fff;font-weight:800;padding:12px 8px;border-radius:8px}
+.buy svg{width:20px;height:20px;flex:none}
+.buy-wa{background:#1f9d4c;box-shadow:0 3px 0 #13652f}
+.buy-ig{background:linear-gradient(45deg,#f9a825,#e4405f 45%,#8a3ab9);box-shadow:0 3px 0 #5e2380}
+.cart-note{margin:0;font-size:.85rem;color:var(--ok);font-weight:700}
+.ig-web{font-size:.85rem;font-weight:700}
+.cart-foot details{font-size:.85rem;color:var(--ink-soft)}
+.cart-foot summary{cursor:pointer;font-weight:700}
+.cart-foot pre{white-space:pre-wrap;background:#fff;border:1.5px solid var(--paper-2);padding:10px;font:inherit;color:var(--ink);margin:8px 0 0;max-height:150px;overflow:auto}
+.cart-clear{justify-self:center;border:0;background:none;color:var(--ink-soft);text-decoration:underline;font:600 .85rem var(--body);cursor:pointer;padding:4px}
+.toast{position:fixed;z-index:35;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);opacity:0;background:var(--night);color:var(--paper-3);border:2px solid var(--gold);padding:8px 8px 8px 18px;border-radius:999px;display:flex;gap:10px;align-items:center;transition:opacity .2s, transform .2s;width:max-content;max-width:calc(100% - 32px);pointer-events:none;font-size:.92rem}
+.toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.toast span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.toast button{flex:none;border:0;background:var(--gold);color:var(--night);font:800 .85rem var(--body);padding:8px 14px;border-radius:999px;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.cart,.cart-bg,.toast{transition:none}.cart-btn.bump{animation:none}}
+
+/* ---------- promo lanzamiento ---------- */
+.promo{margin:26px auto 0;max-width:860px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;background:var(--gold);color:var(--night);border:2px solid var(--night);box-shadow:5px 5px 0 var(--red);padding:14px 20px 14px 14px}
+.promo img{width:92px;height:92px;object-fit:contain;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35));transform:rotate(-6deg)}
+.promo .k{display:inline-block;background:var(--night);color:var(--gold);font-weight:800;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;padding:2px 10px;border-radius:999px}
+.promo h2{font-family:var(--display);font-weight:400;font-size:clamp(1.3rem,3.6vw,1.75rem);line-height:1.1;margin:6px 0 2px;color:var(--red-deep)}
+.promo p{margin:0;font-weight:600;font-size:.95rem}
+@media (max-width:520px){.promo{grid-template-columns:1fr;justify-items:center;text-align:center;padding:16px}.promo img{width:80px;height:80px}}
+footer{margin-top:56px;background:var(--night);color:#cbbba3;padding-block:26px;font-size:.88rem;border-top:4px solid var(--red)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center}
+footer a{color:var(--gold)}
+
+@media (max-width:720px){
+  .hero-inner{grid-template-columns:1fr;justify-items:center;text-align:center}
+  .tags{justify-content:center}
+  .logo{width:120px;height:120px}
+  .steps{grid-template-columns:1fr}
+  .pickup{grid-template-columns:1fr}
+  .pickup .map{border-right:0;border-bottom:2px solid var(--ink);min-height:200px}
+  .notice{grid-template-columns:1fr;justify-items:center;text-align:center}
+}
+@media (max-width:400px){
+  .offer{padding:28px 20px 22px}
+  .off{width:60px;height:60px;font-size:1.1rem;top:18px;right:18px}
+  .offer h3{padding-right:64px}
+}
+@media (max-width:360px){.grid{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="rose" viewBox="0 0 40 40">
+      <circle cx="20" cy="20" r="11" fill="none" stroke="currentColor" stroke-width="3"/>
+      <path d="M20 1 L23 17 L20 20 L17 17 Z M20 39 L17 23 L20 20 L23 23 Z M1 20 L17 17 L20 20 L17 23 Z M39 20 L23 23 L20 20 L23 17 Z" fill="currentColor"/>
+      <circle cx="20" cy="20" r="3" fill="var(--paper)"/>
+    </symbol>
+    <symbol id="pack" viewBox="0 0 24 24">
+      <rect x="2.5" y="5" width="19" height="14" rx="1" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <path d="M2.5 6 L12 13 L21.5 6" fill="none" stroke="currentColor" stroke-width="1.8"/>
+    </symbol>
+    <symbol id="i-wa" viewBox="0 0 24 24">
+      <path d="M12 2.2a9.7 9.7 0 0 0-8.4 14.6L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>
+      <path d="M8.6 7.2c.3-.3.7-.3.9 0l1.2 1.9c.2.3.1.6-.1.9l-.6.7c.7 1.4 1.8 2.5 3.2 3.2l.7-.6c.3-.2.6-.3.9-.1l1.9 1.2c.3.2.3.6 0 .9l-.8.9c-.5.5-1.3.7-2 .4-2.8-1.1-5-3.3-6.1-6.1-.3-.7-.1-1.5.4-2Z" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-ig" viewBox="0 0 24 24">
+      <rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/>
+      <circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/>
+      <circle cx="17.3" cy="6.7" r="1.3" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-tt" viewBox="0 0 24 24">
+      <path d="M13.5 2.5h3c.3 2.3 1.8 3.9 4 4.2v3.1c-1.5 0-2.8-.4-4-1.2v6.7a6 6 0 1 1-6-6c.3 0 .7 0 1 .1v3.2a2.9 2.9 0 1 0 2 2.7Z" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-yt" viewBox="0 0 24 24">
+      <path d="M10 8.6v6.8l5.8-3.4Z" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-cart" viewBox="0 0 24 24">
+      <path d="M2.5 3.5h2.6l2.4 11.2h10.8l2.2-8H6.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="9" cy="19.5" r="1.7" fill="currentColor"/><circle cx="17" cy="19.5" r="1.7" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-yt-full" viewBox="0 0 24 24">
+      <rect x="2" y="5" width="20" height="14" rx="4.5" fill="none" stroke="currentColor" stroke-width="2"/>
+      <path d="M10 8.8v6.4l5.4-3.2Z" fill="currentColor"/>
+    </symbol>
+    <symbol id="card" viewBox="0 0 24 24">
+      <rect x="5" y="2.5" width="14" height="19" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <path d="M12 7 L14.5 12 L12 17 L9.5 12 Z" fill="currentColor"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="hero">
+  <nav class="wrap topbar" aria-label="Redes de TistCards">
+    <span class="topbar-l">Seguinos</span>
+    <a class="soc-ico" data-ig="perfil" href="https://www.instagram.com/tistcards_tcg/" target="_blank" rel="noopener" aria-label="Instagram"><svg aria-hidden="true"><use href="#i-ig"/></svg></a>
+    <a class="soc-ico" href="https://www.tiktok.com/@tistcards" target="_blank" rel="noopener" aria-label="TikTok"><svg aria-hidden="true"><use href="#i-tt"/></svg></a>
+    <a class="soc-ico" href="https://www.youtube.com/@tistcards" target="_blank" rel="noopener" aria-label="YouTube"><svg aria-hidden="true"><use href="#i-yt-full"/></svg></a>
+  </nav>
+  <div class="wrap hero-inner">
+    <img class="logo" src="logo.webp" alt="Logo de TistCards" width="150" height="150">
+    <div>
+      <div class="eyebrow">Emprendimiento argentino de TCG</div>
+      <h1><span class="t">Tist</span>Cards</h1>
+      <p>Booster boxes japonesas de Pokémon y One Piece. Todo lo que ves acá está en stock y listo para entregar en Capital Federal.</p>
+      <div class="tags"><span class="tag">Pokémon</span><span class="tag">One Piece</span><span class="tag">Edición japonesa</span><span class="tag">CABA</span></div>
+      <div class="btns" style="display:flex;flex-wrap:wrap;gap:0 10px">
+        <a class="ig" data-ig="dm" href="https://ig.me/m/tistcards_tcg" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-ig"/></svg>Consultanos por Instagram</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="notice" role="note">
+    <svg aria-hidden="true" style="color:var(--red)"><use href="#rose"/></svg>
+    <div>
+      <strong>Esta es la mercadería disponible hoy.</strong>
+      <span>Vamos sumando productos nuevos seguido, así que guardá este link y volvé a mirar. Si algo figura acá, lo tenemos.</span>
+    </div>
+  </div>
+
+  <aside class="promo" aria-label="Promoción de lanzamiento">
+    <img src="mystery-op.webp" alt="Mystery Pack de One Piece" width="92" height="92">
+    <div>
+      <span class="k">¡Nueva página web!</span>
+      <h2>Las primeras 5 compras se llevan un Mystery Pack de One Piece gratis</h2>
+      <p>Hacé tu pedido desde la página y, si estás entre los primeros 5, te lo sumamos de regalo.</p>
+    </div>
+  </aside>
+
+  <section aria-labelledby="bf-title">
+    <div class="bf-head">
+      <span class="kicker">Ofertas</span>
+      <h2 id="bf-title">Black Friday TistCards</h2>
+      <p>Precios especiales por tiempo limitado, hasta agotar stock.</p>
+    </div>
+    <div class="offers" id="offers"></div>
+  </section>
+
+  <div class="rule"><h2>Stock disponible</h2></div>
+  <div class="filters" id="filters" role="group" aria-label="Filtrar por juego"></div>
+  <div class="subfilters" id="subfilters" role="group" aria-label="Productos de One Piece" hidden></div>
+  <div class="grid" id="grid"></div>
+  <section id="singles" aria-label="Singles de One Piece" hidden>
+    <div class="s-bar">
+      <label class="s-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><input id="sQ" type="search" placeholder="Buscar carta por nombre" aria-label="Buscar carta por nombre" autocomplete="off"></label>
+      <div class="s-lang" id="sLang" role="group" aria-label="Idioma"></div>
+      <button class="s-filt" id="sFiltBtn" type="button" aria-expanded="false" aria-controls="sPanel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18l-7 8.5V20l-4-2v-4.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Filtros<span class="n" id="sFiltN" hidden></span></button>
+    </div>
+    <div class="s-panel" id="sPanel" hidden>
+      <label>Idioma<select id="sIdioma"></select></label>
+      <label>Expansión<select id="sExp"></select></label>
+      <label>Personaje<select id="sPers"></select></label>
+      <label>Tipo de carta<select id="sTipo"></select></label>
+      <button class="s-clear" id="sClear" type="button">Limpiar filtros</button>
+    </div>
+    <p class="s-count" id="sCount" aria-live="polite"></p>
+    <div class="s-grid" id="sGrid"></div>
+  </section>
+
+  <div class="rule"><h2>Cómo comprar</h2></div>
+  <div class="steps">
+    <div class="step"><b>1</b><h3>Armá tu carrito</h3><p>Agregá todo lo que quieras y tocá comprar: te abre WhatsApp o Instagram con el pedido y el total ya escritos.</p></div>
+    <div class="step"><b>2</b><h3>Reservá tu caja</h3><p>Te confirmamos el stock y coordinamos el pago y el día de entrega.</p></div>
+    <div class="step"><b>3</b><h3>Retiro o envío</h3><p>Retirás en Palermo o te la mandamos por Correo Pika Pika.</p></div>
+  </div>
+
+  <div class="rule"><h2>Punto de retiro</h2></div>
+  <section class="pickup" aria-label="Punto de retiro">
+    <div class="map">
+      <svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Mapa de la zona de retiro en Palermo">
+        <rect width="400" height="240" fill="var(--paper-2)"/>
+        <g stroke="var(--paper-3)" stroke-width="10" fill="none">
+          <path d="M-20 60 L420 30"/><path d="M-20 130 L420 110"/><path d="M-20 205 L420 190"/>
+          <path d="M60 -20 L110 260"/><path d="M170 -20 L215 260"/><path d="M290 -20 L330 260"/>
+          <path d="M-20 250 L250 -20" stroke-width="7"/>
+        </g>
+        <g fill="var(--ink-soft)" font-family="Bitter, Georgia, serif" font-size="11" font-weight="600">
+          <text x="218" y="104" transform="rotate(-3 218 104)">Medrano</text>
+          <text x="196" y="186" transform="rotate(80 196 186)">Costa Rica</text>
+          <text x="20" y="54" transform="rotate(-4 20 54)">Gascón</text>
+          <text x="300" y="185" transform="rotate(-2 300 185)">Bulnes</text>
+        </g>
+        <rect x="235" y="130" width="54" height="34" rx="3" fill="#c9d2a6" opacity=".7"/>
+        <g transform="translate(173 92)" style="color:var(--red)"><use href="#rose" width="44" height="44"/></g>
+      </svg>
+    </div>
+    <div>
+      <h3>Palermo · CABA</h3>
+      <div class="addr">Medrano y Costa Rica</div>
+      <dl>
+        <dt>Horario</dt><dd>Retiros de 10 a 22 hs, a coordinar</dd>
+        <dt>WhatsApp</dt><dd><a data-wa href="#" target="_blank" rel="noopener" style="white-space:nowrap">+54 9 387 578-5951</a></dd>
+        <dt>Envíos</dt><dd>De la mano de Correo Pika Pika (@correopikapika)</dd>
+        <dt>Costo</dt><dd>El envío está a cargo del cliente</dd>
+      </dl>
+      <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Medrano+y+Costa+Rica,+Palermo,+CABA" target="_blank" rel="noopener">Abrir en Google Maps</a>
+    </div>
+  </section>
+
+</main>
+
+
+
+<footer>
+  <div class="wrap">
+    <span>TistCards · Venta de TCG · Capital Federal, Argentina</span>
+    <a href="https://www.instagram.com/tistcards_tcg/" target="_blank" rel="noopener">Instagram @tistcards_tcg</a>
+  </div>
+</footer>
+
+<button class="cart-btn" id="cartBtn" type="button" aria-label="Abrir carrito" aria-controls="cart"><svg aria-hidden="true"><use href="#i-cart"/></svg><span class="cart-n" id="cartN" hidden>0</span></button>
+<div class="cart-bg" id="cartBg"></div>
+<aside class="cart" id="cart" aria-label="Carrito de compras" inert>
+  <div class="cart-head"><h2>Tu carrito</h2><button class="cart-x" id="cartClose" type="button" aria-label="Cerrar carrito">×</button></div>
+  <div class="cart-list" id="cartList"></div>
+  <div class="cart-foot" id="cartFoot">
+    <div class="cart-total"><span>Total a pagar</span><b id="cartTotal">$0</b></div>
+    <p class="cart-how">¿Por dónde querés comprar?</p>
+    <div class="buys">
+      <a class="buy buy-wa" id="buyWa" href="#" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a>
+      <a class="buy buy-ig" id="buyIg" data-ig="dm" href="https://ig.me/m/tistcards_tcg" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-ig"/></svg>Instagram</a>
+    </div>
+    <p class="cart-note" id="igNote" hidden></p>
+    <a class="ig-web" id="igWeb" href="https://ig.me/m/tistcards_tcg" target="_blank" rel="noopener" hidden>¿No se abrió la app de Instagram? Abrilo acá</a>
+    <details id="msgBox"><summary>Ver el mensaje que se envía</summary><pre id="cartMsg"></pre></details>
+    <button class="cart-clear" id="cartClear" type="button">Vaciar carrito</button>
+  </div>
+</aside>
+<div class="toast" id="toast" role="status" aria-live="polite"><span id="toastTxt"></span><button type="button" id="toastBtn">Ver carrito</button></div>
+
+<script src="singles.js"></script>
+<script>
+/* ======================================================
+   CATÁLOGO: para sumar, cambiar o agotar un producto
+   se edita sólo esta lista.
+   estado: "disponible" | "agotado" | "proximamente"
+   juego:  "Pokémon" | "One Piece"
+   precioAntes: (opcional) precio tachado cuando está en oferta
+   ====================================================== */
+const PRODUCTOS = [
+  {
+    id: "151",
+    nombre: "Booster Box Scarlet and Violet 151",
+    juego: "Pokémon",
+    idioma: "Japonés",
+    precio: 600000,
+    precioAntes: 750000,
+    sobres: 20,
+    cartasPorSobre: 7,
+    imagen: "box-151.webp",
+    estado: "disponible"
+  },
+  {
+    id: "storm",
+    nombre: "Booster Box Storm Emeralda",
+    juego: "Pokémon",
+    idioma: "Japonés",
+    precio: 220000,
+    precioAntes: 280000,
+    sobres: 30,
+    cartasPorSobre: 5,
+    imagen: "box-storm.webp",
+    estado: "disponible"
+  },
+  {
+    id: "op17",
+    nombre: "Booster Box The World's Strongest Warriors (OP-17)",
+    juego: "One Piece",
+    idioma: "Japonés",
+    precio: 270000,
+    precioAntes: 300000,
+    sobres: 24,
+    cartasPorSobre: 6,
+    imagen: "box-op17.webp",
+    estado: "disponible"
+  },
+  {
+    id: "eb04",
+    nombre: "Booster Box Egghead Crisis (EB-04)",
+    juego: "One Piece",
+    idioma: "Japonés",
+    precio: 220000,
+    precioAntes: 250000,
+    sobres: 24,
+    cartasPorSobre: 6,
+    imagen: "box-eb04.webp",
+    estado: "disponible"
+  },
+  {
+    id: "mystery",
+    nombre: "Mystery Pack One Piece",
+    juego: "One Piece",
+    idioma: "Japonés e inglés",
+    precio: 7000,
+    precioAntes: 8000,
+    cartas: "5 a 7",
+    expansiones: "OP-08 · OP-10 · OP-12",
+    nota: "Mix de cartas en japonés e inglés. Los de 5 cartas traen siempre una holográfica; los que no traen holo vienen con 7 cartas.",
+    imagen: "mystery-op.webp",
+    estado: "disponible"
+  }
+];
+
+/* ======================================================
+   OFERTAS BLACK FRIDAY: cada una arma un "posteo".
+   productos: ids del catálogo que incluye (1 = oferta simple, 2+ = combo)
+   precioAntes: precio normal, para mostrar tachado
+   ====================================================== */
+const OFERTAS = [
+  {
+    titulo: "Booster Box 151",
+    bajada: "La caja más buscada, a precio de Black Friday.",
+    productos: ["151"],
+    precio: 600000,
+    precioAntes: 750000
+  },
+  {
+    titulo: "Booster Box Storm Emeralda",
+    bajada: "La nueva expansión MEGA, rebajada por Black Friday.",
+    productos: ["storm"],
+    precio: 220000,
+    precioAntes: 280000
+  },
+  {
+    titulo: "The World's Strongest Warriors (OP-17)",
+    bajada: "Booster box One Piece japonesa.",
+    productos: ["op17"],
+    precio: 270000,
+    precioAntes: 300000
+  },
+  {
+    titulo: "Egghead Crisis (EB-04)",
+    bajada: "Booster box One Piece japonesa.",
+    productos: ["eb04"],
+    precio: 220000,
+    precioAntes: 250000
+  },
+  {
+    titulo: "Mystery Pack One Piece",
+    bajada: "De 5 a 7 cartas, japonés e inglés. Los de 5 traen siempre holo.",
+    productos: ["mystery"],
+    precio: 7000,
+    precioAntes: 8000
+  },
+  {
+    id: "combo-151-storm",
+    titulo: "Combo 151 + Storm Emeralda",
+    bajada: "Llevate las dos booster boxes juntas.",
+    productos: ["151", "storm"],
+    precio: 750000,
+    precioAntes: 1030000
+  }
+];
+
+const JUEGOS = ["Pokémon", "One Piece"];
+const IG = "tistcards_tcg";
+const WA_NUM = "5493875785951";
+/* Instagram: en el celular abre la app directamente (Android e iPhone); en la compu, la web. */
+const UA = navigator.userAgent || "";
+const isAndroid = /Android/i.test(UA);
+const isIOS = /iPhone|iPad|iPod/i.test(UA) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+function igLink(dm) {
+  const web = dm ? "https://ig.me/m/" + IG : "https://www.instagram.com/" + IG + "/";
+  if (isAndroid) return "intent://" + (dm ? "ig.me/m/" + IG : "instagram.com/_u/" + IG + "/") + "#Intent;scheme=https;package=com.instagram.android;S.browser_fallback_url=" + encodeURIComponent(web) + ";end";
+  if (isIOS) return "instagram://user?username=" + IG;
+  return web;
+}
+document.querySelectorAll("[data-ig]").forEach(a => { a.href = igLink(a.dataset.ig === "dm"); });
+const wa = txt => "https://wa.me/" + WA_NUM + "?text=" + encodeURIComponent(txt);
+document.querySelectorAll("[data-wa]").forEach(a => { a.href = wa("Hola, buenas! Quiero hacer un pedido 🃏"); });
+
+const fmt = n => "$" + n.toLocaleString("es-AR");
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const svgUse = (id, cls) => { const ns = "http://www.w3.org/2000/svg"; const s = document.createElementNS(ns, "svg"); s.setAttribute("aria-hidden", "true"); if (cls) s.setAttribute("class", cls); const u = document.createElementNS(ns, "use"); u.setAttribute("href", "#" + id); s.appendChild(u); return s; };
+const byId = id => PRODUCTOS.find(p => p.id === id);
+
+function offerCard(o) {
+  const c = el("article", "offer");
+  c.appendChild(el("span", "bf-badge", "BLACK FRIDAY"));
+  const pct = Math.round((1 - o.precio / o.precioAntes) * 100);
+  if (pct > 0) { const off = el("div", "off"); off.append(document.createTextNode(pct + "%"), el("small", null, "OFF")); c.appendChild(off); }
+  c.appendChild(el("h3", null, o.titulo));
+  if (o.bajada) c.appendChild(el("p", "sub", o.bajada));
+
+  const prods = o.productos.map(byId).filter(Boolean);
+  const shot = el("div", "offer-shot" + (prods.length > 1 ? " duo" : ""));
+  prods.forEach((p, i) => {
+    if (i > 0) shot.appendChild(el("span", "plus", "+"));
+    const img = el("img"); img.src = p.imagen; img.alt = p.nombre; img.loading = "lazy";
+    shot.appendChild(img);
+  });
+
+  const pr = el("div", "offer-price");
+  const s = el("s", null, fmt(o.precioAntes)); s.setAttribute("aria-label", "Antes " + fmt(o.precioAntes));
+  pr.append(el("span", "now", fmt(o.precio)), s, el("span", "save", "Ahorrás " + fmt(o.precioAntes - o.precio)));
+
+  const cta = addBtn(o.id || o.productos[0]);
+
+  c.append(shot, pr, cta);
+  return c;
+}
+
+let filtro = "Todos";
+try { const f = localStorage.getItem("tc-filtro"); if (f && (f === "Todos" || f === "Singles" || JUEGOS.includes(f))) filtro = f; } catch (e) {}
+
+function renderFilters() {
+  const box = document.getElementById("filters");
+  box.textContent = "";
+  ["Todos", ...JUEGOS, "Singles"].forEach(j => {
+    const n = j === "Singles" ? SINGLES.length : PRODUCTOS.filter(p => p.estado === "disponible" && (j === "Todos" || p.juego === j)).length;
+    const b = el("button", "chip");
+    b.type = "button"; b.id = "f-" + j.replace(/\W/g, "");
+    b.setAttribute("aria-pressed", String(j === filtro));
+    b.append(document.createTextNode(j), el("span", "n", String(n)));
+    b.addEventListener("click", () => { filtro = j; try { localStorage.setItem("tc-filtro", j); } catch (e) {} render(); });
+    box.appendChild(b);
+  });
+}
+
+function productCard(p) {
+  const c = el("article", "card" + (p.estado === "agotado" ? " is-sold" : ""));
+  const head = el("div", "card-head");
+  const logo = el("img"); logo.src = "logo.webp"; logo.alt = ""; logo.width = 58; logo.height = 58;
+  const t = el("div");
+  t.appendChild(el("h3", null, p.nombre));
+  const meta = el("div", "meta");
+  meta.append(el("span", "pill fr", p.juego), el("span", "pill lang", p.idioma));
+  if (p.precioAntes) meta.appendChild(el("span", "pill bf", "Black Friday"));
+  t.appendChild(meta);
+  head.append(logo, t);
+
+  const st = { disponible: ["status", "En stock"], agotado: ["status sold", "Agotado"], proximamente: ["status soon", "Próximamente"] }[p.estado] || ["status", p.estado];
+  const status = el("span", st[0], st[1]);
+
+  const price = el("div", "price");
+  if (p.precioAntes) price.appendChild(el("s", null, fmt(p.precioAntes)));
+  price.appendChild(document.createTextNode(fmt(p.precio)));
+  if (p.sobres) price.appendChild(el("small", null, "Sale aprox. " + fmt(Math.round(p.precio / p.sobres)) + " por sobre"));
+
+  const shot = el("div", "shot");
+  const img = el("img"); img.src = p.imagen; img.alt = p.nombre; img.loading = "lazy";
+  shot.appendChild(img);
+
+  const specs = el("div", "specs");
+  const rose = svgUse("rose", "rose"); rose.style.color = "var(--red)";
+  if (p.sobres) {
+    const s1 = el("div", "spec"); s1.append(svgUse("pack"), document.createTextNode(p.sobres), el("span", null, "sobres"));
+    const s2 = el("div", "spec"); s2.append(document.createTextNode(p.cartasPorSobre), el("span", null, "cartas por sobre"), svgUse("card"));
+    specs.append(s1, rose, s2);
+  } else {
+    const s1 = el("div", "spec"); s1.append(svgUse("card"), document.createTextNode(p.cartas), el("span", null, "cartas"));
+    const s2 = el("div", "spec"); s2.append(el("span", null, p.expansiones));
+    specs.append(s1, rose, s2);
+  }
+  if (p.foto) { shot.classList.add("photo"); }
+
+  let cta;
+  if (p.estado === "disponible") cta = addBtn(p.id);
+  else { cta = el("button", "cta", p.estado === "agotado" ? "Sin stock por ahora" : "Próximamente"); cta.type = "button"; cta.disabled = true; }
+
+  c.append(head, status, price, shot, specs);
+  if (p.nota) c.appendChild(el("p", "nota", p.nota));
+  c.appendChild(cta);
+  return c;
+}
+
+function soonCard() {
+  const c = el("article", "card soon-card");
+  const r = svgUse("rose", "rose"); r.style.color = "var(--gold)";
+  c.appendChild(r);
+  c.appendChild(el("h3", null, "Se vienen más cajas"));
+  c.appendChild(el("p", null, "Estamos por sumar nuevos productos de Pokémon y One Piece. Seguinos para enterarte primero."));
+  const a = el("a", null, "@" + IG); a.href = "https://www.instagram.com/" + IG + "/"; a.target = "_blank"; a.rel = "noopener";
+  c.appendChild(a);
+  return c;
+}
+
+function render() {
+  renderFilters();
+  const grid = document.getElementById("grid");
+  grid.textContent = "";
+  if (singlesHook(grid)) return;
+  const orden = { disponible: 0, proximamente: 1, agotado: 2 };
+  const lista = PRODUCTOS.filter(p => filtro === "Todos" || p.juego === filtro).sort((a, b) => (orden[a.estado] ?? 3) - (orden[b.estado] ?? 3));
+  if (!lista.length) {
+    const e = el("div", "empty");
+    e.textContent = "Por ahora no tenemos stock de " + filtro + ". Ya estamos trayendo, escribinos y te avisamos cuando entre.";
+    grid.appendChild(e);
+  }
+  lista.forEach(p => grid.appendChild(productCard(p)));
+  grid.appendChild(soonCard());
+}
+
+/* ======================================================
+   CARRITO
+   ====================================================== */
+const $ = id => document.getElementById(id);
+function itemInfo(k) {
+  if (k.startsWith("s:")) { const s = SINGLES.find(x => "s:" + x.id === k); return s ? { nombre: s.nombre + " " + s.codigo + " (" + s.idioma + ")", precio: s.precio, imagen: s.img } : null; }
+  const p = byId(k);
+  if (p) return p.estado === "disponible" ? { nombre: p.nombre, precio: p.precio, imagen: p.imagen } : null;
+  const o = OFERTAS.find(x => x.id === k);
+  if (o) { const p0 = byId(o.productos[0]); return { nombre: o.titulo, precio: o.precio, imagen: p0 ? p0.imagen : "logo.webp" }; }
+  return null;
+}
+let cart = {};
+try { const saved = JSON.parse(localStorage.getItem("tc-cart") || "{}"); if (saved && typeof saved === "object") cart = saved; } catch (e) {}
+Object.keys(cart).forEach(k => { if (!itemInfo(k) || !(Number(cart[k]) > 0)) delete cart[k]; else cart[k] = Math.min(99, Math.floor(Number(cart[k]))); });
+const saveCart = () => { try { localStorage.setItem("tc-cart", JSON.stringify(cart)); } catch (e) {} };
+const cartLines = () => Object.keys(cart).map(k => ({ k, q: cart[k], ...itemInfo(k) }));
+const cartTotal = () => cartLines().reduce((s, l) => s + l.precio * l.q, 0);
+
+function cartMsg() {
+  const lines = cartLines().map(l => "• " + l.q + " x " + l.nombre + " — " + (l.q > 1 ? fmt(l.precio) + " c/u = " + fmt(l.precio * l.q) : fmt(l.precio)));
+  return "Hola, buenas! Quisiera comprar estos productos:\n\n" + lines.join("\n") + "\n\nTotal a pagar: " + fmt(cartTotal());
+}
+
+function addBtn(k) {
+  const b = el("button", "cta");
+  b.type = "button";
+  b.append(svgUse("i-cart"), document.createTextNode("Agregar al carrito"));
+  b.addEventListener("click", () => addToCart(k));
+  return b;
+}
+
+let toastT;
+function addToCart(k) {
+  const info = itemInfo(k); if (!info) return;
+  cart[k] = Math.min(99, (cart[k] || 0) + 1);
+  saveCart(); renderCart();
+  const cb = $("cartBtn"); cb.classList.remove("bump"); void cb.offsetWidth; cb.classList.add("bump");
+  $("toastTxt").textContent = "Agregaste " + info.nombre;
+  $("toast").classList.add("show");
+  clearTimeout(toastT); toastT = setTimeout(() => $("toast").classList.remove("show"), 3200);
+}
+function setQty(k, q) { if (q <= 0) delete cart[k]; else cart[k] = Math.min(99, q); saveCart(); renderCart(); }
+
+function renderCart() {
+  const lines = cartLines();
+  const n = lines.reduce((s, l) => s + l.q, 0);
+  const badge = $("cartN"); badge.hidden = n === 0; badge.textContent = String(n);
+  $("cartBtn").setAttribute("aria-label", n ? "Abrir carrito, " + n + " producto" + (n === 1 ? "" : "s") : "Abrir carrito");
+  const list = $("cartList"); list.textContent = "";
+  if (!lines.length) {
+    const e = el("div", "cart-empty");
+    e.append(svgUse("rose", "rose"), el("p", null, "Tu carrito está vacío. Tocá \"Agregar al carrito\" en cualquier producto."));
+    list.appendChild(e);
+  }
+  lines.forEach(l => {
+    const row = el("div", "ci");
+    const img = el("img"); img.src = l.imagen; img.alt = "";
+    const mid = el("div");
+    mid.append(el("b", null, l.nombre), el("small", null, fmt(l.precio) + " c/u"));
+    const qty = el("div", "qty");
+    const minus = el("button", null, "−"); minus.type = "button"; minus.setAttribute("aria-label", "Quitar uno");
+    const plus = el("button", null, "+"); plus.type = "button"; plus.setAttribute("aria-label", "Sumar uno");
+    minus.addEventListener("click", () => setQty(l.k, l.q - 1));
+    plus.addEventListener("click", () => setQty(l.k, l.q + 1));
+    qty.append(minus, el("span", null, String(l.q)), plus);
+    mid.appendChild(qty);
+    const r = el("div", "ci-r");
+    const del = el("button", "ci-del", "Eliminar"); del.type = "button";
+    del.addEventListener("click", () => setQty(l.k, 0));
+    r.append(el("span", "ci-sub", fmt(l.precio * l.q)), del);
+    row.append(img, mid, r);
+    list.appendChild(row);
+  });
+  $("cartFoot").hidden = !lines.length;
+  $("cartTotal").textContent = fmt(cartTotal());
+  const msg = cartMsg();
+  $("cartMsg").textContent = msg;
+  $("buyWa").href = wa(msg);
+  $("igNote").hidden = true;
+  $("igWeb").hidden = true;
+}
+
+function openCart() {
+  $("cart").classList.add("open"); $("cartBg").classList.add("open"); $("cart").inert = false;
+  $("toast").classList.remove("show");
+  $("cartClose").focus();
+}
+function closeCart() {
+  $("cart").classList.remove("open"); $("cartBg").classList.remove("open"); $("cart").inert = true;
+  $("cartBtn").focus();
+}
+$("cartBtn").addEventListener("click", openCart);
+$("toastBtn").addEventListener("click", openCart);
+$("cartClose").addEventListener("click", closeCart);
+$("cartBg").addEventListener("click", closeCart);
+document.addEventListener("keydown", e => { if (e.key === "Escape" && $("cart").classList.contains("open")) closeCart(); });
+$("cartClear").addEventListener("click", () => { cart = {}; saveCart(); renderCart(); });
+$("buyIg").addEventListener("click", () => {
+  const note = $("igNote");
+  if (isAndroid || isIOS) $("igWeb").hidden = false;
+  const fallback = () => { note.textContent = "Instagram no deja precargar el mensaje: copiá el pedido de abajo y pegalo en el chat."; note.hidden = false; $("msgBox").open = true; };
+  try {
+    navigator.clipboard.writeText(cartMsg()).then(() => { note.textContent = "Copiamos tu pedido. En el chat de Instagram mantené apretado y tocá Pegar."; note.hidden = false; }, fallback);
+  } catch (e) { fallback(); }
+});
+
+const offersBox = document.getElementById("offers");
+OFERTAS.forEach(o => offersBox.appendChild(offerCard(o)));
+initSingles();
+if (location.hash === "#singles") { filtro = "Singles"; }
+render();
+renderCart();
+</script>
+
+</body></html>
