@@ -113,6 +113,9 @@ a{color:var(--red)}
 .offer .sub{margin:-6px 0 0;color:#e9dcc6;font-size:.95rem}
 .offer-shot{display:flex;justify-content:center;align-items:center;gap:4%;height:240px;padding:4px}
 .offer-shot img{max-height:100%;max-width:100%;object-fit:contain;filter:drop-shadow(0 10px 18px rgba(0,0,0,.55));min-width:0}
+.offer.is-sold .offer-shot img{filter:grayscale(1);opacity:.5}
+.offer.is-sold .now{color:#bba98f}
+.offer.is-sold button.cta{background:#5a4a3f;color:#e9dcc6;box-shadow:none}
 .offer-shot.duo img{max-width:48%}
 .offer-shot .plus{font-family:var(--display);color:var(--gold);font-size:2rem;align-self:center;flex:none}
 .offer-price{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;border-top:2px solid rgba(230,178,74,.5);padding-top:12px}
@@ -549,7 +552,7 @@ const PRODUCTOS = [
     sobres: 24,
     cartasPorSobre: 6,
     imagen: "box-op17.webp",
-    estado: "disponible"
+    estado: "agotado"
   },
   {
     id: "eb04",
@@ -671,7 +674,10 @@ function offerCard(o) {
   const s = el("s", null, fmt(o.precioAntes)); s.setAttribute("aria-label", "Antes " + fmt(o.precioAntes));
   pr.append(el("span", "now", fmt(o.precio)), s, el("span", "save", "Ahorrás " + fmt(o.precioAntes - o.precio)));
 
-  const cta = addBtn(o.id || o.productos[0]);
+  const agotada = prods.some(p => p.estado !== "disponible");
+  let cta;
+  if (agotada) { cta = el("button", "cta", "Sin stock por ahora"); cta.type = "button"; cta.disabled = true; c.classList.add("is-sold"); }
+  else cta = addBtn(o.id || o.productos[0]);
 
   c.append(shot, pr, cta);
   return c;
