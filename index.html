@@ -324,6 +324,63 @@ footer a{color:var(--gold)}
   .offer h3{padding-right:64px}
 }
 @media (max-width:360px){.grid{grid-template-columns:1fr}}
+
+/* ---------- vista de a 1 o de a 2 ---------- */
+.viewbar{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin:-10px 0 18px;font-weight:700;font-size:.88rem;color:var(--ink-soft)}
+.vbtn{font:inherit;font-weight:800;color:var(--ink);background:transparent;border:2px solid var(--ink);border-radius:8px;height:38px;padding:0 10px;display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.vbtn svg{width:18px;height:18px;fill:currentColor}
+.vbtn[aria-pressed="true"]{background:var(--ink);color:var(--paper-3)}
+html[data-cols="1"] .grid,html[data-cols="1"] .offers,html[data-cols="1"] .s-grid{grid-template-columns:minmax(0,1fr);max-width:460px;margin-inline:auto}
+@media (max-width:720px){
+  html[data-cols="2"] .grid,html[data-cols="2"] .offers,html[data-cols="2"] .s-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  html[data-cols="2"] .card{padding:16px 10px 14px;outline-offset:-6px;gap:8px}
+  html[data-cols="2"] .card-head{grid-template-columns:1fr}
+  html[data-cols="2"] .card-head img{display:none}
+  html[data-cols="2"] .card h3{font-size:.9rem}
+  html[data-cols="2"] .pill{font-size:.6rem;padding:1px 5px}
+  html[data-cols="2"] .status{font-size:.72rem}
+  html[data-cols="2"] .price{font-size:1.4rem}
+  html[data-cols="2"] .price s{font-size:.8rem}
+  html[data-cols="2"] .price small{font-size:.68rem}
+  html[data-cols="2"] .specs{grid-template-columns:1fr;gap:4px;padding:6px 2px}
+  html[data-cols="2"] .specs .rose{display:none}
+  html[data-cols="2"] .spec{font-size:.85rem;gap:6px;justify-content:flex-start;white-space:normal}
+  html[data-cols="2"] .spec svg{width:16px;height:16px}
+  html[data-cols="2"] .spec span{font-size:.68rem}
+  html[data-cols="2"] .nota{display:none}
+  html[data-cols="2"] .cta{padding:9px 6px;font-size:.8rem;gap:5px}
+  html[data-cols="2"] .cta svg{width:15px;height:15px}
+  html[data-cols="2"] .card.soon-card{min-height:0;padding:20px 12px}
+  html[data-cols="2"] .soon-card h3{font-size:1.1rem}
+  html[data-cols="2"] .soon-card p{font-size:.8rem}
+  html[data-cols="2"] .soon-card .rose{width:40px;height:40px}
+  html[data-cols="2"] .offer{padding:18px 10px 14px;outline-offset:-6px;gap:8px}
+  html[data-cols="2"] .bf-badge{font-size:.62rem;padding:2px 6px}
+  html[data-cols="2"] .off{width:42px;height:42px;font-size:.78rem;top:10px;right:8px}
+  html[data-cols="2"] .off small{font-size:.48rem}
+  html[data-cols="2"] .offer h3{font-size:.95rem;padding-right:0}
+  html[data-cols="2"] .offer .sub{display:none}
+  html[data-cols="2"] .offer-shot{height:130px}
+  html[data-cols="2"] .offer-shot .plus{font-size:1.2rem}
+  html[data-cols="2"] .offer-price .now{font-size:1.35rem}
+  html[data-cols="2"] .offer-price s{font-size:.8rem}
+  html[data-cols="2"] .offer-price .save{font-size:.7rem}
+  html[data-cols="2"] .card.soon-item .price{font-size:.95rem}
+  html[data-cols="2"] .soon-ph b{font-size:1.4rem}
+  html[data-cols="2"] .soon-ph span{font-size:.55rem}
+}
+
+/* ---------- próximamente ---------- */
+.soon-sec{margin-top:10px}
+.card.soon-item .price{font-size:1.25rem;color:var(--ink-soft);font-family:var(--body);font-weight:800}
+.card.soon-item .cta{background:var(--night);box-shadow:0 3px 0 #000}
+.card.soon-item .cta:hover{background:#2a1c1a}
+.pill.soon{background:var(--gold);color:var(--night);border-color:var(--gold)}
+.soon-ph{position:absolute;inset:6% 16%;border-radius:6px;background:linear-gradient(150deg,var(--c1),var(--c2));border:2px solid var(--ink);box-shadow:8px 8px 0 rgba(26,20,18,.18);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#fff;text-align:center;overflow:hidden}
+.soon-ph::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.12) 0 8px,transparent 8px 18px)}
+.soon-ph::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22%;background:rgba(0,0,0,.28)}
+.soon-ph span{position:relative;font-weight:800;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;opacity:.9}
+.soon-ph b{position:relative;font-family:var(--display);font-weight:400;font-size:2.4rem;line-height:1;text-shadow:3px 3px 0 rgba(0,0,0,.35)}
 @media (prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
 </style>
 
@@ -419,6 +476,11 @@ footer a{color:var(--gold)}
   <div class="rule"><h2>Stock disponible</h2></div>
   <div class="filters" id="filters" role="group" aria-label="Filtrar por juego"></div>
   <div class="subfilters" id="subfilters" role="group" aria-label="Productos de One Piece" hidden></div>
+  <div class="viewbar" role="group" aria-label="Cantidad de columnas">
+    <span>Ver de a</span>
+    <button type="button" class="vbtn" data-cols="1" aria-label="Una columna"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="8" rx="1.5"/><rect x="5" y="13" width="14" height="8" rx="1.5"/></svg>1</button>
+    <button type="button" class="vbtn" data-cols="2" aria-label="Dos columnas"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg>2</button>
+  </div>
   <div class="grid" id="grid"></div>
   <section id="singles" aria-label="Singles de One Piece" hidden>
     <div class="s-bar">
@@ -475,6 +537,15 @@ footer a{color:var(--gold)}
       </dl>
       <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Medrano+y+Costa+Rica,+Palermo,+CABA" target="_blank" rel="noopener">Abrir en Google Maps</a>
     </div>
+  </section>
+
+  <section class="soon-sec" id="proximamente" aria-labelledby="soon-title">
+    <div class="bf-head">
+      <span class="kicker">Próximamente</span>
+      <h2 id="soon-title">Las cajas que están por llegar</h2>
+      <p>Booster boxes japonesas de Pokémon en camino. Los precios los publicamos cuando lleguen; escribinos y te avisamos primero.</p>
+    </div>
+    <div class="grid soon-grid" id="soonGrid"></div>
   </section>
 
 </main>
@@ -630,6 +701,22 @@ const OFERTAS = [
     precio: 750000,
     precioAntes: 1030000
   }
+];
+
+/* ======================================================
+   PRÓXIMAMENTE: cajas que están por llegar (sin precio).
+   Cuando lleguen, se pasan a PRODUCTOS con su precio.
+   imagen: (opcional) foto de la caja; sin foto se dibuja
+   una caja con el código de la expansión y los colores c1/c2.
+   ====================================================== */
+const PROXIMAMENTE = [
+  { nombre: "Booster Box Super Dream (M2A)", codigo: "M2A", juego: "Pokémon", idioma: "Japonés", c1: "#f0b429", c2: "#c2410c" },
+  { nombre: "Booster Box Inferno X (M2)", codigo: "M2", juego: "Pokémon", idioma: "Japonés", c1: "#ef4444", c2: "#431407" },
+  { nombre: "Booster Box Black Bolt (SV11B)", codigo: "SV11B", juego: "Pokémon", idioma: "Japonés", c1: "#3f3f46", c2: "#0a0a0a" },
+  { nombre: "Booster Box Glory of Team Rocket (SV10)", codigo: "SV10", juego: "Pokémon", idioma: "Japonés", c1: "#b91c1c", c2: "#111111" },
+  { nombre: "Booster Box Terastal Festival ex (SV8A)", codigo: "SV8A", juego: "Pokémon", idioma: "Japonés", c1: "#14b8a6", c2: "#6d28d9" },
+  { nombre: "Booster Box Storm Emeralda (M6)", codigo: "M6", juego: "Pokémon", idioma: "Japonés", imagen: "box-storm.webp" },
+  { nombre: "Booster Box 30th Celebration (M6A)", codigo: "M6A", juego: "Pokémon", idioma: "Japonés", c1: "#facc15", c2: "#92400e" }
 ];
 
 const JUEGOS = ["Pokémon", "One Piece"];
@@ -880,6 +967,55 @@ $("buyIg").addEventListener("click", () => {
     navigator.clipboard.writeText(cartMsg()).then(() => { note.textContent = "Copiamos tu pedido. En el chat de Instagram mantené apretado y tocá Pegar."; note.hidden = false; }, fallback);
   } catch (e) { fallback(); }
 });
+
+/* ---------- próximamente ---------- */
+function soonItemCard(p) {
+  const c = el("article", "card soon-item");
+  const head = el("div", "card-head");
+  const logo = el("img"); logo.src = "logo.webp"; logo.alt = ""; logo.width = 58; logo.height = 58;
+  const t = el("div");
+  t.appendChild(el("h3", null, p.nombre));
+  const meta = el("div", "meta");
+  meta.append(el("span", "pill fr", p.juego), el("span", "pill lang", p.idioma), el("span", "pill soon", "Próximamente"));
+  t.appendChild(meta);
+  head.append(logo, t);
+
+  const status = el("span", "status soon", "En camino");
+  const price = el("div", "price", "Precio a confirmar");
+
+  const shot = el("div", "shot");
+  if (p.imagen) {
+    const img = el("img"); img.src = p.imagen; img.alt = p.nombre; img.loading = "lazy";
+    shot.appendChild(img);
+  } else {
+    const ph = el("div", "soon-ph");
+    ph.style.setProperty("--c1", p.c1 || "#9b1c1c");
+    ph.style.setProperty("--c2", p.c2 || "#140d0c");
+    ph.setAttribute("role", "img"); ph.setAttribute("aria-label", p.nombre);
+    ph.append(el("span", null, p.juego), el("b", null, p.codigo), el("span", null, "Booster Box"));
+    shot.appendChild(ph);
+  }
+
+  const cta = el("a", "cta", "Avisame cuando llegue");
+  cta.href = wa("Hola, buenas! Quiero que me avisen cuando llegue la " + p.nombre + ".");
+  cta.target = "_blank"; cta.rel = "noopener";
+
+  c.append(head, status, price, shot, cta);
+  return c;
+}
+const soonGrid = document.getElementById("soonGrid");
+PROXIMAMENTE.forEach(p => soonGrid.appendChild(soonItemCard(p)));
+
+/* ---------- vista de a 1 o de a 2 ---------- */
+function setCols(n, save) {
+  document.documentElement.setAttribute("data-cols", n);
+  document.querySelectorAll(".vbtn").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.cols === n)));
+  if (save) { try { localStorage.setItem("tc-cols", n); } catch (e) {} }
+}
+let colsIni = window.innerWidth <= 720 ? "1" : "2";
+try { const s = localStorage.getItem("tc-cols"); if (s === "1" || s === "2") colsIni = s; } catch (e) {}
+setCols(colsIni, false);
+document.querySelectorAll(".vbtn").forEach(b => b.addEventListener("click", () => setCols(b.dataset.cols, true)));
 
 const offersBox = document.getElementById("offers");
 OFERTAS.forEach(o => offersBox.appendChild(offerCard(o)));
