@@ -27,7 +27,11 @@
   --body:"Bitter", "Georgia", "Times New Roman", serif;
 }
 *{box-sizing:border-box}
-html{background:var(--paper)}
+html{background:var(--paper);scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.ig.soon-btn{background:transparent;color:var(--gold);border:2px solid var(--gold);box-shadow:none;padding:8px 16px}
+.ig.soon-btn:hover{background:var(--gold);color:var(--night)}
+.soon-sec{scroll-margin-top:16px}
 body{
   background:var(--paper);
   color:var(--ink);
@@ -366,6 +370,8 @@ html[data-cols="1"] .grid,html[data-cols="1"] .offers,html[data-cols="1"] .s-gri
   html[data-cols="2"] .offer-price s{font-size:.8rem}
   html[data-cols="2"] .offer-price .save{font-size:.7rem}
   html[data-cols="2"] .card.soon-item .price{font-size:.95rem}
+  html[data-cols="2"] .shot{aspect-ratio:1}
+  html[data-cols="2"] .shot img{top:4%;left:4%;width:92%;height:92%}
   html[data-cols="2"] .soon-ph b{font-size:1.4rem}
   html[data-cols="2"] .soon-ph span{font-size:.55rem}
 }
@@ -441,6 +447,7 @@ html[data-cols="1"] .grid,html[data-cols="1"] .offers,html[data-cols="1"] .s-gri
       <div class="tags"><span class="tag">Pokémon</span><span class="tag">One Piece</span><span class="tag">Edición japonesa</span><span class="tag">CABA</span></div>
       <div class="btns" style="display:flex;flex-wrap:wrap;gap:0 10px">
         <a class="ig" data-ig="dm" href="https://ig.me/m/tistcards_tcg" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-ig"/></svg>Consultanos por Instagram</a>
+        <a class="ig soon-btn" href="#proximamente"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Próximamente</a>
       </div>
     </div>
   </div>
@@ -543,7 +550,7 @@ html[data-cols="1"] .grid,html[data-cols="1"] .offers,html[data-cols="1"] .s-gri
     <div class="bf-head">
       <span class="kicker">Próximamente</span>
       <h2 id="soon-title">Las cajas que están por llegar</h2>
-      <p>Booster boxes japonesas de Pokémon en camino. Los precios los publicamos cuando lleguen; escribinos y te avisamos primero.</p>
+      <p>Booster boxes japonesas de Pokémon y One Piece en camino. Los precios los publicamos cuando lleguen; escribinos y te avisamos primero.</p>
     </div>
     <div class="grid soon-grid" id="soonGrid"></div>
   </section>
@@ -710,12 +717,13 @@ const OFERTAS = [
    una caja con el código de la expansión y los colores c1/c2.
    ====================================================== */
 const PROXIMAMENTE = [
-  { nombre: "Booster Box Super Dream", codigo: "M2A", juego: "Pokémon", idioma: "Japonés", c1: "#f0b429", c2: "#c2410c" },
+  { nombre: "Booster Box Super Dream", codigo: "M2A", imagen: "box-m2a.webp", juego: "Pokémon", idioma: "Japonés", c1: "#f0b429", c2: "#c2410c" },
   { nombre: "Booster Box Inferno X", codigo: "M2", juego: "Pokémon", idioma: "Japonés", c1: "#ef4444", c2: "#431407" },
-  { nombre: "Booster Box Black Bolt", codigo: "SV11B", juego: "Pokémon", idioma: "Japonés", c1: "#3f3f46", c2: "#0a0a0a" },
-  { nombre: "Booster Box Glory of Team Rocket", codigo: "SV10", juego: "Pokémon", idioma: "Japonés", c1: "#b91c1c", c2: "#111111" },
-  { nombre: "Booster Box Terastal Festival ex", codigo: "SV8A", juego: "Pokémon", idioma: "Japonés", c1: "#14b8a6", c2: "#6d28d9" },
-  { nombre: "Booster Box 30th Celebration", codigo: "M6A", juego: "Pokémon", idioma: "Japonés", c1: "#facc15", c2: "#92400e" }
+  { nombre: "Booster Box Black Bolt", codigo: "SV11B", imagen: "box-sv11b.webp", juego: "Pokémon", idioma: "Japonés", c1: "#3f3f46", c2: "#0a0a0a" },
+  { nombre: "Booster Box Glory of Team Rocket", codigo: "SV10", imagen: "box-sv10.webp", juego: "Pokémon", idioma: "Japonés", c1: "#b91c1c", c2: "#111111" },
+  { nombre: "Booster Box Terastal Festival ex", codigo: "SV8A", imagen: "box-sv8a.webp", juego: "Pokémon", idioma: "Japonés", c1: "#14b8a6", c2: "#6d28d9" },
+  { nombre: "Booster Box 30th Celebration", codigo: "M6A", imagen: "box-m6a.webp", juego: "Pokémon", idioma: "Japonés", c1: "#facc15", c2: "#92400e" },
+  { nombre: "Booster Box The Dominance of God", codigo: "OP-18", imagen: "box-op18.webp", juego: "One Piece", idioma: "Japonés", c1: "#e5e7eb", c2: "#991b1b" }
 ];
 
 const JUEGOS = ["Pokémon", "One Piece"];
