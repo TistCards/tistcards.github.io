@@ -718,7 +718,7 @@ const OFERTAS = [
    ====================================================== */
 const PROXIMAMENTE = [
   { nombre: "Booster Box Super Dream", codigo: "M2A", imagen: "box-m2a.webp", juego: "Pokémon", idioma: "Japonés", c1: "#f0b429", c2: "#c2410c" },
-  { nombre: "Booster Box Inferno X", codigo: "M2", juego: "Pokémon", idioma: "Japonés", c1: "#ef4444", c2: "#431407" },
+  { nombre: "Booster Box Inferno X", codigo: "M2", imagen: "box-m2.webp", juego: "Pokémon", idioma: "Japonés", c1: "#ef4444", c2: "#431407" },
   { nombre: "Booster Box Black Bolt", codigo: "SV11B", imagen: "box-sv11b.webp", juego: "Pokémon", idioma: "Japonés", c1: "#3f3f46", c2: "#0a0a0a" },
   { nombre: "Booster Box Glory of Team Rocket", codigo: "SV10", imagen: "box-sv10.webp", juego: "Pokémon", idioma: "Japonés", c1: "#b91c1c", c2: "#111111" },
   { nombre: "Booster Box Terastal Festival ex", codigo: "SV8A", imagen: "box-sv8a.webp", juego: "Pokémon", idioma: "Japonés", c1: "#14b8a6", c2: "#6d28d9" },
@@ -988,7 +988,6 @@ function soonItemCard(p) {
   head.append(logo, t);
 
   const status = el("span", "status soon", "En camino");
-  const price = el("div", "price", "Precio a confirmar");
 
   const shot = el("div", "shot");
   if (p.imagen) {
@@ -1007,7 +1006,7 @@ function soonItemCard(p) {
   cta.href = wa("Hola, buenas! Quiero que me avisen cuando llegue la " + p.nombre + ".");
   cta.target = "_blank"; cta.rel = "noopener";
 
-  c.append(head, status, price, shot, cta);
+  c.append(head, status, shot, cta);
   return c;
 }
 const soonGrid = document.getElementById("soonGrid");
