@@ -129,6 +129,25 @@ a{color:var(--red)}
 .offer .cta{background:var(--gold);color:var(--night);box-shadow:0 3px 0 #a87a1f}
 .offer .cta:hover{background:#f0c26a}
 
+/* Navidad: fondo blanco, rojo y detalles en verde */
+.offer{--xred:#c62828;--xgreen:#1b7a3c;background:repeating-linear-gradient(-45deg,var(--xred) 0 12px,#fff 12px 24px) top/100% 12px no-repeat,#fff;color:var(--ink);border:2px solid var(--xred);outline:2px dashed var(--xgreen);outline-offset:-10px;padding-top:36px;box-shadow:0 10px 24px rgba(27,122,60,.12)}
+.offer::before,.offer::after{background:var(--xgreen)}
+.offer .bf-badge{background:var(--xgreen);color:#fff;box-shadow:3px 3px 0 var(--xred)}
+.offer .off{background:var(--xred);box-shadow:0 0 0 3px #fff,0 0 0 5px var(--xgreen)}
+.offer h3{color:var(--xred)}
+.offer .sub{color:var(--ink-soft)}
+.offer-shot img{filter:drop-shadow(0 10px 14px rgba(0,0,0,.22))}
+.offer-price{border-top:2px dashed var(--xgreen)}
+.offer-price .now{color:var(--xred)}
+.offer-price s{color:#7a6a5f}
+.offer-price .save{color:var(--xgreen)}
+.offer .cta{background:var(--xred);color:#fff;box-shadow:0 3px 0 #7f1414}
+.offer .cta:hover{background:#d93434}
+.offer.is-sold .now{color:#9a8f86}
+.offer.is-sold button.cta{background:#9a8f86;color:#fff;box-shadow:none}
+.bf-head .kicker{background:#1b7a3c;color:#fff}
+.bf-head h2{color:#c62828}
+
 /* ---------- filters ---------- */
 .filters{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:26px}
 .chip{
@@ -363,6 +382,11 @@ html[data-cols="1"] .grid,html[data-cols="1"] .offers,html[data-cols="1"] .s-gri
   html[data-cols="2"] .off{width:42px;height:42px;font-size:.78rem;top:10px;right:8px}
   html[data-cols="2"] .off small{font-size:.48rem}
   html[data-cols="2"] .offer h3{font-size:.95rem;padding-right:0}
+  html[data-cols="2"] .offer{padding-top:24px}
+  html[data-cols="2"] .offer h3{padding-right:30px}
+  html[data-cols="2"] .offer .bf-badge{font-size:.55rem;letter-spacing:.02em;max-width:calc(100% - 38px)}
+  html[data-cols="2"] .offer .off{width:36px;height:36px;font-size:.7rem;top:20px;right:6px}
+  html[data-cols="2"] .offer .off small{font-size:.42rem}
   html[data-cols="2"] .offer .sub{display:none}
   html[data-cols="2"] .offer-shot{height:130px}
   html[data-cols="2"] .offer-shot .plus{font-size:1.2rem}
