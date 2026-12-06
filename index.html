@@ -87,7 +87,7 @@ a{color:var(--red)}
 .rule::before,.rule::after{content:"";flex:1;height:2px;background:linear-gradient(90deg,transparent,var(--ink) 15%,var(--ink) 85%,transparent)}
 .rule h2{font-family:var(--display);font-weight:400;color:var(--red);font-size:clamp(1.5rem,4vw,2rem);text-align:center;padding:0 4px}
 
-/* ---------- Black Friday offers ---------- */
+/* ---------- ofertas (promo navideña) ---------- */
 .bf-head{text-align:center;margin:46px 0 22px}
 .bf-head .kicker{display:inline-block;background:var(--night);color:var(--gold);font-weight:800;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;padding:4px 14px;border-radius:999px}
 .bf-head h2{font-family:var(--display);font-weight:400;color:var(--red);font-size:clamp(1.8rem,5vw,2.6rem);line-height:1.05;margin-top:10px}
@@ -474,8 +474,8 @@ html[data-cols="1"] .grid,html[data-cols="1"] .offers,html[data-cols="1"] .s-gri
   <section aria-labelledby="bf-title">
     <div class="bf-head">
       <span class="kicker">Ofertas</span>
-      <h2 id="bf-title">Black Friday TistCards</h2>
-      <p>Precios especiales por tiempo limitado, hasta agotar stock.</p>
+      <h2 id="bf-title">Promo Navideña TistCards</h2>
+      <p>Precios especiales para estas fiestas, hasta agotar stock.</p>
     </div>
     <div class="offers" id="offers"></div>
   </section>
@@ -601,7 +601,7 @@ const PRODUCTOS = [
     nombre: "Booster Box Scarlet and Violet 151",
     juego: "Pokémon",
     idioma: "Japonés",
-    precio: 600000,
+    precio: 550000,
     precioAntes: 750000,
     sobres: 20,
     cartasPorSobre: 7,
@@ -613,8 +613,7 @@ const PRODUCTOS = [
     nombre: "Booster Box Storm Emeralda",
     juego: "Pokémon",
     idioma: "Japonés",
-    precio: 220000,
-    precioAntes: 280000,
+    precio: 280000,
     sobres: 30,
     cartasPorSobre: 5,
     imagen: "box-storm.webp",
@@ -625,8 +624,7 @@ const PRODUCTOS = [
     nombre: "Booster Box The World's Strongest Warriors (OP-17)",
     juego: "One Piece",
     idioma: "Japonés",
-    precio: 270000,
-    precioAntes: 300000,
+    precio: 300000,
     sobres: 24,
     cartasPorSobre: 6,
     imagen: "box-op17.webp",
@@ -637,7 +635,7 @@ const PRODUCTOS = [
     nombre: "Booster Box Egghead Crisis (EB-04)",
     juego: "One Piece",
     idioma: "Japonés",
-    precio: 220000,
+    precio: 200000,
     precioAntes: 250000,
     sobres: 24,
     cartasPorSobre: 6,
@@ -649,8 +647,7 @@ const PRODUCTOS = [
     nombre: "Mystery Pack One Piece",
     juego: "One Piece",
     idioma: "Japonés e inglés",
-    precio: 7000,
-    precioAntes: 8000,
+    precio: 8000,
     cartas: "5 a 7",
     expansiones: "OP-08 · OP-10 · OP-12",
     nota: "Mix de cartas en japonés e inglés. Los de 5 cartas traen siempre una holográfica; los que no traen holo vienen con 7 cartas.",
@@ -660,53 +657,24 @@ const PRODUCTOS = [
 ];
 
 /* ======================================================
-   OFERTAS BLACK FRIDAY: cada una arma un "posteo".
+   OFERTAS PROMO NAVIDEÑA: cada una arma un "posteo".
    productos: ids del catálogo que incluye (1 = oferta simple, 2+ = combo)
    precioAntes: precio normal, para mostrar tachado
    ====================================================== */
 const OFERTAS = [
   {
     titulo: "Booster Box 151",
-    bajada: "La caja más buscada, a precio de Black Friday.",
+    bajada: "La caja más buscada, a precio de Navidad.",
     productos: ["151"],
-    precio: 600000,
+    precio: 550000,
     precioAntes: 750000
-  },
-  {
-    titulo: "Booster Box Storm Emeralda",
-    bajada: "La nueva expansión MEGA, rebajada por Black Friday.",
-    productos: ["storm"],
-    precio: 220000,
-    precioAntes: 280000
-  },
-  {
-    titulo: "The World's Strongest Warriors (OP-17)",
-    bajada: "Booster box One Piece japonesa.",
-    productos: ["op17"],
-    precio: 270000,
-    precioAntes: 300000
   },
   {
     titulo: "Egghead Crisis (EB-04)",
     bajada: "Booster box One Piece japonesa.",
     productos: ["eb04"],
-    precio: 220000,
+    precio: 200000,
     precioAntes: 250000
-  },
-  {
-    titulo: "Mystery Pack One Piece",
-    bajada: "De 5 a 7 cartas, japonés e inglés. Los de 5 traen siempre holo.",
-    productos: ["mystery"],
-    precio: 7000,
-    precioAntes: 8000
-  },
-  {
-    id: "combo-151-storm",
-    titulo: "Combo 151 + Storm Emeralda",
-    bajada: "Llevate las dos booster boxes juntas.",
-    productos: ["151", "storm"],
-    precio: 750000,
-    precioAntes: 1030000
   }
 ];
 
@@ -750,7 +718,7 @@ const byId = id => PRODUCTOS.find(p => p.id === id);
 
 function offerCard(o) {
   const c = el("article", "offer");
-  c.appendChild(el("span", "bf-badge", "BLACK FRIDAY"));
+  c.appendChild(el("span", "bf-badge", "PROMO NAVIDEÑA"));
   const pct = Math.round((1 - o.precio / o.precioAntes) * 100);
   if (pct > 0) { const off = el("div", "off"); off.append(document.createTextNode(pct + "%"), el("small", null, "OFF")); c.appendChild(off); }
   c.appendChild(el("h3", null, o.titulo));
@@ -802,7 +770,7 @@ function productCard(p) {
   t.appendChild(el("h3", null, p.nombre));
   const meta = el("div", "meta");
   meta.append(el("span", "pill fr", p.juego), el("span", "pill lang", p.idioma));
-  if (p.precioAntes) meta.appendChild(el("span", "pill bf", "Black Friday"));
+  if (p.precioAntes) meta.appendChild(el("span", "pill bf", "Promo navideña"));
   t.appendChild(meta);
   head.append(logo, t);
 
