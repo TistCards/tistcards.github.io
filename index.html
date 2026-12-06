@@ -121,6 +121,7 @@ a{color:var(--red)}
 .offer.is-sold .now{color:#bba98f}
 .offer.is-sold button.cta{background:#5a4a3f;color:#e9dcc6;box-shadow:none}
 .offer-shot.duo img{max-width:48%}
+.price small.pack{display:inline-block;margin-top:8px;background:#1b7a3c;color:#fff;font-weight:800;padding:3px 9px;border-radius:999px;font-size:.78rem}
 .offer-shot .plus{font-family:var(--display);color:var(--gold);font-size:2rem;align-self:center;flex:none}
 .offer-price{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;border-top:2px solid rgba(230,178,74,.5);padding-top:12px}
 .offer-price .now{font-family:var(--display);color:var(--gold);font-size:clamp(2.2rem,6vw,2.8rem);line-height:1;font-variant-numeric:tabular-nums}
@@ -694,6 +695,15 @@ const OFERTAS = [
     precioAntes: 750000
   },
   {
+    id: "promo-2x151",
+    titulo: "Llevando 2 cajas de 151",
+    bajada: "Te quedan a $500.000 cada una.",
+    productos: ["151", "151"],
+    precio: 1000000,
+    precioAntes: 1500000,
+    agrega: { id: "151", cant: 2 }
+  },
+  {
     titulo: "Egghead Crisis (EB-04)",
     bajada: "Booster box One Piece japonesa.",
     productos: ["eb04"],
@@ -701,6 +711,14 @@ const OFERTAS = [
     precioAntes: 250000
   }
 ];
+
+/* ======================================================
+   PROMOS POR CANTIDAD: llevando "cant" unidades del producto,
+   ese grupo cuesta "precio". Se aplica sola en el carrito.
+   ====================================================== */
+const PACKS = {
+  "151": { cant: 2, precio: 1000000 }
+};
 
 /* ======================================================
    PRÓXIMAMENTE: cajas que están por llegar (sin precio).
@@ -764,7 +782,7 @@ function offerCard(o) {
   const agotada = prods.some(p => p.estado !== "disponible");
   let cta;
   if (agotada) { cta = el("button", "cta", "Sin stock por ahora"); cta.type = "button"; cta.disabled = true; c.classList.add("is-sold"); }
-  else cta = addBtn(o.id || o.productos[0]);
+  else cta = o.agrega ? addBtn(o.agrega.id, o.agrega.cant) : addBtn(o.id || o.productos[0]);
 
   c.append(shot, pr, cta);
   return c;
@@ -806,6 +824,7 @@ function productCard(p) {
   if (p.precioAntes) price.appendChild(el("s", null, fmt(p.precioAntes)));
   price.appendChild(document.createTextNode(fmt(p.precio)));
   if (p.sobres) price.appendChild(el("small", null, "Sale aprox. " + fmt(Math.round(p.precio / p.sobres)) + " por sobre"));
+  if (PACKS[p.id] && p.estado === "disponible") price.appendChild(el("small", "pack", "Llevando " + PACKS[p.id].cant + ": " + fmt(PACKS[p.id].precio) + " (" + fmt(PACKS[p.id].precio / PACKS[p.id].cant) + " c/u)"));
 
   const shot = el("div", "shot");
   const img = el("img"); img.src = p.imagen; img.alt = p.nombre; img.loading = "lazy";
@@ -878,25 +897,31 @@ try { const saved = JSON.parse(localStorage.getItem("tc-cart") || "{}"); if (sav
 Object.keys(cart).forEach(k => { if (!itemInfo(k) || !(Number(cart[k]) > 0)) delete cart[k]; else cart[k] = Math.min(99, Math.floor(Number(cart[k]))); });
 const saveCart = () => { try { localStorage.setItem("tc-cart", JSON.stringify(cart)); } catch (e) {} };
 const cartLines = () => Object.keys(cart).map(k => ({ k, q: cart[k], ...itemInfo(k) }));
-const cartTotal = () => cartLines().reduce((s, l) => s + l.precio * l.q, 0);
+function lineTotal(l) {
+  const pk = PACKS[l.k];
+  if (!pk || l.q < pk.cant) return l.precio * l.q;
+  return Math.floor(l.q / pk.cant) * pk.precio + (l.q % pk.cant) * l.precio;
+}
+const packNote = l => { const pk = PACKS[l.k]; return pk && l.q >= pk.cant ? " (promo " + pk.cant + " cajas por " + fmt(pk.precio) + ")" : ""; };
+const cartTotal = () => cartLines().reduce((s, l) => s + lineTotal(l), 0);
 
 function cartMsg() {
-  const lines = cartLines().map(l => "• " + l.q + " x " + l.nombre + " — " + (l.q > 1 ? fmt(l.precio) + " c/u = " + fmt(l.precio * l.q) : fmt(l.precio)));
+  const lines = cartLines().map(l => "• " + l.q + " x " + l.nombre + " — " + (l.q > 1 ? (packNote(l) ? fmt(lineTotal(l)) + packNote(l) : fmt(l.precio) + " c/u = " + fmt(lineTotal(l))) : fmt(l.precio)));
   return "Hola, buenas! Quisiera comprar estos productos:\n\n" + lines.join("\n") + "\n\nTotal a pagar: " + fmt(cartTotal());
 }
 
-function addBtn(k) {
+function addBtn(k, n) {
   const b = el("button", "cta");
   b.type = "button";
   b.append(svgUse("i-cart"), document.createTextNode("Agregar al carrito"));
-  b.addEventListener("click", () => addToCart(k));
+  b.addEventListener("click", () => addToCart(k, n || 1));
   return b;
 }
 
 let toastT;
-function addToCart(k) {
+function addToCart(k, n) {
   const info = itemInfo(k); if (!info) return;
-  cart[k] = Math.min(99, (cart[k] || 0) + 1);
+  cart[k] = Math.min(99, (cart[k] || 0) + (n || 1));
   saveCart(); renderCart();
   const cb = $("cartBtn"); cb.classList.remove("bump"); void cb.offsetWidth; cb.classList.add("bump");
   $("toastTxt").textContent = "Agregaste " + info.nombre;
@@ -920,7 +945,7 @@ function renderCart() {
     const row = el("div", "ci");
     const img = el("img"); img.src = l.imagen; img.alt = "";
     const mid = el("div");
-    mid.append(el("b", null, l.nombre), el("small", null, fmt(l.precio) + " c/u"));
+    mid.append(el("b", null, l.nombre), el("small", null, fmt(l.precio) + " c/u" + (PACKS[l.k] ? " · " + PACKS[l.k].cant + " por " + fmt(PACKS[l.k].precio) : "")));
     const qty = el("div", "qty");
     const minus = el("button", null, "−"); minus.type = "button"; minus.setAttribute("aria-label", "Quitar uno");
     const plus = el("button", null, "+"); plus.type = "button"; plus.setAttribute("aria-label", "Sumar uno");
@@ -931,7 +956,7 @@ function renderCart() {
     const r = el("div", "ci-r");
     const del = el("button", "ci-del", "Eliminar"); del.type = "button";
     del.addEventListener("click", () => setQty(l.k, 0));
-    r.append(el("span", "ci-sub", fmt(l.precio * l.q)), del);
+    r.append(el("span", "ci-sub", fmt(lineTotal(l))), del);
     row.append(img, mid, r);
     list.appendChild(row);
   });
