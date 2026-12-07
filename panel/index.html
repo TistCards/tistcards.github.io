@@ -54,6 +54,8 @@ main{padding-block:26px calc(60px + env(safe-area-inset-bottom))}
 input,select,textarea{font:16px var(--body);min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:#fffaf0;color:var(--ink);width:100%}
 textarea{min-height:80px;resize:vertical}
 input.num{text-align:right;font-variant-numeric:tabular-nums}
+#cajas td:nth-child(2){min-width:13em}
+input.cell{width:7.5em;min-height:38px;padding:4px 6px}tfoot td{border-top:2px solid var(--line);padding-top:10px}
 input[type=checkbox]{width:22px;min-height:22px;accent-color:var(--red)}
 label{font-size:13px;font-weight:700;color:var(--soft);display:grid;gap:4px}
 .form{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;align-items:end}
@@ -165,7 +167,8 @@ pre{overflow-x:auto;white-space:pre-wrap;background:#fffaf0;border:1px solid var
 <!-- REDES -->
 <section id="s-redes" hidden>
   <div class="head"><div><h2 id="redesT">Instagram</h2><p id="redesSrc"></p></div>
-    <div class="seg" role="group" aria-label="Red"><button type="button" data-net="ig" aria-pressed="true">Instagram</button><button type="button" data-net="yt" aria-pressed="false">YouTube</button><button type="button" data-net="both" aria-pressed="false">Ambos</button></div></div>
+    <div class="seg" role="group" aria-label="Red"><button type="button" data-net="ig" aria-pressed="true">Instagram</button><button type="button" data-net="yt" aria-pressed="false">YouTube</button><button type="button" data-net="both" aria-pressed="false">Ambos</button></div>
+    <div class="seg" id="perSeg" role="group" aria-label="Período"><button type="button" data-per="30" aria-pressed="true">30 días</button><button type="button" data-per="90" aria-pressed="false">90 días</button><button type="button" data-per="365" aria-pressed="false">1 año</button><button type="button" data-per="0" aria-pressed="false">Todo</button></div></div>
   <div id="v-ig"><div class="stat" id="igStat"></div>
     <div class="card"><h3>Alcance y vistas por día</h3><div class="fig" id="figIg"><svg></svg></div>
       <div class="legend"><span><i style="background:var(--red)"></i>Alcance</span><span><i style="background:var(--gold)"></i>Vistas</span><span><i style="background:var(--blue)"></i>Día con publicidad</span></div></div>
@@ -174,9 +177,10 @@ pre{overflow-x:auto;white-space:pre-wrap;background:#fffaf0;border:1px solid var
     <div class="card"><h3>Vistas por día</h3><div class="fig" id="figYt"><svg></svg></div></div>
     <div class="card"><h3>Suscriptores nuevos por día</h3><div class="fig" id="figYtS" style="min-height:200px"><svg></svg></div></div></div>
   <div id="v-both" hidden>
-    <div class="card"><h3>Cara a cara, últimos 30 días</h3><div class="cmp" id="cmp"></div></div>
+    <div class="card"><h3 id="cmpT">Cara a cara</h3><div class="cmp" id="cmp"></div></div>
     <div class="card"><h3>Vistas por día</h3><div class="fig" id="figBoth"><svg></svg></div>
       <div class="legend"><span><i style="background:#c13584"></i>Instagram</span><span><i style="background:#e11d1d"></i>YouTube</span></div></div></div>
+  <div class="card"><h3 id="topT">Publicaciones con más vistas</h3><div id="topList"></div></div>
 </section>
 
 <!-- CALENDARIO -->
@@ -202,16 +206,20 @@ pre{overflow-x:auto;white-space:pre-wrap;background:#fffaf0;border:1px solid var
 
 <!-- COSTOS -->
 <section id="s-costos" hidden>
-  <div class="head"><div><h2>Costos</h2><p>Sólo suman las filas marcadas. Podés subir tu Excel de TistCards (hojas SIMULACRO) o cualquier Excel con fecha, concepto, categoría y monto: todo lo nuevo entra sin marcar para que elijas qué cuenta.</p></div></div>
+  <div class="head"><div><h2>Costos por caja</h2><p>Cada caja con su costo del producto, la logística, el costo total y el precio de venta. Sólo suman las marcadas. Tocá un número para corregirlo.</p></div></div>
   <div class="stat" id="cStat"></div>
+  <div class="card scroll"><h3>Cajas</h3><div id="cajas"></div>
+    <details style="margin-top:12px"><summary class="note" style="cursor:pointer;font-weight:700">Agregar una caja a mano</summary>
+    <form class="form" id="fCaja" style="margin-top:10px"><label>Caja<input id="kjNom" required placeholder="Pokémon 151 (SV2A)"></label><label>Cantidad<input id="kjCant" class="num" inputmode="numeric" value="1" required></label><label>Costo del producto por caja ($)<input id="kjProd" class="num" inputmode="numeric" required></label><label>Logística por caja ($)<input id="kjLog" class="num" inputmode="numeric" value="0"></label><label>Precio de venta ($)<input id="kjVen" class="num" inputmode="numeric"></label><button class="btn" type="submit">Agregar caja</button></form></details></div>
   <div class="grid2">
-    <div class="card"><h3>En qué se va la plata</h3><div class="bars" id="cats"></div></div>
+    <div class="card"><h3>Costo total y precio de venta, por caja</h3><div class="bars" id="cBars"></div>
+      <div class="legend"><span><i style="background:var(--red)"></i>Costo total</span><span><i style="background:var(--gold)"></i>Precio de venta</span></div></div>
     <div class="card"><h3>Competencia</h3><div id="comp"></div>
       <form class="form" id="fComp" style="margin-top:14px"><label>Producto<select id="cpProd"></select></label><label>Competidor<input id="cpWho" required></label><label>Su precio<input id="cpPrice" class="num" inputmode="numeric" required></label><button class="btn" type="submit">Agregar</button></form></div>
   </div>
-  <div class="card scroll"><h3>Gastos</h3><div id="cList"></div>
-    <form class="form" id="fCosto" style="margin-top:14px"><label>Concepto<input id="ccCon" required placeholder="Fundas"></label><label>Categoría<input id="ccCat" list="catList" placeholder="Insumos"></label><datalist id="catList"><option>Mercadería</option><option>Logística</option><option>Insumos</option><option>Envíos</option><option>Impuestos</option></datalist><label>Monto ($)<input id="ccMon" class="num" inputmode="numeric" required></label><label>Fecha<input type="date" id="ccFec"></label><button class="btn" type="submit">Agregar gasto</button></form></div>
-  <div class="card"><div class="drop" id="drop"><p style="margin:0 0 12px">Subir Excel</p><label class="btn" style="color:#fff">Elegir archivo<input type="file" id="file" accept=".xlsx,.xls,.csv" hidden></label><p class="note" id="fileMsg" style="margin:10px 0 0"></p></div></div>
+  <div class="card scroll"><h3>Otros gastos</h3><p class="note" style="margin-top:0">Lo que no es de una caja: fundas, envíos, insumos, impuestos.</p><div id="cList"></div>
+    <form class="form" id="fCosto" style="margin-top:14px"><label>Concepto<input id="ccCon" required placeholder="Fundas"></label><label>Categoría<input id="ccCat" list="catList" placeholder="Insumos"></label><datalist id="catList"><option>Insumos</option><option>Envíos</option><option>Impuestos</option><option>Otros</option></datalist><label>Monto ($)<input id="ccMon" class="num" inputmode="numeric" required></label><label>Fecha<input type="date" id="ccFec"></label><button class="btn" type="submit">Agregar gasto</button></form></div>
+  <div class="card"><div class="drop" id="drop"><p style="margin:0 0 6px">Subir Excel</p><p class="note" style="margin:0 0 12px">Con tus hojas SIMULACRO: actualiza los números de las cajas que ya están y agrega las nuevas sin marcar.</p><label class="btn" style="color:#fff">Elegir archivo<input type="file" id="file" accept=".xlsx,.xls,.csv" hidden></label><p class="note" id="fileMsg" style="margin:10px 0 0"></p></div></div>
 </section>
 
 <!-- PUBLICIDAD -->
@@ -269,7 +277,7 @@ async function getFile(repo,path){try{const j=await gh(`/repos/${repo}/contents/
 const putFile=(repo,path,text,sha,message)=>gh(`/repos/${repo}/contents/${path}`,{method:'PUT',body:JSON.stringify({message,content:b64e(text),...(sha?{sha}:{})})});
 
 /* ---------- estado ---------- */
-const DEF={priv:{},proxPriv:{},extraProx:[],costos:[],ads:[],comp:[],plan:[],pend:{prod:{},nuevos:[],quitar:[]}};
+const DEF={cajas:[],priv:{},proxPriv:{},extraProx:[],costos:[],ads:[],comp:[],plan:[],pend:{prod:{},nuevos:[],quitar:[]}};
 let S=JSON.parse(JSON.stringify(DEF)),dSha=null,R=null;
 let W={src:'',sha:null,prod:[],ofer:[],prox:[]};
 let saveT=null,saving=false,again=false;
@@ -386,27 +394,37 @@ function chart(id,series,opt={}){const box=$(id);if(!box)return;const s=box.quer
   s.innerHTML=g};charts[id]();if(!box._ro){box._ro=new ResizeObserver(()=>charts[id]&&charts[id]());box._ro.observe(s)}}
 
 /* ---------- REDES ---------- */
-let net='ig';
+let net='ig',per=30;
+const perL=()=>per===30?'30 días':per===90?'90 días':per===365?'1 año':'todo el historial';
+const enPer=a=>{let x=a;if(per){const c=new Date();c.setDate(c.getDate()-per+1);const k=ymd(c);x=a.filter(r=>r.date>=k)}const i=x.findIndex(r=>(r.views||r.reach||r.inter||r.subs||r.likes));return i>0?x.slice(i):x};
 const chg=(a,k)=>{const l=sum(a.slice(-7),k),p=sum(a.slice(-14,-7),k);return p?Math.round((l-p)/p*100):null};
 const pill=c=>c==null?'':`<span class="pill ${c>=0?'ok':'bad'}">${c>=0?'+':''}${c}%</span>`;
 const tiles=a=>a.map(([v,l])=>`<div><b class="big">${esc(v)}</b><br><span>${l}</span></div>`).join('');
 const nf=n=>n==null?'—':Number(n).toLocaleString('es-AR');
-function renderRedes(){const ig=R&&R.ig||{rows:[]},yt=R&&R.yt||{rows:[]},r=ig.rows||[],y=yt.rows||[];
+function renderRedes(){const ig=R&&R.ig||{rows:[]},yt=R&&R.yt||{rows:[]},r=enPer(ig.rows||[]),y=enPer(yt.rows||[]),PL=perL();
+  document.querySelectorAll('#perSeg [data-per]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.per===per));
   $('#kSeg').textContent=ig.followers!=null?nf(ig.followers):'—';$('#kSubs').textContent=yt.subs!=null?nf(yt.subs):'—';
   const T={ig:'Instagram',yt:'YouTube',both:'Instagram y YouTube'};$('#redesT').textContent=T[net];
-  $('#redesSrc').textContent=R?'Actualizado el '+new Date(R.actualizado).toLocaleString('es-AR',{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'})+'. Se actualiza solo dos veces por día.':'Todavía no hay datos de redes. Revisá Ajustes → Conexiones.';
+  $('#redesSrc').textContent=R?'Actualizado el '+new Date(R.actualizado).toLocaleString('es-AR',{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'})+(R.fuente==='publicador'?'. Viene del Publicador del celular y se actualiza cada 3 horas.':'.')+(R.errores&&R.errores.length?' Aviso: '+R.errores.join(' · '):''):'Todavía no hay datos de redes. Conectá el Publicador en Ajustes.';
   ['ig','yt','both'].forEach(k=>{$('#v-'+k).hidden=k!==net;document.querySelector(`[data-net=${k}]`).setAttribute('aria-pressed',k===net)});
   if(net==='ig'){const adDays=new Set(S.ads.map(a=>a.fecha)),labels=r.map(x=>dLabel(x.date));
-    $('#igStat').innerHTML=tiles([[nf(ig.followers),'Seguidores'],[nf(sum(r.slice(-7),'reach')),'Alcance 7 días '+pill(chg(r,'reach'))],[nf(sum(r,'views')),'Vistas 30 días'],[nf(sum(r,'inter')),'Interacciones 30 días']]);
+    $('#igStat').innerHTML=tiles([[nf(ig.followers),'Seguidores'],[nf(sum(r.slice(-7),'reach')),'Alcance 7 días '+pill(chg(r,'reach'))],[nf(sum(r,'views')),'Vistas · '+PL],[nf(sum(r,'inter')),'Interacciones · '+PL]]);
     chart('#figIg',[{vals:r.map(x=>x.reach),c:'var(--red)'},{vals:r.map(x=>x.views),c:'var(--gold)'}],{labels,marks:r.map((x,i)=>adDays.has(x.date)?i:-1).filter(i=>i>=0)});
     chart('#figInt',[{vals:r.map(x=>x.inter),c:'var(--red)',bar:true}],{labels})}
   if(net==='yt'){const labels=y.map(x=>dLabel(x.date));
-    $('#ytStat').innerHTML=tiles([[nf(yt.subs),'Suscriptores'],[nf(sum(y,'views')),'Vistas 30 días '+pill(chg(y,'views'))],[nf(sum(y,'subs')),'Suscriptores nuevos 30 días'],[nf(Math.round(sum(y,'min')/60))+' h','Horas vistas 30 días'],[nf(sum(y,'likes')),'Me gusta 30 días'],[nf(yt.totalViews),'Vistas totales del canal']]);
+    $('#ytStat').innerHTML=tiles([[nf(yt.subs),'Suscriptores'],[nf(sum(y,'views')),'Vistas · '+PL+' '+pill(chg(y,'views'))],[nf(sum(y,'subs')),'Suscriptores nuevos · '+PL],...(sum(y,'min')?[[nf(Math.round(sum(y,'min')/60))+' h','Horas vistas · '+PL]]:[]),[nf(sum(y,'likes')),'Me gusta · '+PL],[nf(yt.totalViews),'Vistas totales del canal']]);
     chart('#figYt',[{vals:y.map(x=>x.views),c:'#e11d1d',bar:true}],{labels});chart('#figYtS',[{vals:y.map(x=>Math.max(0,x.subs)),c:'#e11d1d',bar:true}],{labels})}
-  if(net==='both'){const rows2=[['Seguidores / suscriptores',ig.followers,yt.subs],['Vistas 30 días',sum(r,'views'),sum(y,'views')],['Vistas, semana contra semana',chg(r,'views'),chg(y,'views'),1],['Interacciones / me gusta 30 días',sum(r,'inter'),sum(y,'likes')]];
+  if(net==='both'){$('#cmpT').textContent='Cara a cara · '+PL;const rows2=[['Seguidores / suscriptores',ig.followers,yt.subs],['Vistas',sum(r,'views'),sum(y,'views')],['Vistas, semana contra semana',chg(r,'views'),chg(y,'views'),1],['Interacciones / me gusta',sum(r,'inter'),sum(y,'likes')]];
     $('#cmp').innerHTML='<span class="h"></span><span class="h r">Instagram</span><span class="h r">YouTube</span>'+rows2.map(([l,a,b,p])=>`<span>${esc(l)}</span><span class="r">${p?pill(a)||'—':esc(nf(a))}</span><span class="r">${p?pill(b)||'—':esc(nf(b))}</span>`).join('');
-    const ym=new Map(y.map(x=>[x.date,x.views]));chart('#figBoth',[{vals:r.map(x=>x.views),c:'#c13584'},{vals:r.map(x=>ym.get(x.date)||0),c:'#e11d1d'}],{labels:r.map(x=>dLabel(x.date))})}}
+    const ym=new Map(y.map(x=>[x.date,x.views]));chart('#figBoth',[{vals:r.map(x=>x.views),c:'#c13584'},{vals:r.map(x=>ym.get(x.date)||0),c:'#e11d1d'}],{labels:r.map(x=>dLabel(x.date))})}
+  renderTop()}
 document.querySelector('.seg').addEventListener('click',e=>{const b=e.target.closest('[data-net]');if(!b)return;net=b.dataset.net;renderRedes()});
+$('#perSeg').addEventListener('click',e=>{const b=e.target.closest('[data-per]');if(!b)return;per=+b.dataset.per;renderRedes()});
+
+function renderTop(){const red=net==='ig'?'instagram':net==='yt'?'youtube':null;let c='';if(per){const d=new Date();d.setDate(d.getDate()-per+1);c=d.toISOString()}
+  const ps=((R&&R.posts)||[]).filter(p=>p.estado==='publicado'&&p.views!=null&&(!red||p.red===red)&&(!c||String(p.fecha)>=c)).sort((a,b)=>b.views-a.views).slice(0,10);
+  $('#topT').textContent='Publicaciones con más vistas · '+perL();
+  $('#topList').innerHTML=ps.length?ps.map(p=>`<div class="item"><time>${esc(nf(p.views))}</time><div><span class="tag ${p.red==='youtube'?'c-yt':'c-ig'}">${p.red==='youtube'?'YouTube':'Instagram'} · ${esc(new Date(p.fecha).toLocaleDateString('es-AR',{day:'numeric',month:'short',year:'2-digit'}))}</span><p>${esc(p.texto||'(sin texto)')}</p>${/^https:\/\//.test(p.url||'')?`<a href="${esc(p.url)}" target="_blank" rel="noopener">Ver ↗</a>`:''}</div><span class="note">${p.likes!=null?esc(nf(p.likes))+' ♥':''}</span></div>`).join(''):'<p class="note">Sin publicaciones en este período.</p>'}
 
 /* ---------- CALENDARIO (Publicador del celular) ---------- */
 let cMonth=new Date(),cDay=today(),editPlan=null,PB=null,PC={list:[],sha:null},pEdit=null;cMonth.setDate(1);
@@ -426,9 +444,10 @@ async function pedir(c){c.cid=Date.now().toString(36)+Math.random().toString(36)
     const r=await putFile(DATA,'publicador-cambios.json',JSON.stringify(list),f&&f.sha,'Panel: cambio en el Publicador');PC={list,sha:r.content.sha};
     setSync('ok','Guardado');toast('Listo. El celular lo aplica en unos minutos.')}catch(e){setSync('err','No se pudo: '+e.message);toast('No se pudo mandar: '+e.message)}
   pEdit=null;renderCal()}
+const ukey=u=>{u=String(u||'');const m=u.match(/(?:shorts\/|v=|youtu\.be\/)([\w-]{11})/)||u.match(/instagram\.com\/(?:p|reel|reels|tv)\/([\w-]+)/);return m?m[1]:u.replace(/\/$/,'')};
 function eventos(){const ev=[],urls=new Set();
-  for(const p of(PB&&PB.posts)||[]){Object.values(p.redes||{}).forEach(t=>t.url&&urls.add(t.url.replace(/\/$/,'')));if(p.fecha)ev.push({fecha:localDate(p.fecha),hora:localTime(p.fecha),tipo:'pub',p})}
-  for(const p of(R&&R.posts)||[])if(p.estado==='publicado'&&!urls.has(String(p.url||'').replace(/\/$/,'')))ev.push({fecha:localDate(p.fecha),hora:localTime(p.fecha),red:p.red,texto:p.texto,url:p.url,tipo:'ig',views:p.views});
+  for(const p of(PB&&PB.posts)||[]){Object.values(p.redes||{}).forEach(t=>t.url&&urls.add(ukey(t.url)));if(p.fecha)ev.push({fecha:localDate(p.fecha),hora:localTime(p.fecha),tipo:'pub',p})}
+  for(const p of(R&&R.posts)||[])if(p.estado==='publicado'&&!urls.has(ukey(p.url)))ev.push({fecha:localDate(p.fecha),hora:localTime(p.fecha),red:p.red,texto:p.texto,url:p.url,tipo:'ig',views:p.views});
   S.plan.forEach((p,i)=>ev.push({fecha:p.fecha,hora:p.hora,red:p.red,texto:p.texto,formato:p.tipo,tipo:'plan',hecho:p.hecho,i}));return ev}
 const dotsOf=x=>x.tipo==='pub'?Object.keys(x.p.redes||{}).map(n=>`<i class="${NETC[n]||'c-plan'}${editable(x.p)?' ring':''}"></i>`).join(''):`<i class="${x.tipo==='plan'?'c-plan':x.red==='youtube'?'c-yt':'c-ig'}"></i>`;
 function hace(iso){const m=Math.round((Date.now()-new Date(iso))/6e4);return m<1?'recién':m<60?`hace ${m} min`:m<1440?`hace ${Math.round(m/60)} h`:`hace ${Math.round(m/1440)} días`}
@@ -483,15 +502,26 @@ $('#fPlan').addEventListener('submit',e=>{e.preventDefault();const p={fecha:$('#
   cDay=p.fecha;const[yy,mm]=p.fecha.split('-');cMonth=new Date(+yy,+mm-1,1);$('#pTexto').value='';save();renderCal();toast('Idea anotada')});
 
 /* ---------- COSTOS ---------- */
-function renderCostos(){const on=S.costos.filter(x=>x.on!==false),tot=sum(on,'monto'),ad=sum(S.ads,'monto'),mer=sum(on.filter(x=>x.cat==='Mercadería'),'monto');
-  $('#cStat').innerHTML=tiles([[short(tot+ad),'Costos totales'],[short(mer),'Mercadería'],[short(tot-mer),'Logística y otros'],[short(ad),'Publicidad']]);
-  const cats={};on.forEach(x=>cats[x.cat]=(cats[x.cat]||0)+x.monto);if(ad)cats['Publicidad']=ad;const cs=Object.entries(cats).sort((a,b)=>b[1]-a[1]),mx=cs[0]?.[1]||1;
-  $('#cats').innerHTML=cs.length?cs.map(([k,v])=>`<div class="bar"><span>${esc(k)}</span><span class="t"><i style="width:${Math.max(.5,v/mx*100)}%;${k==='Publicidad'?'background:var(--blue)':''}"></i></span><b>${esc(short(v))}</b></div>`).join(''):'<p class="empty">Sin gastos marcados.</p>';
-  $('#cList').innerHTML=S.costos.length?`<table class="stack"><thead><tr><th>Cuenta</th><th>Concepto</th><th>Categoría</th><th>Fecha</th><th class="r">Monto</th><th></th></tr></thead><tbody>${S.costos.map((x,i)=>`<tr class="${x.on===false?'off':''}"><td><input type="checkbox" data-on="${i}"${x.on===false?'':' checked'} aria-label="Cuenta"></td><td>${esc(x.concepto)}</td><td>${esc(x.cat)}</td><td>${esc(dFull(x.fecha))}</td><td class="r">${esc(money(x.monto))}</td><td><button class="x" data-cdel="${i}" aria-label="Borrar">×</button></td></tr>`).join('')}</tbody></table>`:'<p class="empty">Sin gastos.</p>';
+const kTot=k=>(k.prod||0)+(k.log||0);
+function cajasCalc(){const on=S.cajas.filter(k=>k.on!==false);const inv=on.reduce((t,k)=>t+kTot(k)*(k.cant||0),0),conV=on.filter(k=>k.venta),vta=conV.reduce((t,k)=>t+k.venta*(k.cant||0),0),cosV=conV.reduce((t,k)=>t+kTot(k)*(k.cant||0),0);return{on,inv,vta,gan:vta-cosV,cosV}}
+function renderCostos(){if(!Array.isArray(S.cajas))S.cajas=[];const{on,inv,vta,gan,cosV}=cajasCalc(),otros=sum(S.costos.filter(x=>x.on!==false),'monto'),ad=sum(S.ads,'monto'),cant=on.reduce((t,k)=>t+(k.cant||0),0);
+  $('#cStat').innerHTML=tiles([[short(inv),`Invertido en cajas (${cant})`],[short(vta),'Si vendés todo'],[short(gan-otros-ad),'Ganancia esperada'],[cosV?Math.round(gan/cosV*100)+'%':'—','Ganancia sobre costo'],[short(otros+ad),'Otros gastos y publicidad']]);
+  const inp=(i,f,v)=>`<input class="num cell" data-k="${i}" data-kf="${f}" inputmode="numeric" value="${v==null||v===''?'':Math.round(v).toLocaleString('es-AR')}" aria-label="${f}">`;
+  $('#cajas').innerHTML=S.cajas.length?`<table class="stack"><thead><tr><th>Cuenta</th><th>Caja</th><th class="r">Cant.</th><th class="r">Costo del producto</th><th class="r">Logística</th><th class="r">Costo total</th><th class="r">Precio de venta</th><th class="r">Ganancia por caja</th><th class="r">Sobre costo</th><th class="r">Ganancia del lote</th><th></th></tr></thead><tbody>${S.cajas.map((k,i)=>{const t=kTot(k),g=k.venta?k.venta-t:null;
+    return `<tr class="${k.on===false?'off':''}"><td><input type="checkbox" data-kon="${i}"${k.on===false?'':' checked'} aria-label="Cuenta"></td><td><b>${esc(k.nombre)}</b>${k.hoja?`<br><span class="note">${esc(k.hoja)}</span>`:''}</td><td class="r">${inp(i,'cant',k.cant)}</td><td class="r">${inp(i,'prod',k.prod)}</td><td class="r">${inp(i,'log',k.log)}</td><td class="r"><b>${esc(money(t))}</b></td><td class="r">${inp(i,'venta',k.venta)}</td><td class="r">${g==null?'<span class="note">falta precio</span>':esc(money(g))}</td><td class="r">${g==null?'':`<span class="pill ${g>=0?'ok':'bad'}">${Math.round(g/t*100)}%</span>`}</td><td class="r">${g==null?'':esc(money(g*(k.cant||0)))}</td><td><button class="x" data-kdel="${i}" aria-label="Borrar">×</button></td></tr>`}).join('')}</tbody>
+    <tfoot><tr><td></td><td><b>Total marcadas</b></td><td class="r"><b>${cant}</b></td><td class="r">${esc(money(on.reduce((t,k)=>t+(k.prod||0)*(k.cant||0),0)))}</td><td class="r">${esc(money(on.reduce((t,k)=>t+(k.log||0)*(k.cant||0),0)))}</td><td class="r"><b>${esc(money(inv))}</b></td><td class="r"><b>${esc(money(vta))}</b></td><td></td><td></td><td class="r"><b>${esc(money(gan))}</b></td><td></td></tr></tfoot></table>`:'<p class="empty">Todavía no hay cajas. Subí tu Excel abajo.</p>';
+  const mx=Math.max(1,...on.map(k=>Math.max(kTot(k),k.venta||0)));
+  $('#cBars').innerHTML=on.length?on.map(k=>`<div class="bar"><span>${esc(k.nombre)}</span><span class="t" style="display:grid;gap:3px"><i style="width:${kTot(k)/mx*100}%;background:var(--red)"></i><i style="width:${(k.venta||0)/mx*100}%;background:var(--gold)"></i></span><b>${esc(short(kTot(k)))} → ${k.venta?esc(short(k.venta)):'—'}</b></div>`).join(''):'<p class="empty">Sin cajas marcadas.</p>';
+  $('#cList').innerHTML=S.costos.length?`<table class="stack"><thead><tr><th>Cuenta</th><th>Concepto</th><th>Categoría</th><th>Fecha</th><th class="r">Monto</th><th></th></tr></thead><tbody>${S.costos.map((x,i)=>`<tr class="${x.on===false?'off':''}"><td><input type="checkbox" data-on="${i}"${x.on===false?'':' checked'} aria-label="Cuenta"></td><td>${esc(x.concepto)}</td><td>${esc(x.cat)}</td><td>${esc(dFull(x.fecha))}</td><td class="r">${esc(money(x.monto))}</td><td><button class="x" data-cdel="${i}" aria-label="Borrar">×</button></td></tr>`).join('')}</tbody></table>`:'<p class="note">Sin otros gastos.</p>';
   $('#cpProd').innerHTML=rows().map(p=>`<option value="${esc(p.id)}">${esc(p.nombre)}</option>`).join('');
   const byP={};S.comp.forEach((c,i)=>(byP[c.prod]=byP[c.prod]||[]).push({...c,i}));
   $('#comp').innerHTML=Object.keys(byP).length?Object.entries(byP).map(([k,l])=>{const p=rows().find(x=>x.id===k),mine=p?p.precio:0,mx2=Math.max(mine,...l.map(x=>x.precio));
     return `<p style="margin:10px 0 6px"><b>${esc(p?p.nombre:k)}</b></p><div class="bars">${p?`<div class="bar"><span>TistCards</span><span class="t"><i style="width:${mine/mx2*100}%;background:var(--gold)"></i></span><b>${esc(money(mine))}</b></div>`:''}${l.map(c=>{const d=mine?Math.round((c.precio-mine)/mine*100):null;return `<div class="bar"><span>${esc(c.who)} <button class="x" data-ci="${c.i}" aria-label="Borrar">×</button></span><span class="t"><i style="width:${c.precio/mx2*100}%"></i></span><b>${esc(money(c.precio))} ${pill(d)}</b></div>`}).join('')}</div>`}).join(''):'<p class="note">Agregá precios de otras tiendas para comparar.</p>'}
+$('#cajas').addEventListener('change',e=>{const t=e.target;if(t.dataset.kon!=null){S.cajas[+t.dataset.kon].on=t.checked;save();setTimeout(renderAll);return}
+  if(t.dataset.kf){const k=S.cajas[+t.dataset.k],v=t.value.trim()===''?null:Math.round(num(t.value));if(t.dataset.kf==='cant'&&!(v>0))return setTimeout(renderCostos);if(k[t.dataset.kf]===v)return;k[t.dataset.kf]=v;save();setTimeout(renderAll)}});
+$('#cajas').addEventListener('click',e=>{const b=e.target.closest('[data-kdel]');if(!b)return;const k=S.cajas[+b.dataset.kdel];if(!confirm('¿Borrar '+k.nombre+'?'))return;S.cajas.splice(+b.dataset.kdel,1);save();renderAll()});
+$('#fCaja').addEventListener('submit',e=>{e.preventDefault();const p=Math.round(num($('#kjProd').value));if(!p)return;S.cajas.push({nombre:$('#kjNom').value.trim(),cant:Math.max(1,Math.round(num($('#kjCant').value))||1),prod:p,log:Math.round(num($('#kjLog').value))||0,venta:Math.round(num($('#kjVen').value))||null,on:true});
+  ['#kjNom','#kjProd','#kjVen'].forEach(x=>$(x).value='');save();renderAll();toast('Caja agregada')});
 $('#cList').addEventListener('change',e=>{const i=e.target.dataset.on;if(i==null)return;S.costos[+i].on=e.target.checked;save();renderAll()});
 $('#cList').addEventListener('click',e=>{const b=e.target.closest('[data-cdel]');if(!b)return;S.costos.splice(+b.dataset.cdel,1);save();renderAll()});
 $('#fCosto').addEventListener('submit',e=>{e.preventDefault();const m=Math.round(num($('#ccMon').value));if(!m)return;S.costos.unshift({fecha:$('#ccFec').value,concepto:$('#ccCon').value.trim(),cat:$('#ccCat').value.trim()||'Otros',monto:m,on:true});$('#ccCon').value=$('#ccMon').value='';save();renderAll()});
@@ -500,16 +530,20 @@ $('#fComp').addEventListener('submit',e=>{e.preventDefault();const pr=num($('#cp
 /* Excel */
 const col=(h,names)=>{for(const n of names){const i=h.findIndex(x=>norm(x)===n);if(i>=0)return i}for(const n of names){const i=h.findIndex(x=>norm(x).startsWith(n));if(i>=0)return i}return -1};
 const toDate=v=>{if(v instanceof Date)return ymd(v);if(typeof v==='number'&&v>20000){const d=new Date(Math.round((v-25569)*864e5));return d.toISOString().slice(0,10)}const s=String(v||'').trim();let m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);if(m)return m[1]+'-'+m[2].padStart(2,'0')+'-'+m[3].padStart(2,'0');m=s.match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{2,4})/);if(m)return(m[3].length===2?'20'+m[3]:m[3])+'-'+m[2].padStart(2,'0')+'-'+m[1].padStart(2,'0');return''};
-function readBook(sheets){const out=[];for(const[name,rows]of sheets){if(!rows.length)continue;const hi=rows.findIndex(r=>r.some(c=>/^expansi[oó]n$/i.test(String(c).trim())));
-  if(hi>=0){const h=rows[hi],iq=col(h,['cantidad de cajas','q']),ic=col(h,['compra (ars)','compra + envio (ars)','t/pesos']),il=col(h,['logistica del lote (ars)','logistica']);if(iq<0||ic<0)continue;
-    for(const r of rows.slice(hi+1)){const q=r[iq];if(!r[0]||typeof q!=='number'||q<=0||typeof r[ic]!=='number')continue;const ex=String(r[0]).trim();
-      out.push({fecha:'',concepto:`${ex} ×${q} (${name})`,cat:'Mercadería',monto:Math.round(r[ic]),on:false});if(il>=0&&typeof r[il]==='number')out.push({fecha:'',concepto:`Logística ${ex} ×${q} (${name})`,cat:'Logística',monto:Math.round(r[il]),on:false})}continue}
+function readBook(sheets){const cajas=[],gastos=[];for(const[name,rows]of sheets){if(!rows.length)continue;const hi=rows.findIndex(r=>r.some(c=>/^expansi[oó]n$/i.test(String(c).trim())));
+  if(hi>=0){const h=rows[hi],iq=col(h,['cantidad de cajas','q']),ic=col(h,['compra (ars)','compra + envio (ars)','t/pesos']),il=col(h,['logistica del lote (ars)','logistica']),iv=col(h,['venta por caja (ars)','pv box']);if(iq<0||ic<0)continue;
+    for(const r of rows.slice(hi+1)){const q=r[iq];if(!r[0]||typeof q!=='number'||q<=0||typeof r[ic]!=='number')continue;
+      cajas.push({nombre:String(r[0]).trim(),cant:q,prod:Math.round(r[ic]/q),log:il>=0&&typeof r[il]==='number'?Math.round(r[il]/q):0,venta:iv>=0&&typeof r[iv]==='number'&&r[iv]>0?Math.round(r[iv]):null,hoja:name})}continue}
   const h=rows[0].map(String),im=col(h,['monto','importe','total','costo','gasto']),id=col(h,['fecha','date','dia']),ik=col(h,['concepto','descripcion','detalle','item']),ica=col(h,['categoria','tipo','rubro']);if(im<0||(id<0&&ik<0))continue;
-  for(const r of rows.slice(1)){const m=num(r[im]);if(m)out.push({fecha:id>=0?toDate(r[id]):'',concepto:String(ik>=0?r[ik]:'')||'Sin detalle',cat:String(ica>=0?r[ica]:'')||'Otros',monto:Math.abs(Math.round(m)),on:false})}}return out}
+  for(const r of rows.slice(1)){const m=num(r[im]);if(m)gastos.push({fecha:id>=0?toDate(r[id]):'',concepto:String(ik>=0?r[ik]:'')||'Sin detalle',cat:String(ica>=0?r[ica]:'')||'Otros',monto:Math.abs(Math.round(m)),on:false})}}return{cajas,gastos}}
 async function loadXLSX(){if(window.XLSX)return;await new Promise((ok,ko)=>{const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';sc.onload=ok;sc.onerror=ko;document.head.appendChild(sc)})}
 async function handleFile(f){const msg=$('#fileMsg');msg.textContent='Leyendo…';try{await loadXLSX();const wb=XLSX.read(await f.arrayBuffer(),{type:'array',cellDates:true});
-  const r=readBook(wb.SheetNames.map(n=>[n,XLSX.utils.sheet_to_json(wb.Sheets[n],{header:1,defval:''})]));const have=new Set(S.costos.map(x=>x.concepto+'|'+x.monto));const nuevos=r.filter(x=>!have.has(x.concepto+'|'+x.monto));
-  S.costos.push(...nuevos);save();renderAll();msg.textContent=nuevos.length?`Agregué ${nuevos.length} filas sin marcar. Marcá las que cuentan en la lista de Gastos.`:'No hay filas nuevas en ese Excel.'}catch(e){msg.textContent='No pude leer el archivo.'}}
+  const r=readBook(wb.SheetNames.map(n=>[n,XLSX.utils.sheet_to_json(wb.Sheets[n],{header:1,defval:''})]));let act=0,nue=0;
+  const key=x=>norm(x.nombre)+'|'+x.hoja;
+  for(const c of r.cajas){const k=S.cajas.find(x=>key(x)===key(c));if(k){if(k.prod!==c.prod||k.log!==c.log||(c.venta&&k.venta!==c.venta)||k.cant!==c.cant){Object.assign(k,{prod:c.prod,log:c.log,cant:c.cant},c.venta?{venta:c.venta}:{});act++}}else{S.cajas.push({...c,on:false});nue++}}
+  const have=new Set(S.costos.map(x=>x.concepto+'|'+x.monto));const ng=r.gastos.filter(x=>!have.has(x.concepto+'|'+x.monto));S.costos.push(...ng);
+  save();renderAll();msg.textContent=(act||nue||ng.length)?[act?`Actualicé ${act} cajas`:'',nue?`agregué ${nue} cajas nuevas sin marcar (marcalas si cuentan)`:'',ng.length?`${ng.length} gastos nuevos sin marcar`:''].filter(Boolean).join(', ')+'.':'No hay nada nuevo en ese Excel.'
+}catch(e){msg.textContent='No pude leer el archivo.'}}
 $('#file').addEventListener('change',e=>{if(e.target.files[0])handleFile(e.target.files[0]);e.target.value=''});
 const dz=$('#drop');dz.addEventListener('dragover',e=>{e.preventDefault();dz.classList.add('over')});dz.addEventListener('dragleave',()=>dz.classList.remove('over'));dz.addEventListener('drop',e=>{e.preventDefault();dz.classList.remove('over');if(e.dataTransfer.files[0])handleFile(e.dataTransfer.files[0])});
 
@@ -527,26 +561,22 @@ $('#fAd').addEventListener('submit',e=>{e.preventDefault();const m=Math.round(nu
 $('#adList').addEventListener('click',e=>{const b=e.target.closest('[data-ai]');if(!b)return;S.ads.splice(+b.dataset.ai,1);save();renderAll()});
 
 /* ---------- AJUSTES ---------- */
-async function renderConn(){const c=$('#conn');c.innerHTML='<p class="note">Revisando…</p>';let secrets=[],run=null;
-  try{secrets=(await gh(`/repos/${DATA}/actions/secrets`)).secrets.map(s=>s.name)}catch(e){}
-  try{run=(await gh(`/repos/${DATA}/actions/runs?per_page=1`)).workflow_runs[0]}catch(e){}
-  const hasW=secrets.includes('WINDSOR_API_KEY'),errs=(R&&R.errores)||[];
+async function renderConn(){const c=$('#conn');const errs=(R&&R.errores)||[];
   c.innerHTML=`<p style="margin-top:0">Tienda: <b>${esc(STORE)}</b> <span class="pill ok">conectada</span></p>
   <p>Tus datos privados: <a href="https://github.com/${esc(DATA)}" target="_blank" rel="noopener">${esc(DATA)}</a> <span class="pill ok">privado</span></p>
-  <p>Instagram y YouTube (Windsor.ai): ${hasW?'<span class="pill ok">conectado</span>':'<span class="pill bad">falta la llave</span>'}</p>
-  ${hasW?'':`<ol class="note"><li>Entrá a <a href="https://onboard.windsor.ai" target="_blank" rel="noopener">Windsor.ai</a> y copiá tu <b>API key</b> (menú de tu cuenta → API key).</li><li>Abrí <a href="https://github.com/${esc(DATA)}/settings/secrets/actions/new" target="_blank" rel="noopener">esta página</a>, en Name poné <code>WINDSOR_API_KEY</code>, en Secret pegá la llave y tocá Add secret.</li><li>Volvé acá y tocá “Actualizar redes ahora”.</li></ol>`}
-  ${run?`<p class="note">Última actualización automática: ${esc(new Date(run.created_at).toLocaleString('es-AR'))} · ${run.conclusion==='success'?'salió bien':run.conclusion?'falló':'en curso'}</p>`:''}
-  ${errs.length?`<p class="note">Avisos: ${esc(errs.join(' · '))}</p>`:''}
+  <p>Instagram y YouTube: ${R&&R.fuente==='publicador'?`<span class="pill ok">desde el Publicador</span> <span class="note">(${esc(hace(R.actualizado))})</span>`:'<span class="pill bad">esperando al Publicador</span>'}</p>
+  <p class="note">Las estadísticas salen de las cuentas que ya conectaste en el Publicador, sin límite de tiempo: el historial se va guardando día por día.</p>
+  ${errs.length?`<p class="note" style="color:var(--red)">Avisos: ${esc(errs.join(' · '))}</p>`:''}
   <div class="btns"><button class="btn" id="bRun" type="button">Actualizar redes ahora</button></div>
   <h3 style="margin-top:22px">Publicador del celular</h3>
   ${PB?`<p>Calendario del Publicador: <span class="pill ${Date.now()-new Date(PB.actualizado)>40*6e4?'bad">sin datos nuevos':'ok">conectado'}</span> <span class="note">(último envío ${esc(hace(PB.actualizado))})</span></p>`:'<p>Calendario del Publicador: <span class="pill bad">sin conectar</span></p>'}
-  <p class="note">El Publicador sigue igual. Esto le agrega un ayudante que cada 5 minutos copia su calendario acá (y aplica los cambios que pidas desde el panel). Se hace una sola vez:</p>
+  <p class="note">El Publicador sigue igual. Esto le agrega un ayudante que cada 5 minutos copia su calendario acá (y aplica los cambios que pidas desde el panel) y cada 3 horas guarda las estadísticas de Instagram y YouTube. Se hace una sola vez:</p>
   <ol class="note"><li>En el celular abrí <b>Termux</b> (con el Publicador funcionando).</li><li>Tocá “Copiar comando”, pegalo en Termux y apretá Enter.</li><li>Cuando diga “Listo”, volvé al Calendario.</li></ol>
   <code class="cmd" id="pubCmd">curl -fsSL ${esc(location.origin)}/panel/publicador/instalar.sh | bash -s ••••••••</code>
   <div class="btns"><button class="btn gold" id="bCmd" type="button">Copiar comando</button></div>
   <p class="note">El comando lleva tu llave de GitHub: no lo compartas.</p>`;
   $('#bCmd').addEventListener('click',async()=>{const t=`curl -fsSL ${location.origin}/panel/publicador/instalar.sh | bash -s ${TOKEN}`;try{await navigator.clipboard.writeText(t);toast('Comando copiado')}catch(e){$('#pubCmd').textContent=t;toast('Mantené apretado el texto para copiarlo')}});
-  $('#bRun').addEventListener('click',async()=>{try{await gh(`/repos/${DATA}/actions/workflows/redes.yml/dispatches`,{method:'POST',body:JSON.stringify({ref:'main'})});toast('Actualizando. En 1 o 2 minutos volvé a abrir el panel.')}catch(e){toast('No se pudo: '+e.message)}})}
+  $('#bRun').addEventListener('click',()=>{if(!PB)return toast('Primero conectá el Publicador (abajo).');pedir({accion:'redes'})})}
 let installEv=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEv=e;$('#bInstall').hidden=false});
 $('#bInstall').addEventListener('click',async()=>{if(!installEv)return;installEv.prompt();installEv=null;$('#bInstall').hidden=true});
 $('#bOut').addEventListener('click',()=>{try{localStorage.removeItem('tc-token')}catch(e){}location.reload()});
@@ -567,8 +597,7 @@ async function importar(){const m=location.hash.match(/^#importar=(.+)$/);if(!m)
 async function ensureData(){const name=ME.login+'/'+DATA_NAME;try{await gh('/repos/'+name)}catch(e){if(e.status!==404)throw e;setSync('busy','Creando tu repositorio privado…');
     await gh('/user/repos',{method:'POST',body:JSON.stringify({name:DATA_NAME,private:true,auto_init:true,description:'Datos privados del Panel TistCards'})});await new Promise(r=>setTimeout(r,1500))}
   DATA=name;
-  for(const[src,dst]of[['plantilla/actualizar.mjs','actualizar.mjs'],['plantilla/redes.yml','.github/workflows/redes.yml']]){const have=await getFile(DATA,dst);if(have)continue;
-    try{const t=await(await fetch(src,{cache:'no-store'})).text();await putFile(DATA,dst,t,null,'Panel: actualización automática de redes')}catch(e){console.warn(dst,e)}}}
+}
 async function start(){$('#vLogin').hidden=true;$('#vApp').hidden=false;setSync('busy','Conectando con GitHub…');
   try{ME=await gh('/user');$('#who').textContent='Conectado como '+ME.login+'.';await ensureData();
     const [d]=await Promise.all([getFile(DATA,'datos.json'),loadStore()]);if(d){dSha=d.sha;S={...DEF,...JSON.parse(d.text)}}
