@@ -1,0 +1,18 @@
+{
+  "name": "Panel TistCards",
+  "short_name": "TistCards",
+  "description": "Gestión de la tienda TistCards: precios, stock, costos, redes y calendario.",
+  "id": "/panel/",
+  "start_url": "/panel/",
+  "scope": "/panel/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f1e4cc",
+  "theme_color": "#140d0c",
+  "lang": "es-AR",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
