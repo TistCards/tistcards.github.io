@@ -237,11 +237,12 @@ pre{overflow-x:auto;white-space:pre-wrap;background:#fffaf0;border:1px solid var
 
 <!-- PUBLICIDAD -->
 <section id="s-publicidad" hidden>
-  <div class="head"><div><h2>Publicidad en Instagram</h2><p>Anotá cada pago con el monto real que te cobraron. Si es para una caja, elegila; si es general, se reparte entre las cajas según cuántas vendiste.</p></div></div>
-  <div class="card"><form class="form" id="fAd">
+  <div class="head"><div><h2>Publicidad en Instagram</h2><p>Lo que gastás en promociones se trae solo de tu cuenta publicitaria de Meta. Elegí para qué caja fue cada campaña; si es general, se reparte entre las cajas según cuántas vendiste.</p></div></div>
+  <div class="card" id="metaCard"></div>
+  <details class="card"><summary style="cursor:pointer;font-weight:700">Anotar un pago a mano</summary><form class="form" id="fAd" style="margin-top:12px">
     <label>Fecha<input type="date" id="adDate" required></label><label>Monto ($)<input id="adAmt" class="num" inputmode="numeric" required></label>
     <label>Campaña o posteo<input id="adName" placeholder="Reel 151 Navidad"></label><label>Para qué caja<select id="adBox"></select></label>
-    <button class="btn" type="submit">Registrar</button></form></div>
+    <button class="btn" type="submit">Registrar</button></form></details>
   <div class="card scroll"><h3>Cuánto te queda por caja</h3><table class="stack" id="tMargin"><thead><tr><th>Caja</th><th class="r">Precio</th><th class="r">Costo</th><th class="r">Publicidad por caja</th><th class="r">Te queda por caja</th><th class="r">Margen</th></tr></thead><tbody></tbody></table><p class="note" id="mNote"></p></div>
   <div class="card scroll"><h3>Pagos registrados</h3><div id="adList"></div></div>
 </section>
@@ -252,6 +253,7 @@ pre{overflow-x:auto;white-space:pre-wrap;background:#fffaf0;border:1px solid var
   <div class="card"><h3>Instalar en el celular</h3><p class="note" style="margin:0">Android (Chrome): menú ⋮ → <b>Agregar a la pantalla principal</b> o <b>Instalar app</b>. iPhone (Safari): botón Compartir → <b>Agregar a inicio</b>. Queda con el logo de TistCards como una app.</p>
     <div class="btns" style="margin-top:12px"><button class="btn gold" id="bInstall" type="button" hidden>Instalar ahora</button></div></div>
   <div class="card"><h3>Conexiones</h3><div id="conn"></div></div>
+  <div class="card"><h3>Publicidad de Instagram (cuenta publicitaria de Meta)</h3><div id="metaConn"></div></div>
   <div class="card"><h3>Sesión</h3><p class="note" id="who"></p><button class="btn ghost" id="bOut" type="button">Salir de este dispositivo</button></div>
 </section>
 </main>
@@ -290,7 +292,7 @@ async function getFile(repo,path){try{const j=await gh(`/repos/${repo}/contents/
 const putFile=(repo,path,text,sha,message)=>gh(`/repos/${repo}/contents/${path}`,{method:'PUT',body:JSON.stringify({message,content:b64e(text),...(sha?{sha}:{})})});
 
 /* ---------- estado ---------- */
-const DEF={cajas:[],priv:{},proxPriv:{},extraProx:[],costos:[],ads:[],comp:[],plan:[],pend:{prod:{},nuevos:[],quitar:[]}};
+const DEF={cajas:[],adCaja:{},priv:{},proxPriv:{},extraProx:[],costos:[],ads:[],comp:[],plan:[],pend:{prod:{},nuevos:[],quitar:[]}};
 let S=JSON.parse(JSON.stringify(DEF)),dSha=null,R=null;
 let W={src:'',sha:null,prod:[],ofer:[],prox:[]};
 let saveT=null,saving=false,again=false;
@@ -601,9 +603,61 @@ function renderAds(){const rs=rows();$('#adBox').innerHTML='<option value="">Gen
     return `<tr><td><b>${esc(p.nombre)}</b><br><span class="note">${v} vendidas</span></td><td class="r">${esc(money(p.precio))}</td><td class="r">${p.costo?esc(money(p.costo)):'<span class="note">sin cargar</span>'}</td><td class="r">${v?esc(money(per)):'—'}</td><td class="r"><b>${p.costo?esc(money(left)):'—'}</b></td><td class="r">${p.costo?`<span class="pill ${mg>=0?'ok':'bad'}">${mg}%</span>`:''}</td></tr>`}).join('');
   $('#kGan').textContent=gan?short(gan):'—';
   $('#mNote').textContent=sold?`La publicidad general (${money(gen)}) se reparte entre ${sold} cajas vendidas.`:'Cargá las cajas vendidas en Tienda para repartir la publicidad.';
-  $('#adList').innerHTML=S.ads.length?`<table class="stack"><thead><tr><th>Fecha</th><th>Campaña</th><th>Caja</th><th class="r">Monto</th><th></th></tr></thead><tbody>${S.ads.map((a,i)=>[a,i]).sort((x,y)=>y[0].fecha.localeCompare(x[0].fecha)).map(([a,i])=>`<tr><td>${esc(dFull(a.fecha))}</td><td>${esc(a.nombre||'—')}</td><td>${esc(rs.find(p=>p.id===a.caja)?.nombre||'General')}</td><td class="r">${esc(money(a.monto))}</td><td><button class="x" data-ai="${i}" aria-label="Borrar">×</button></td></tr>`).join('')}</tbody></table>`:'<p class="empty">Todavía no registraste publicidad.</p>'}
+  const man=S.ads.map((a,i)=>[a,i]).filter(([a])=>!a.meta),camp={};S.ads.filter(a=>a.meta).forEach(a=>{const c=camp[a.cid]||(camp[a.cid]={cid:a.cid,nombre:a.nombre,desde:a.fecha,hasta:a.fecha,monto:0,alcance:0,clics:0});c.monto+=a.monto;c.alcance+=a.alcance||0;c.clics+=a.clics||0;if(a.fecha<c.desde)c.desde=a.fecha;if(a.fecha>c.hasta)c.hasta=a.fecha});
+  const opts=v=>'<option value="">General (se reparte)</option>'+rs.map(p=>`<option value="${esc(p.id)}"${p.id===v?' selected':''}>${esc(p.nombre)}</option>`).join('');
+  const cs=Object.values(camp).sort((x,y)=>y.hasta.localeCompare(x.hasta));
+  $('#adList').innerHTML=(cs.length?`<h3 style="margin-top:0">Campañas de Meta</h3><table class="stack"><thead><tr><th>Campaña</th><th>Fechas</th><th class="r">Alcance</th><th class="r">Clics</th><th class="r">Gastado</th><th>Para qué caja</th></tr></thead><tbody>${cs.map(c=>`<tr><td><b>${esc(c.nombre||'Sin nombre')}</b></td><td>${esc(dFull(c.desde))}${c.hasta!==c.desde?' → '+esc(dFull(c.hasta)):''}</td><td class="r">${nf(c.alcance)}</td><td class="r">${nf(c.clics)}</td><td class="r"><b>${esc(money(c.monto))}</b></td><td><select data-cid="${esc(c.cid)}" aria-label="Caja">${opts(S.adCaja&&S.adCaja[c.cid]||'')}</select></td></tr>`).join('')}</tbody></table>`:'')
+    +(man.length?`<h3 style="margin-top:${cs.length?18:0}px">Anotados a mano</h3><table class="stack"><thead><tr><th>Fecha</th><th>Campaña</th><th>Caja</th><th class="r">Monto</th><th></th></tr></thead><tbody>${man.sort((x,y)=>y[0].fecha.localeCompare(x[0].fecha)).map(([a,i])=>`<tr><td>${esc(dFull(a.fecha))}</td><td>${esc(a.nombre||'—')}</td><td>${esc(rs.find(p=>p.id===a.caja)?.nombre||'General')}</td><td class="r">${esc(money(a.monto))}</td><td><button class="x" data-ai="${i}" aria-label="Borrar">×</button></td></tr>`).join('')}</tbody></table>`:'')
+    ||'<p class="empty">Todavía no hay publicidad registrada.</p>';
+  renderMetaCard()}
 $('#fAd').addEventListener('submit',e=>{e.preventDefault();const m=Math.round(num($('#adAmt').value));if(!m)return;S.ads.push({fecha:$('#adDate').value||today(),monto:m,nombre:$('#adName').value.trim(),caja:$('#adBox').value});$('#adAmt').value=$('#adName').value='';save();renderAll();toast('Registrado: '+money(m))});
+$('#adList').addEventListener('change',e=>{const c=e.target.dataset.cid;if(c==null)return;S.adCaja=S.adCaja||{};S.adCaja[c]=e.target.value;S.ads.forEach(a=>{if(a.cid===c)a.caja=e.target.value});save();setTimeout(renderAll)});
 $('#adList').addEventListener('click',e=>{const b=e.target.closest('[data-ai]');if(!b)return;S.ads.splice(+b.dataset.ai,1);save();renderAll()});
+
+/* ---------- META (gasto en publicidad) ---------- */
+let META=null,metaSha=null,metaBusy=false;
+async function fb(path,params={}){const u=new URL(path.startsWith('http')?path:'https://graph.facebook.com/v23.0'+path);for(const[k,v]of Object.entries(params))u.searchParams.set(k,typeof v==='object'?JSON.stringify(v):v);if(!u.searchParams.has('access_token'))u.searchParams.set('access_token',META.token);
+  const r=await fetch(u);const j=await r.json().catch(()=>({}));if(!r.ok||j.error){const e=new Error(j.error?.message||('Meta '+r.status));e.code=j.error?.code;throw e}return j}
+async function loadMeta(){const f=await getFile(DATA,'meta.json');if(f){META=JSON.parse(f.text);metaSha=f.sha}}
+async function saveMeta(){try{const r=await putFile(DATA,'meta.json',JSON.stringify(META),metaSha,'Panel: cuenta publicitaria');metaSha=r.content.sha}catch(e){if(e.status===409||e.status===422){const f=await getFile(DATA,'meta.json');const r=await putFile(DATA,'meta.json',JSON.stringify(META),f&&f.sha,'Panel: cuenta publicitaria');metaSha=r.content.sha}else throw e}}
+async function syncMeta(silent){if(!META||!META.cuenta||metaBusy)return;metaBusy=true;renderMetaCard();
+  try{const rows=[];let j=await fb(`/act_${META.cuenta.id}/insights`,{level:'campaign',time_increment:1,fields:'campaign_id,campaign_name,spend,reach,impressions,clicks',time_range:{since:META.desde||'2025-01-01',until:today()},limit:500});
+    rows.push(...(j.data||[]));while(j.paging&&j.paging.next){j=await fb(j.paging.next);rows.push(...(j.data||[]))}
+    const f=(META.cuenta.currency==='ARS'?1:(+META.tasa||1742))*(1+(+META.imp||0)/100);S.adCaja=S.adCaja||{};
+    const auto=rows.filter(r=>+r.spend>0).map(r=>({fecha:r.date_start,monto:Math.round(+r.spend*f),nombre:r.campaign_name,cid:r.campaign_id,caja:S.adCaja[r.campaign_id]||'',meta:1,alcance:+r.reach||0,clics:+r.clicks||0}));
+    S.ads=[...S.ads.filter(a=>!a.meta),...auto];META.actualizado=new Date().toISOString();META.error=null;save();
+    if(!silent)toast(`Listo: ${new Set(auto.map(a=>a.cid)).size} campañas, ${money(sum(auto,'monto'))} en total`)}
+  catch(e){META.error=e.code===190?'La llave de Meta venció o se cerró la sesión. Generá una nueva en Ajustes.':e.message;if(!silent)toast('Meta: '+META.error)}
+  metaBusy=false;try{await saveMeta()}catch(e){}renderAll();if(location.hash==='#ajustes')renderMetaConn()}
+function renderMetaCard(){const c=$('#metaCard');if(!c)return;const auto=S.ads.filter(a=>a.meta),mk=today().slice(0,7);
+  if(!META||!META.cuenta){c.innerHTML=`<p style="margin:0">Conectá tu cuenta publicitaria de Meta para que el gasto se cargue solo. Es un paso, en <a href="#ajustes">Ajustes → Publicidad de Instagram</a>.</p>`;return}
+  c.innerHTML=`<div class="stat" style="margin:0 0 10px"><div><b class="big">${esc(short(sum(auto,'monto')))}</b><br><span>Gastado en total (Meta)</span></div><div><b class="big">${esc(short(sum(auto.filter(a=>a.fecha.startsWith(mk)),'monto')))}</b><br><span>Este mes</span></div><div><b class="big">${nf(new Set(auto.map(a=>a.cid)).size)}</b><br><span>Campañas</span></div></div>
+  <p class="note" style="margin:0">Cuenta: <b>${esc(META.cuenta.name)}</b>${META.actualizado?' · actualizado '+esc(hace(META.actualizado)):''}${META.cuenta.currency!=='ARS'?` · en ${esc(META.cuenta.currency)}, pasado a pesos a $${esc(nf(META.tasa||1742))}`:''}${+META.imp?` · con ${esc(META.imp)}% de impuestos sumados`:''}</p>
+  ${META.error?`<p class="note" style="color:var(--red)">${esc(META.error)}</p>`:''}
+  <div class="btns" style="margin-top:10px"><button class="btn ghost" id="bMeta" type="button"${metaBusy?' disabled':''}>${metaBusy?'Actualizando…':'Actualizar gasto'}</button></div>`;
+  $('#bMeta').addEventListener('click',()=>syncMeta(false))}
+function renderMetaConn(){const c=$('#metaConn');if(!c)return;
+  c.innerHTML=`${META&&META.cuenta?`<p style="margin-top:0">Conectada: <b>${esc(META.cuenta.name)}</b> <span class="pill ${META.error?'bad">con error':'ok">funcionando'}</span></p>${META.error?`<p class="note" style="color:var(--red)">${esc(META.error)}</p>`:''}
+    <form class="form" id="fMetaOpt"><label>Impuestos a sumar (%)<input id="mImp" class="num" inputmode="decimal" value="${esc(META.imp||0)}"></label>${META.cuenta.currency!=='ARS'?`<label>Dólar ($ por 1 ${esc(META.cuenta.currency)})<input id="mTasa" class="num" inputmode="numeric" value="${esc(META.tasa||1742)}"></label>`:''}<label>Traer desde<input type="date" id="mDesde" value="${esc(META.desde||'2025-01-01')}"></label><button class="btn" type="submit">Guardar</button></form>
+    <p class="note">Meta informa el gasto <b>sin impuestos</b>. Si en tu tarjeta te cobran IVA y percepciones, poné acá el porcentaje para ver lo que realmente te cuesta.</p>
+    <p class="note">Para cambiar de cuenta o renovar la llave, pegá una nueva abajo.</p>`:'<p style="margin-top:0">Con esto, la app lee cuánto gastaste en cada promoción de Instagram. Solo lee: no puede crear ni cambiar anuncios.</p>'}
+  <ol class="note"><li>En la compu abrí <a href="https://developers.facebook.com/tools/explorer/" target="_blank" rel="noopener">el Explorador de la API Graph de Meta</a> (entrá con tu Facebook).</li>
+  <li>A la derecha, en <b>Aplicación de Meta</b>, elegí la app de tu Publicador.</li>
+  <li>En <b>Usuario o página</b> dejá <b>Token de usuario</b>. En <b>Permisos</b> agregá <code>ads_read</code>.</li>
+  <li>Tocá <b>Generate Access Token</b> y aceptá. Si pregunta qué cuentas publicitarias, elegí la de TistCards.</li>
+  <li>Para que dure 60 días: tocá el ícono <b>i</b> al lado de la llave → <b>Abrir en la herramienta de token de acceso</b> → abajo <b>Extender token de acceso</b> → copiá la llave nueva.</li>
+  <li>Pegala acá y tocá <b>Conectar</b>.</li></ol>
+  <form class="form" id="fMeta"><label style="grid-column:1/-1">Llave de Meta<input id="mTok" autocomplete="off" placeholder="EAA…" required></label><button class="btn" type="submit">Conectar</button></form><div id="mPick"></div>
+  <p class="note">La llave se guarda en tu repositorio privado. Cuando venza (60 días), la app te avisa y repetís estos pasos.</p>`;
+  const fo=$('#fMetaOpt');if(fo)fo.addEventListener('submit',async e=>{e.preventDefault();META.imp=+String($('#mImp').value).replace(',','.')||0;if($('#mTasa'))META.tasa=Math.round(num($('#mTasa').value))||1742;META.desde=$('#mDesde').value||'2025-01-01';await saveMeta();syncMeta(false)});
+  $('#fMeta').addEventListener('submit',async e=>{e.preventDefault();const tok=$('#mTok').value.trim();if(!tok)return;const prev=META;META={...(prev||{}),token:tok,error:null};
+    try{const j=await fb('/me/adaccounts',{fields:'name,account_id,currency,account_status',limit:50});const cs=(j.data||[]);
+      if(!cs.length){META=prev;$('#mPick').innerHTML='<p class="note" style="color:var(--red)">Esa llave no ve ninguna cuenta publicitaria. Revisá que hayas agregado el permiso ads_read y elegido la cuenta de TistCards.</p>';return}
+      const elegir=async a=>{META.cuenta={id:a.account_id,name:a.name,currency:a.currency};await saveMeta();$('#mTok').value='';toast('Cuenta conectada: '+a.name);renderMetaConn();syncMeta(false)};
+      if(cs.length===1)return elegir(cs[0]);
+      $('#mPick').innerHTML='<p>¿Cuál es la cuenta de TistCards?</p>'+cs.map((a,i)=>`<button class="btn ghost" type="button" data-acc="${i}" style="margin:4px">${esc(a.name)} (${esc(a.currency)})</button>`).join('');
+      $('#mPick').onclick=ev=>{const b=ev.target.closest('[data-acc]');if(b)elegir(cs[+b.dataset.acc])}}
+    catch(err){META=prev;$('#mPick').innerHTML=`<p class="note" style="color:var(--red)">Meta no aceptó la llave: ${esc(err.message)}</p>`}})}
 
 /* ---------- AJUSTES ---------- */
 async function renderConn(){const c=$('#conn');const errs=(R&&R.errores)||[];
@@ -630,7 +684,7 @@ $('#bOut').addEventListener('click',()=>{try{localStorage.removeItem('tc-token')
 const TABS=['tienda','redes','calendario','costos','publicidad','ajustes'];
 function route(){const t=TABS.includes(location.hash.slice(1))?location.hash.slice(1):'tienda';
   TABS.forEach(x=>{$('#s-'+x).hidden=x!==t;const a=document.querySelector(`nav a[href="#${x}"]`);if(x===t)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
-  if(t==='redes')renderRedes();if(t==='calendario')renderCal();if(t==='ajustes'&&DATA)renderConn();Object.values(charts).forEach(f=>f&&f())}
+  if(t==='redes')renderRedes();if(t==='calendario')renderCal();if(t==='ajustes'&&DATA){renderConn();renderMetaConn()}Object.values(charts).forEach(f=>f&&f())}
 addEventListener('hashchange',route);
 function renderAll(){renderProd();renderCostos();renderAds();renderRedes();renderCal()}
 
@@ -648,9 +702,10 @@ async function start(){$('#vLogin').hidden=true;$('#vApp').hidden=false;setSync(
     const [d]=await Promise.all([getFile(DATA,'datos.json'),loadStore()]);if(d){dSha=d.sha;S={...DEF,...JSON.parse(d.text)}}
     const rj=await getFile(DATA,'redes.json');if(rj)R=JSON.parse(rj.text);
     try{await loadPublicador()}catch(e){console.warn(e)}
+    try{await loadMeta()}catch(e){console.warn(e)}
     await importar();
     if(!d&&!S.costos.length)await doSave();
-    renderAll();route();setSync('ok','Conectado')}
+    renderAll();route();setSync('ok','Conectado');if(META&&META.cuenta&&(!META.actualizado||Date.now()-new Date(META.actualizado)>3*3600e3))syncMeta(true)}
   catch(e){if(e.status===401){try{localStorage.removeItem('tc-token')}catch(_){}$('#vApp').hidden=true;$('#vLogin').hidden=false;$('#loginMsg').textContent='La llave no sirve o venció. Creá una nueva.';return}
     setSync('err','Error: '+e.message);toast('No se pudo conectar: '+e.message)}}
 $('#fLogin').addEventListener('submit',async e=>{e.preventDefault();TOKEN=$('#tok').value.trim();$('#loginMsg').textContent='Probando…';
