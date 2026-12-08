@@ -678,6 +678,18 @@ const PRODUCTOS = [
     nota: "Mix de cartas en japonés e inglés. Los de 5 cartas traen siempre una holográfica; los que no traen holo vienen con 7 cartas.",
     imagen: "mystery-op.webp",
     estado: "disponible"
+  },
+  {
+    id: "sobre151",
+    nombre: "Booster Pack 151",
+    juego: "Pokémon",
+    idioma: "Japonés",
+    precio: 28000,
+    cartas: "7",
+    expansiones: "SV2a · 2 holo seguras",
+    nota: "Sobre suelto de Pokémon Card 151 japonés: 7 cartas, con 2 holográficas aseguradas.",
+    imagen: "sobre-151.webp",
+    estado: "disponible"
   }
 ];
 
@@ -704,6 +716,15 @@ const OFERTAS = [
     agrega: { id: "151", cant: 2 }
   },
   {
+    id: "promo-5xsobre151",
+    titulo: "Llevando 5 sobres de 151",
+    bajada: "Te quedan a $26.000 cada uno.",
+    productos: ["sobre151"],
+    precio: 130000,
+    precioAntes: 140000,
+    agrega: { id: "sobre151", cant: 5 }
+  },
+  {
     titulo: "Egghead Crisis (EB-04)",
     bajada: "Booster box One Piece japonesa.",
     productos: ["eb04"],
@@ -717,7 +738,8 @@ const OFERTAS = [
    ese grupo cuesta "precio". Se aplica sola en el carrito.
    ====================================================== */
 const PACKS = {
-  "151": { cant: 2, precio: 1000000 }
+  "151": { cant: 2, precio: 1000000 },
+  "sobre151": { cant: 5, precio: 130000 }
 };
 
 /* ======================================================
@@ -814,7 +836,7 @@ function productCard(p) {
   t.appendChild(el("h3", null, p.nombre));
   const meta = el("div", "meta");
   meta.append(el("span", "pill fr", p.juego), el("span", "pill lang", p.idioma));
-  if (p.precioAntes) meta.appendChild(el("span", "pill bf", "Promo navideña"));
+  if (p.precioAntes || PACKS[p.id]) meta.appendChild(el("span", "pill bf", "Promo navideña"));
   t.appendChild(meta);
   head.append(logo, t);
 
@@ -903,7 +925,7 @@ function lineTotal(l) {
   if (!pk || l.q < pk.cant) return l.precio * l.q;
   return Math.floor(l.q / pk.cant) * pk.precio + (l.q % pk.cant) * l.precio;
 }
-const packNote = l => { const pk = PACKS[l.k]; return pk && l.q >= pk.cant ? " (promo " + pk.cant + " cajas por " + fmt(pk.precio) + ")" : ""; };
+const packNote = l => { const pk = PACKS[l.k]; return pk && l.q >= pk.cant ? " (promo " + pk.cant + " por " + fmt(pk.precio) + ")" : ""; };
 const cartTotal = () => cartLines().reduce((s, l) => s + lineTotal(l), 0);
 
 function cartMsg() {
