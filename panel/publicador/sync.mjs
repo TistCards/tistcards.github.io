@@ -69,7 +69,7 @@ const resumen = (p) => ({
   texto: String(p.caption || '').slice(0, 600),
   titulo: p.youtubeTitle || '',
   tipo: /^image\//.test(p.media?.mime || '') ? 'imagen' : 'video',
-  redes: Object.fromEntries(Object.entries(p.targets || {}).map(([n, t]) => [n, { estado: t.status, url: t.url || null, error: t.error || null }])),
+  redes: Object.fromEntries(Object.entries(p.targets || {}).map(([n, t]) => [n, { estado: t.status, url: t.url || null, error: t.error || null, publicada: t.publishedAt || null, ...(t.metrics ? { metricas: t.metrics, metricasAt: t.metricsAt || null } : {}) }])),
 });
 
 async function aplicarCambios(s) {
@@ -80,7 +80,7 @@ async function aplicarCambios(s) {
     if (!c?.cid || hechos.has(c.cid)) continue;
     let ok = true, error = null;
     try {
-      if (c.accion === 'redes') { s.pedirRedes = true; s.hechos.push({ cid: c.cid, ok: true, error: null, cuando: new Date().toISOString() }); continue; }
+      if (c.accion === 'redes') { s.pedirRedes = true; try { await local('/api/metrics/refresh', { method: 'POST' }); } catch (e) { log('métricas:', e.message); } s.hechos.push({ cid: c.cid, ok: true, error: null, cuando: new Date().toISOString() }); continue; }
       const actual = (await local('/api/posts')).find(p => p.id === c.id);
       if (!actual) throw new Error('Ya no existe en el Publicador');
       if (!['programada', 'pendiente'].includes(actual.status)) throw new Error('Ya salió o se está publicando: no se toca');

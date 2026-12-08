@@ -105,6 +105,7 @@ pre{overflow-x:auto;white-space:pre-wrap;background:#fffaf0;border:1px solid var
 .tag.st{background:var(--line);color:var(--ink)}.tag.st.bad{background:var(--red);color:#fff}.tag.st.ok{background:var(--ok);color:#fff}
 .pedit{display:flex;flex-wrap:wrap;gap:8px;align-items:end;margin-top:8px}.pedit textarea{width:100%;min-height:90px}
 .item .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.item .acts .btn{font-size:14px;padding:0 12px}
+.ncards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.ncard{border:1px solid var(--line);border-top:4px solid;border-radius:10px;padding:12px;background:#fffaf0}.ncard h4{margin:0 0 8px;font-size:16px}.ncard dl{display:grid;grid-template-columns:1fr auto;gap:4px 10px;margin:0;font-size:14px}.ncard dd{margin:0;font-weight:800;text-align:right;font-variant-numeric:tabular-nums}
 .cmd{display:block;word-break:break-all;background:#fffaf0;border:1px solid var(--line);border-radius:8px;padding:10px;font-size:13px}
 .item{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:start;padding:10px 0;border-bottom:1px solid var(--line)}
 .item time{font-weight:800;white-space:nowrap;min-width:3.2em}.item p{margin:0}
@@ -169,6 +170,18 @@ pre{overflow-x:auto;white-space:pre-wrap;background:#fffaf0;border:1px solid var
   <div class="head"><div><h2 id="redesT">Instagram</h2><p id="redesSrc"></p></div>
     <div class="seg" role="group" aria-label="Red"><button type="button" data-net="ig" aria-pressed="true">Instagram</button><button type="button" data-net="yt" aria-pressed="false">YouTube</button><button type="button" data-net="both" aria-pressed="false">Ambos</button></div>
     <div class="seg" id="perSeg" role="group" aria-label="Período"><button type="button" data-per="30" aria-pressed="true">30 días</button><button type="button" data-per="90" aria-pressed="false">90 días</button><button type="button" data-per="365" aria-pressed="false">1 año</button><button type="button" data-per="0" aria-pressed="false">Todo</button></div></div>
+  <div id="anPub">
+    <div class="card" id="anEmpty" hidden></div>
+    <div class="card anx"><h3 id="anT">Análisis del Publicador</h3><p id="anVerdict" style="margin-top:0"></p><div class="ncards" id="anCards"></div><p class="note" id="anUpd"></p></div>
+    <div class="grid2 anx">
+      <div class="card"><h3>Alcance por día de publicación</h3><div class="fig" id="figAn"><svg></svg></div><div class="legend" id="anLeg"></div></div>
+      <div class="card"><h3>Alcance promedio por publicación</h3><div class="bars" id="anBars"></div><h3 style="margin-top:16px">Engagement</h3><div class="bars" id="anEng"></div></div>
+      <div class="card"><h3>Mejor hora para publicar</h3><p class="note" style="margin-top:0">Alcance promedio según la hora en que salió.</p><div class="fig" id="figHoras" style="min-height:200px"><svg></svg></div></div>
+      <div class="card"><h3>Mejor día de la semana</h3><div class="fig" id="figDias" style="min-height:200px"><svg></svg></div></div>
+    </div>
+    <div class="card scroll anx"><h3>Publicaciones que mejor funcionaron</h3><div id="anTop"></div></div>
+    <h3 style="margin:22px 0 10px">Cuenta</h3>
+  </div>
   <div id="v-ig"><div class="stat" id="igStat"></div>
     <div class="card"><h3>Alcance y vistas por día</h3><div class="fig" id="figIg"><svg></svg></div>
       <div class="legend"><span><i style="background:var(--red)"></i>Alcance</span><span><i style="background:var(--gold)"></i>Vistas</span><span><i style="background:var(--blue)"></i>Día con publicidad</span></div></div>
@@ -417,10 +430,41 @@ function renderRedes(){const ig=R&&R.ig||{rows:[]},yt=R&&R.yt||{rows:[]},r=enPer
   if(net==='both'){$('#cmpT').textContent='Cara a cara · '+PL;const rows2=[['Seguidores / suscriptores',ig.followers,yt.subs],['Vistas',sum(r,'views'),sum(y,'views')],['Vistas, semana contra semana',chg(r,'views'),chg(y,'views'),1],['Interacciones / me gusta',sum(r,'inter'),sum(y,'likes')]];
     $('#cmp').innerHTML='<span class="h"></span><span class="h r">Instagram</span><span class="h r">YouTube</span>'+rows2.map(([l,a,b,p])=>`<span>${esc(l)}</span><span class="r">${p?pill(a)||'—':esc(nf(a))}</span><span class="r">${p?pill(b)||'—':esc(nf(b))}</span>`).join('');
     const ym=new Map(y.map(x=>[x.date,x.views]));chart('#figBoth',[{vals:r.map(x=>x.views),c:'#c13584'},{vals:r.map(x=>ym.get(x.date)||0),c:'#e11d1d'}],{labels:r.map(x=>dLabel(x.date))})}
-  renderTop()}
+  renderTop();renderAnalisis()}
 document.querySelector('.seg').addEventListener('click',e=>{const b=e.target.closest('[data-net]');if(!b)return;net=b.dataset.net;renderRedes()});
 $('#perSeg').addEventListener('click',e=>{const b=e.target.closest('[data-per]');if(!b)return;per=+b.dataset.per;renderRedes()});
 
+const NCOL={instagram:'#c13584',youtube:'#e11d1d',tiktok:'#111'};
+function renderAnalisis(){const box=$('#anPub');const ps=(PB&&PB.posts)||[];
+  const tieneM=ps.some(p=>Object.values(p.redes||{}).some(t=>t.metricas));
+  box.querySelectorAll('.anx').forEach(e=>e.hidden=!(PB&&tieneM));$('#anEmpty').hidden=!!(PB&&tieneM);
+  if(!PB||!tieneM){$('#anEmpty').innerHTML=`<h3>Análisis del Publicador</h3><p class="note">${PB?'El Publicador todavía no mandó las métricas de cada publicación. Hay que actualizar el ayudante del celular una vez: <a href="#ajustes">Ajustes → Publicador del celular</a> → copiá el comando y pegalo en Termux.':'Conectá el Publicador en <a href="#ajustes">Ajustes</a> para ver acá su Análisis.'}</p>`;return}
+  let desde=0;if(per){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-per+1);desde=+d}
+  const ALL=['instagram','youtube','tiktok'],K=['publicaciones','alcance','vistas','interacciones','likes','comentarios','compartidos','guardados'];
+  const items=[];for(const p of ps)for(const[n,t]of Object.entries(p.redes||{})){if(t.estado!=='publicada')continue;const f=t.publicada||p.fecha;if(!f||+new Date(f)<desde)continue;items.push({n,f,texto:p.texto,url:t.url,at:t.metricasAt,...(t.metricas||{})})}
+  let nets=net==='ig'?['instagram']:net==='yt'?['youtube']:['instagram','youtube'];
+  const its=items.filter(i=>nets.includes(i.n));
+  const pr=Object.fromEntries(nets.map(n=>[n,Object.fromEntries(K.map(k=>[k,0]))]));
+  for(const i of its){pr[i.n].publicaciones++;for(const k of K.slice(1))pr[i.n][k]+=+i[k]||0}
+  for(const v of Object.values(pr)){v.prom=v.publicaciones?Math.round(v.alcance/v.publicaciones):0;v.eng=v.alcance?+(v.interacciones/v.alcance*100).toFixed(2):0}
+  const act=nets.filter(n=>pr[n].publicaciones),best=act.slice().sort((a,b)=>pr[b].prom-pr[a].prom)[0],totR=nets.reduce((t,n)=>t+pr[n].alcance,0);
+  const horas=Array.from({length:24},(_,h)=>({h,c:0,a:0})),dias=Array.from({length:7},(_,d)=>({d,c:0,a:0}));
+  for(const i of its){if(!i.at)continue;const d=new Date(i.f);horas[d.getHours()].c++;horas[d.getHours()].a+=+i.alcance||0;dias[d.getDay()].c++;dias[d.getDay()].a+=+i.alcance||0}
+  [...horas,...dias].forEach(x=>x.p=x.c?Math.round(x.a/x.c):0);const bh=horas.filter(x=>x.c).sort((a,b)=>b.p-a.p)[0];
+  $('#anT').textContent='Análisis del Publicador · '+perL();
+  $('#anVerdict').textContent=!act.length?'No hay publicaciones del Publicador en este período.':!totR?'Hay publicaciones, pero todavía sin métricas.':(act.length>1?`${NETN[best]} es la que mejor está funcionando: ${nf(pr[best].prom)} de alcance promedio por publicación.`:`${nf(pr[best].prom)} de alcance promedio por publicación en ${NETN[best]}.`)+(bh&&totR?` Tu mejor horario hasta ahora: alrededor de las ${bh.h}:00.`:'');
+  $('#anCards').innerHTML=nets.map(n=>{const r=pr[n];return `<div class="ncard" style="border-top-color:${NCOL[n]}"><h4>${NETN[n]}</h4><dl><dt>Publicaciones</dt><dd>${nf(r.publicaciones)}</dd><dt>Alcance total</dt><dd>${nf(r.alcance)}</dd><dt>Vistas</dt><dd>${nf(r.vistas)}</dd><dt>Interacciones</dt><dd>${nf(r.interacciones)}</dd><dt>Me gusta</dt><dd>${nf(r.likes)}</dd><dt>Comentarios</dt><dd>${nf(r.comentarios)}</dd><dt>Compartidos</dt><dd>${nf(r.compartidos)}</dd><dt>Guardados</dt><dd>${nf(r.guardados)}</dd><dt>Alcance promedio</dt><dd>${nf(r.prom)}</dd><dt>Engagement</dt><dd>${r.eng.toLocaleString('es-AR')} %</dd></dl></div>`}).join('');
+  const last=its.map(i=>i.at).filter(Boolean).sort().pop();$('#anUpd').textContent=last?'Métricas del Publicador al '+new Date(last).toLocaleString('es-AR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'';
+  const bars=(k,suf='')=>{const mx=Math.max(1,...nets.map(n=>pr[n][k]));return nets.map(n=>`<div class="bar"><span>${NETN[n]}</span><span class="t"><i style="width:${pr[n][k]/mx*100}%;background:${NCOL[n]}"></i></span><b>${esc(k==='eng'?pr[n][k].toLocaleString('es-AR'):nf(pr[n][k]))}${suf}</b></div>`).join('')};
+  $('#anBars').innerHTML=bars('prom');$('#anEng').innerHTML=bars('eng',' %');
+  let ini=desde?new Date(desde):new Date(Math.min(Date.now(),...its.map(i=>+new Date(i.f))));ini.setHours(0,0,0,0);const dias2=[];for(const d=new Date(ini);d<=new Date();d.setDate(d.getDate()+1))dias2.push(ymd(d));
+  const ser=Object.fromEntries(nets.map(n=>[n,Object.fromEntries(dias2.map(d=>[d,0]))]));for(const i of its){const k=ymd(new Date(i.f));if(ser[i.n][k]!=null)ser[i.n][k]+=+i.alcance||0}
+  chart('#figAn',nets.map(n=>({vals:dias2.map(d=>ser[n][d]),c:NCOL[n]})),{labels:dias2.map(dLabel)});
+  $('#anLeg').innerHTML=nets.map(n=>`<span><i style="background:${NCOL[n]}"></i>${NETN[n]}</span>`).join('');
+  chart('#figHoras',[{vals:horas.map(x=>x.p),c:'var(--red)',bar:true}],{labels:horas.map(x=>x.h+'h')});
+  const DS=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'],ord=[1,2,3,4,5,6,0];chart('#figDias',[{vals:ord.map(d=>dias[d].p),c:'var(--gold)',bar:true}],{labels:ord.map(d=>DS[d])});
+  const top=its.slice().sort((a,b)=>(+b.alcance||+b.vistas||0)-(+a.alcance||+a.vistas||0)).slice(0,15);
+  $('#anTop').innerHTML=top.length?`<table class="stack"><thead><tr><th>Red</th><th>Publicación</th><th>Fecha</th><th class="r">Alcance</th><th class="r">Vistas</th><th class="r">Me gusta</th><th class="r">Coment.</th><th class="r">Compart.</th></tr></thead><tbody>${top.map(i=>`<tr><td><span class="tag ${NETC[i.n]}">${NETN[i.n]}</span></td><td>${/^https:\/\//.test(i.url||'')?`<a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(String(i.texto||'').split('\n')[0].slice(0,90)||'(sin texto)')}</a>`:esc(String(i.texto||'').split('\n')[0].slice(0,90))}</td><td>${esc(new Date(i.f).toLocaleDateString('es-AR',{day:'numeric',month:'short',year:'2-digit'}))}</td><td class="r">${nf(+i.alcance||0)}</td><td class="r">${nf(+i.vistas||0)}</td><td class="r">${nf(+i.likes||0)}</td><td class="r">${nf(+i.comentarios||0)}</td><td class="r">${nf(+i.compartidos||0)}</td></tr>`).join('')}</tbody></table>`:'<p class="note">Sin publicaciones en este período.</p>'}
 function renderTop(){const red=net==='ig'?'instagram':net==='yt'?'youtube':null;let c='';if(per){const d=new Date();d.setDate(d.getDate()-per+1);c=d.toISOString()}
   const ps=((R&&R.posts)||[]).filter(p=>p.estado==='publicado'&&p.views!=null&&(!red||p.red===red)&&(!c||String(p.fecha)>=c)).sort((a,b)=>b.views-a.views).slice(0,10);
   $('#topT').textContent='Publicaciones con más vistas · '+perL();
@@ -460,6 +504,7 @@ function renderPubInfo(){const ps=(PB&&PB.posts)||[],now=Date.now(),mk=today().s
 function itemPub(x){const p=x.p,ped=PC.list.filter(c=>c.id===p.id),mal=((PB&&PB.hechos)||[]).filter(h=>h.id===p.id&&!h.ok).slice(-1)[0];
   const nets=Object.entries(p.redes||{}).map(([n,t])=>`<span class="tag ${NETC[n]||'c-plan'}">${esc(NETN[n]||n)}${t.estado&&t.estado!=='esperando'?' · '+esc(ESTR[t.estado]||t.estado):''}</span>`).join(' ');
   const links=Object.entries(p.redes||{}).filter(([,t])=>t.url&&/^https:\/\//.test(t.url)).map(([n,t])=>`<a href="${esc(t.url)}" target="_blank" rel="noopener">Ver en ${esc(NETN[n]||n)} ↗</a>`).join(' · ');
+  const mets=Object.entries(p.redes||{}).filter(([,t])=>t.metricas).map(([n,t])=>{const m=t.metricas;return `${NETN[n]||n}: ${[m.vistas!=null?nf(m.vistas)+' vistas':'',m.alcance&&m.alcance!==m.vistas?nf(m.alcance)+' alcance':'',m.likes!=null?nf(m.likes)+' ♥':'',m.comentarios?nf(m.comentarios)+' coment.':''].filter(Boolean).join(' · ')}`}).join(' — ');
   const errs=Object.entries(p.redes||{}).filter(([,t])=>t.error).map(([n,t])=>`${NETN[n]||n}: ${t.error}`).join(' · ');
   const txt=String(p.texto||''),corto=txt.split('\n')[0].slice(0,140);
   let acts='';
@@ -470,7 +515,7 @@ function itemPub(x){const p=x.p,ped=PC.list.filter(c=>c.id===p.id),mal=((PB&&PB.
   else if(editable(p))acts=`<div class="acts"><button class="btn ghost" type="button" data-pe="fecha" data-id="${esc(p.id)}">Cambiar fecha</button><button class="btn ghost" type="button" data-pe="texto" data-id="${esc(p.id)}">Editar texto</button><button class="btn ghost" type="button" data-pdel="${esc(p.id)}">Borrar</button></div>`;
   return `<div class="item"><time>${esc(x.hora||'')}</time><div><span class="tag st ${p.estado==='publicada'?'ok':p.estado==='error'||p.estado==='parcial'?'bad':''}">${esc(ESTP[p.estado]||p.estado)}</span> ${nets}
     <p style="margin-top:4px">${p.titulo?'<b>'+esc(p.titulo)+'</b><br>':''}${esc(corto)}${txt.length>corto.length?`<details><summary class="note" style="cursor:pointer">Ver texto completo</summary><p style="white-space:pre-wrap">${esc(txt)}</p></details>`:''}</p>
-    ${links?`<p class="note">${links}</p>`:''}${errs?`<p class="note" style="color:var(--red)">${esc(errs)}</p>`:''}${mal?`<p class="note" style="color:var(--red)">El último cambio no se aplicó: ${esc(mal.error||'')}</p>`:''}${acts}</div><span></span></div>`}
+    ${links?`<p class="note">${links}</p>`:''}${mets?`<p class="note"><b>${esc(mets)}</b></p>`:''}${errs?`<p class="note" style="color:var(--red)">${esc(errs)}</p>`:''}${mal?`<p class="note" style="color:var(--red)">El último cambio no se aplicó: ${esc(mal.error||'')}</p>`:''}${acts}</div><span></span></div>`}
 function itemOtro(x){return `<div class="item"><time>${esc(x.hora||'')}</time><div><span class="tag ${x.tipo==='plan'?'c-plan':x.red==='youtube'?'c-yt':'c-ig'}">${x.tipo==='plan'?(x.hecho?'Idea hecha · ':'Idea · ')+esc(x.formato||'')+' · '+esc(x.red==='ambas'?'IG + YT':x.red==='youtube'?'YouTube':'Instagram'):(x.red==='youtube'?'YouTube':'Instagram')+(x.views?' · '+nf(x.views)+' vistas':'')}</span>
     <p>${esc(x.texto)}</p>${x.url&&/^https:\/\//.test(x.url)?`<a href="${esc(x.url)}" target="_blank" rel="noopener">Ver publicación ↗</a>`:''}</div>
     ${x.tipo==='plan'?`<div><button class="x" type="button" data-ok="${x.i}" aria-label="Marcar hecho">${x.hecho?'↺':'✓'}</button><button class="x" type="button" data-ed="${x.i}" aria-label="Editar">✎</button><button class="x" type="button" data-del="${x.i}" aria-label="Borrar">×</button></div>`:'<span></span>'}</div>`}
