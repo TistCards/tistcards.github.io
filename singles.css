@@ -36,3 +36,12 @@
 @media (max-width:440px){.s-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.s-lang button{padding:0 10px}.sc-body{padding:8px 9px 10px}.sc h3{font-size:.92rem}.sc-price{font-size:1.3rem}}
 @media (prefers-reduced-motion:reduce){.sc{transition:none}.sc:hover{transform:none}}
 
+.s-game{display:flex;justify-content:center;gap:10px;margin:0 0 16px}
+.chip.sgame{font-size:1rem;padding:9px 20px}
+.chip.sgame[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:#fff}
+.chip.sgame[aria-pressed="true"] .n{background:var(--gold);color:var(--night)}
+#singles.is-pk .s-bar{grid-template-columns:minmax(0,1fr) auto}
+#singles.is-pk .s-panel{grid-template-columns:repeat(3,minmax(0,1fr)) auto}
+.pill.rr{background:var(--night);color:var(--gold);border-color:var(--night)}
+.s-lang[hidden],.s-panel label[hidden]{display:none}
+@media (max-width:720px){#singles.is-pk .s-bar{grid-template-columns:1fr}#singles.is-pk .s-panel{grid-template-columns:1fr 1fr}}
