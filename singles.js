@@ -12,28 +12,16 @@ SINGLES.forEach(s => { if (!s.juego) s.juego = "One Piece"; });
 SINGLES.push(...SINGLES_PK);
 const S_JUEGOS = ["Pokémon", "One Piece"];
 
-let sub = "sellado";
-try { if (localStorage.getItem("tc-sub") === "singles") sub = "singles"; } catch (e) {}
-
-function renderSub() {
-  const box = document.getElementById("subfilters");
-  box.textContent = "";
-  [["sellado", "Cajas y sobres", PRODUCTOS.filter(p => p.juego === "One Piece" && p.estado === "disponible").length], ["singles", "Singles", SINGLES.length]].forEach(([k, l, n]) => {
-    const b = el("button", "chip sub");
-    b.type = "button";
-    b.setAttribute("aria-pressed", String(sub === k));
-    b.append(document.createTextNode(l), el("span", "n", String(n)));
-    b.addEventListener("click", () => { sub = k; try { localStorage.setItem("tc-sub", k); } catch (e) {} render(); });
-    box.appendChild(b);
-  });
-}
-
+/* Se muestra cuando en la tienda eligen un juego y después "Singles".
+   juego y cat vienen de index.html. */
 function singlesHook(grid) {
-  document.getElementById("subfilters").hidden = true;
-  const showS = filtro === "Singles";
+  const showS = cat === "singles" && juego !== "Todos";
   document.getElementById("singles").hidden = !showS;
   grid.hidden = showS;
-  if (showS) renderSingles();
+  if (showS) {
+    if (SF.juego !== juego) Object.assign(SF, { juego, idioma: "Todos", exp: "Todas", pers: "Todos", tipo: "Todos" });
+    renderSingles();
+  }
   return showS;
 }
 

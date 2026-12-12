@@ -349,56 +349,89 @@ footer a{color:var(--gold)}
 }
 @media (max-width:360px){.grid{grid-template-columns:1fr}}
 
-/* ---------- vista de a 1 o de a 2 ---------- */
+/* ---------- vista de a 1, 2 o 3 ---------- */
 .viewbar{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin:-10px 0 18px;font-weight:700;font-size:.88rem;color:var(--ink-soft)}
 .vbtn{font:inherit;font-weight:800;color:var(--ink);background:transparent;border:2px solid var(--ink);border-radius:8px;height:38px;padding:0 10px;display:inline-flex;align-items:center;gap:6px;cursor:pointer}
 .vbtn svg{width:18px;height:18px;fill:currentColor}
 .vbtn[aria-pressed="true"]{background:var(--ink);color:var(--paper-3)}
-html[data-cols="1"] .grid,html[data-cols="1"] .offers,html[data-cols="1"] .s-grid{grid-template-columns:minmax(0,1fr);max-width:460px;margin-inline:auto}
+html[data-cols="1"] .grid,html[data-cols="1"] .s-grid{grid-template-columns:minmax(0,1fr);max-width:460px;margin-inline:auto}
+html:not([data-cols="1"]) .grid,html:not([data-cols="1"]) .s-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+html[data-cols="3"] .grid,html[data-cols="3"] .s-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (min-width:721px){html:not([data-cols="1"]) .grid,html:not([data-cols="1"]) .s-grid{max-width:780px;margin-inline:auto}}
 @media (max-width:720px){
-  html[data-cols="2"] .grid,html[data-cols="2"] .offers,html[data-cols="2"] .s-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-  html[data-cols="2"] .card{padding:16px 10px 14px;outline-offset:-6px;gap:8px}
-  html[data-cols="2"] .card-head{grid-template-columns:1fr}
-  html[data-cols="2"] .card-head img{display:none}
-  html[data-cols="2"] .card h3{font-size:.9rem}
-  html[data-cols="2"] .pill{font-size:.6rem;padding:1px 5px}
-  html[data-cols="2"] .status{font-size:.72rem}
-  html[data-cols="2"] .price{font-size:1.4rem}
-  html[data-cols="2"] .price s{font-size:.8rem}
-  html[data-cols="2"] .price small{font-size:.68rem}
-  html[data-cols="2"] .specs{grid-template-columns:1fr;gap:4px;padding:6px 2px}
-  html[data-cols="2"] .specs .rose{display:none}
-  html[data-cols="2"] .spec{font-size:.85rem;gap:6px;justify-content:flex-start;white-space:normal}
-  html[data-cols="2"] .spec svg{width:16px;height:16px}
-  html[data-cols="2"] .spec span{font-size:.68rem}
-  html[data-cols="2"] .nota{display:none}
-  html[data-cols="2"] .cta{padding:9px 6px;font-size:.8rem;gap:5px}
-  html[data-cols="2"] .cta svg{width:15px;height:15px}
-  html[data-cols="2"] .card.soon-card{min-height:0;padding:20px 12px}
-  html[data-cols="2"] .soon-card h3{font-size:1.1rem}
-  html[data-cols="2"] .soon-card p{font-size:.8rem}
-  html[data-cols="2"] .soon-card .rose{width:40px;height:40px}
-  html[data-cols="2"] .offer{padding:18px 10px 14px;outline-offset:-6px;gap:8px}
-  html[data-cols="2"] .bf-badge{font-size:.62rem;padding:2px 6px}
-  html[data-cols="2"] .off{width:42px;height:42px;font-size:.78rem;top:10px;right:8px}
-  html[data-cols="2"] .off small{font-size:.48rem}
-  html[data-cols="2"] .offer h3{font-size:.95rem;padding-right:0}
-  html[data-cols="2"] .offer{padding-top:24px}
-  html[data-cols="2"] .offer h3{padding-right:30px}
-  html[data-cols="2"] .offer .bf-badge{font-size:.55rem;letter-spacing:.02em;max-width:calc(100% - 38px)}
-  html[data-cols="2"] .offer .off{width:36px;height:36px;font-size:.7rem;top:20px;right:6px}
-  html[data-cols="2"] .offer .off small{font-size:.42rem}
-  html[data-cols="2"] .offer .sub{display:none}
-  html[data-cols="2"] .offer-shot{height:130px}
-  html[data-cols="2"] .offer-shot .plus{font-size:1.2rem}
-  html[data-cols="2"] .offer-price .now{font-size:1.35rem}
-  html[data-cols="2"] .offer-price s{font-size:.8rem}
-  html[data-cols="2"] .offer-price .save{font-size:.7rem}
-  html[data-cols="2"] .card.soon-item .price{font-size:.95rem}
-  html[data-cols="2"] .shot{aspect-ratio:1}
-  html[data-cols="2"] .shot img{top:4%;left:4%;width:92%;height:92%}
-  html[data-cols="2"] .soon-ph b{font-size:1.4rem}
-  html[data-cols="2"] .soon-ph span{font-size:.55rem}
+  html:not([data-cols="1"]) .grid,html:not([data-cols="1"]) .s-grid{gap:12px}
+  html:not([data-cols="1"]) .card{padding:16px 10px 14px;outline-offset:-6px;gap:8px}
+  html:not([data-cols="1"]) .card-head{grid-template-columns:1fr}
+  html:not([data-cols="1"]) .card-head img{display:none}
+  html:not([data-cols="1"]) .card h3{font-size:.9rem}
+  html:not([data-cols="1"]) .pill{font-size:.6rem;padding:1px 5px}
+  html:not([data-cols="1"]) .status{font-size:.72rem}
+  html:not([data-cols="1"]) .price{font-size:1.4rem}
+  html:not([data-cols="1"]) .price s{font-size:.8rem}
+  html:not([data-cols="1"]) .price small{font-size:.68rem}
+  html:not([data-cols="1"]) .specs{grid-template-columns:1fr;gap:4px;padding:6px 2px}
+  html:not([data-cols="1"]) .specs .rose{display:none}
+  html:not([data-cols="1"]) .spec{font-size:.85rem;gap:6px;justify-content:flex-start;white-space:normal}
+  html:not([data-cols="1"]) .spec svg{width:16px;height:16px}
+  html:not([data-cols="1"]) .spec span{font-size:.68rem}
+  html:not([data-cols="1"]) .nota{display:none}
+  html:not([data-cols="1"]) .cta{padding:9px 6px;font-size:.8rem;gap:5px}
+  html:not([data-cols="1"]) .cta svg{width:15px;height:15px}
+  html:not([data-cols="1"]) .card.soon-card{min-height:0;padding:20px 12px}
+  html:not([data-cols="1"]) .soon-card h3{font-size:1.1rem}
+  html:not([data-cols="1"]) .soon-card p{font-size:.8rem}
+  html:not([data-cols="1"]) .soon-card .rose{width:40px;height:40px}
+  html:not([data-cols="1"]) .offer{padding:18px 10px 14px;outline-offset:-6px;gap:8px}
+  html:not([data-cols="1"]) .bf-badge{font-size:.62rem;padding:2px 6px}
+  html:not([data-cols="1"]) .off{width:42px;height:42px;font-size:.78rem;top:10px;right:8px}
+  html:not([data-cols="1"]) .off small{font-size:.48rem}
+  html:not([data-cols="1"]) .offer h3{font-size:.95rem;padding-right:0}
+  html:not([data-cols="1"]) .offer{padding-top:24px}
+  html:not([data-cols="1"]) .offer h3{padding-right:30px}
+  html:not([data-cols="1"]) .offer .bf-badge{font-size:.55rem;letter-spacing:.02em;max-width:calc(100% - 38px)}
+  html:not([data-cols="1"]) .offer .off{width:36px;height:36px;font-size:.7rem;top:20px;right:6px}
+  html:not([data-cols="1"]) .offer .off small{font-size:.42rem}
+  html:not([data-cols="1"]) .offer .sub{display:none}
+  html:not([data-cols="1"]) .offer-shot{height:130px}
+  html:not([data-cols="1"]) .offer-shot .plus{font-size:1.2rem}
+  html:not([data-cols="1"]) .offer-price .now{font-size:1.35rem}
+  html:not([data-cols="1"]) .offer-price s{font-size:.8rem}
+  html:not([data-cols="1"]) .offer-price .save{font-size:.7rem}
+  html:not([data-cols="1"]) .card.soon-item .price{font-size:.95rem}
+  html:not([data-cols="1"]) .shot{aspect-ratio:1}
+  html:not([data-cols="1"]) .shot img{top:4%;left:4%;width:92%;height:92%}
+  html:not([data-cols="1"]) .soon-ph b{font-size:1.4rem}
+  html:not([data-cols="1"]) .soon-ph span{font-size:.55rem}
+}
+
+/* de a 3 en el celular: lo justo para ver muchas */
+@media (max-width:720px){
+  html[data-cols="3"] .grid,html[data-cols="3"] .s-grid{gap:8px}
+  html[data-cols="3"] .card{padding:12px 7px 10px;outline-offset:-5px;gap:6px}
+  html[data-cols="3"] .card h3{font-size:.76rem}
+  html[data-cols="3"] .card .meta,html[data-cols="3"] .specs,html[data-cols="3"] .more,html[data-cols="3"] .price small{display:none}
+  html[data-cols="3"] .price{font-size:1.05rem}
+  html[data-cols="3"] .price s{font-size:.68rem}
+  html[data-cols="3"] .status{font-size:.62rem}
+  html[data-cols="3"] .cta{font-size:.72rem;padding:8px 3px;gap:4px}
+  html[data-cols="3"] .cta .t2{display:none}
+  html[data-cols="3"] .cta svg{width:14px;height:14px}
+  html[data-cols="3"] .offer{padding:20px 7px 10px;outline-offset:-5px;gap:6px}
+  html[data-cols="3"] .offer h3{font-size:.78rem;padding-right:0}
+  html[data-cols="3"] .offer .off,html[data-cols="3"] .offer-price .save{display:none}
+  html[data-cols="3"] .offer .bf-badge{font-size:.46rem;max-width:100%}
+  html[data-cols="3"] .offer-shot{height:90px}
+  html[data-cols="3"] .offer-price{padding-top:6px}
+  html[data-cols="3"] .offer-price .now{font-size:1.05rem}
+  html[data-cols="3"] .offer-price s{font-size:.68rem}
+  html[data-cols="3"] .media-badge{padding:3px;right:2px;bottom:2px}
+  html[data-cols="3"] .media-badge span{display:none}
+  html[data-cols="3"] .sc-img{padding:4px}
+  html[data-cols="3"] .sc-body{padding:6px 6px 8px;gap:4px}
+  html[data-cols="3"] .sc h3{font-size:.76rem}
+  html[data-cols="3"] .sc .meta{display:none}
+  html[data-cols="3"] .sc-code{font-size:.62rem}
+  html[data-cols="3"] .sc-price{font-size:1rem}
 }
 
 /* ---------- próximamente ---------- */
@@ -412,6 +445,85 @@ html[data-cols="1"] .grid,html[data-cols="1"] .offers,html[data-cols="1"] .s-gri
 .soon-ph::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22%;background:rgba(0,0,0,.28)}
 .soon-ph span{position:relative;font-weight:800;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;opacity:.9}
 .soon-ph b{position:relative;font-family:var(--display);font-weight:400;font-size:2.4rem;line-height:1;text-shadow:3px 3px 0 rgba(0,0,0,.35)}
+/* ---------- línea de lanzamiento ---------- */
+.strip{margin:18px auto 0;max-width:860px;text-align:center;font-size:.9rem;line-height:1.35;padding:7px 12px;border-top:1.5px dashed rgba(26,20,18,.35);border-bottom:1.5px dashed rgba(26,20,18,.35)}
+.strip b{color:var(--red)}
+
+/* ---------- elegir juego (círculos) ---------- */
+.games{display:flex;justify-content:center;gap:clamp(16px,6vw,40px);margin:26px 0 16px}
+.game{width:clamp(80px,23vw,108px);aspect-ratio:1;border-radius:50%;border:3px solid var(--ink);background:var(--paper-3);display:grid;place-items:center;cursor:pointer;padding:13px;font:inherit;color:var(--ink);transition:transform .15s ease, box-shadow .15s ease}
+.game img{width:100%;height:100%;object-fit:contain;display:block}
+.game.all{font-family:var(--display);font-size:clamp(1rem,4vw,1.2rem)}
+.game:hover{transform:translateY(-2px)}
+.game[aria-pressed="true"]{border-color:var(--red);box-shadow:0 0 0 4px var(--gold),0 8px 18px rgba(60,20,10,.22)}
+.game.all[aria-pressed="true"]{background:var(--ink);color:var(--paper-3);border-color:var(--ink)}
+.cats{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 0 16px}
+.cats .chip{font-size:.9rem;padding:6px 14px}
+.cats .chip[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:#fff}
+.cats .chip[aria-pressed="true"] .n{background:var(--gold);color:var(--night)}
+
+/* ---------- cartel de promos (una línea) ---------- */
+.promo-line{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin:2px 0 14px;padding:9px 14px;font:inherit;cursor:pointer;color:#fff;background:#c62828;border:2px solid #1b7a3c;border-radius:6px;box-shadow:0 3px 0 #7f1414}
+.promo-line b{font-family:var(--display);font-weight:400;font-size:1.1rem;letter-spacing:.02em}
+.promo-line .go{font-weight:800;font-size:.82rem;background:#1b7a3c;padding:2px 10px;border-radius:999px;white-space:nowrap}
+.promo-line:hover{background:#d93434}
+
+/* ---------- foto o video real del producto ---------- */
+.card,.offer{cursor:pointer}
+.offer-shot{position:relative}
+.media-badge{position:absolute;z-index:2;right:4px;bottom:4px;display:inline-flex;align-items:center;gap:5px;border:2px solid var(--paper-3);background:var(--night);color:var(--gold);font:800 .74rem var(--body);padding:4px 10px 4px 5px;border-radius:999px;cursor:pointer;box-shadow:0 4px 10px rgba(0,0,0,.3)}
+.media-badge svg{width:18px;height:18px;flex:none}
+.more{border:0;background:none;font:700 .88rem var(--body);color:var(--red);text-decoration:underline;cursor:pointer;padding:4px;align-self:center}
+.offer .more{color:#c62828}
+.cta.done{background:var(--ok)!important;box-shadow:0 3px 0 #1d4625!important;color:#fff!important}
+
+/* ---------- ventanas (detalle y promos) ---------- */
+html:has(dialog[open]){overflow:hidden}
+.dlg{padding:0;margin:auto;width:min(880px,calc(100% - 32px));max-width:none;max-height:calc(100% - 32px);background:var(--paper);color:var(--ink);border:2px solid var(--ink);box-shadow:8px 8px 0 var(--red);overflow:auto;overscroll-behavior:contain}
+.dlg.wide{width:min(1040px,calc(100% - 32px))}
+.dlg::backdrop{background:rgba(20,13,12,.6)}
+.dlg-head{position:sticky;top:0;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 8px 8px 18px;background:var(--night);color:var(--gold)}
+.dlg-head h2{font-family:var(--display);font-weight:400;font-size:1.35rem;line-height:1.1}
+.dlg-k{font-weight:800;font-size:.76rem;letter-spacing:.14em;text-transform:uppercase}
+.dlg-x{width:44px;height:44px;border:0;background:none;color:var(--paper-3);font-size:2rem;line-height:1;cursor:pointer;border-radius:50%;flex:none}
+.dlg-x:hover{background:rgba(255,255,255,.12)}
+.dlg-head.xmas{background:#c62828;color:#fff;border-bottom:3px dashed #1b7a3c}
+.dlg-head.xmas .dlg-x{color:#fff}
+.dlg-body{padding:16px}
+.dlg-sub{margin:0 0 16px;color:var(--ink-soft);text-align:center}
+.pd{display:grid;gap:16px}
+.pd-stage{background:var(--paper-3);border:2px solid var(--ink);aspect-ratio:1;display:grid;place-items:center;overflow:hidden}
+.pd-stage img{width:88%;height:88%;object-fit:contain}
+.pd-stage.is-video{background:#000}
+.pd-stage video{width:100%;height:100%;object-fit:contain;background:#000;display:block}
+.pd-thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+.pd-thumbs-l{flex-basis:100%;font-weight:700;font-size:.85rem;color:var(--ink-soft)}
+.pd-th{position:relative;width:68px;height:68px;border:2px solid var(--ink);background:var(--paper-3);padding:3px;cursor:pointer;border-radius:6px}
+.pd-th img{width:100%;height:100%;object-fit:cover;border-radius:3px;display:block}
+.pd-th[aria-pressed="true"]{border-color:var(--red);box-shadow:0 0 0 3px var(--gold)}
+.pd-th .pd-play{position:absolute;inset:0;margin:auto;width:30px;height:30px;color:#fff;filter:drop-shadow(0 1px 3px rgba(0,0,0,.7))}
+.pd-info{display:grid;gap:12px;align-content:start}
+.pd-info h2{font-family:var(--body);font-weight:800;font-size:1.45rem;line-height:1.2}
+.pd-info .meta{margin-top:-4px}
+.pd-info .price small.save-x{color:var(--ok);font-weight:800}
+.pd-dl{display:grid;grid-template-columns:auto 1fr;gap:7px 16px;margin:0;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);padding:10px 2px}
+.pd-dl dt{font-weight:600;color:var(--ink-soft)}
+.pd-dl dd{margin:0;font-weight:800;text-align:right;font-variant-numeric:tabular-nums}
+.pd-promos{display:grid;gap:8px}
+.pd-promo{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;border:2px dashed #1b7a3c;background:#fff;padding:10px 12px}
+.pd-promo b{display:block;color:#c62828;line-height:1.25}
+.pd-promo span{font-weight:800;font-variant-numeric:tabular-nums}
+.pd-promo s{color:var(--ink-soft);font-size:.85rem;margin-left:8px}
+.pd-promo .cta{width:auto;padding:9px 12px;font-size:.88rem}
+@media (min-width:721px){.pd{grid-template-columns:1fr 1fr;align-items:start}}
+@media (max-width:720px){
+  .dlg,.dlg.wide{width:100%;height:100%;max-height:100%;margin:0;border:0;box-shadow:none}
+  .dlg-head{padding-top:calc(8px + env(safe-area-inset-top,0px))}
+  .dlg-body{padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
+}
+.cart-ship{margin:0;font-size:.85rem;font-weight:700;color:var(--ink-soft)}
+.cart-ship.ok{color:var(--ok)}
+@media (prefers-reduced-motion:reduce){.game{transition:none}.game:hover{transform:none}}
 @media (prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
 </style>
 
@@ -453,6 +565,14 @@ html[data-cols="1"] .grid,html[data-cols="1"] .offers,html[data-cols="1"] .s-gri
       <rect x="5" y="2.5" width="14" height="19" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
       <path d="M12 7 L14.5 12 L12 17 L9.5 12 Z" fill="currentColor"/>
     </symbol>
+    <symbol id="i-play" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="10" fill="rgba(0,0,0,.35)" stroke="currentColor" stroke-width="2"/>
+      <path d="M10 8v8l6-4Z" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-cam" viewBox="0 0 24 24">
+      <path d="M4 7h3l2-2.5h6L17 7h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+      <circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/>
+    </symbol>
   </defs>
 </svg>
 
@@ -479,43 +599,20 @@ html[data-cols="1"] .grid,html[data-cols="1"] .offers,html[data-cols="1"] .s-gri
 </header>
 
 <main class="wrap">
-  <div class="notice" role="note">
-    <svg aria-hidden="true" style="color:var(--red)"><use href="#rose"/></svg>
-    <div>
-      <strong>Esta es la mercadería disponible hoy.</strong>
-      <span>Vamos sumando productos nuevos seguido, así que guardá este link y volvé a mirar. Si algo figura acá, lo tenemos.</span>
-    </div>
-  </div>
+  <p class="strip"><b>¡Nueva página web!</b> Las primeras 5 compras se llevan un Mystery Pack gratis</p>
 
-  <aside class="promo" aria-label="Promoción de lanzamiento">
-    <img src="mystery-op.webp" alt="Mystery Pack de One Piece" width="92" height="92">
-    <div>
-      <span class="k">¡Nueva página web!</span>
-      <h2>Las primeras 5 compras se llevan un Mystery Pack de One Piece gratis</h2>
-      <p>Hacé tu pedido desde la página y, si estás entre los primeros 5, te lo sumamos de regalo.</p>
-    </div>
-  </aside>
-
-  <section aria-labelledby="bf-title">
-    <div class="bf-head">
-      <span class="kicker">Ofertas</span>
-      <h2 id="bf-title">Promo Navideña TistCards</h2>
-      <p>Precios especiales para estas fiestas, hasta agotar stock.</p>
-    </div>
-    <div class="offers" id="offers"></div>
-  </section>
-
-  <div class="rule"><h2>Stock disponible</h2></div>
-  <div class="filters" id="filters" role="group" aria-label="Filtrar por juego"></div>
-  <div class="subfilters" id="subfilters" role="group" aria-label="Productos de One Piece" hidden></div>
+  <nav class="games" id="games" aria-label="Elegí el juego"></nav>
+  <div class="cats" id="cats" role="group" aria-label="Tipo de producto" hidden></div>
+  <button type="button" class="promo-line" id="promoLine" hidden><span aria-hidden="true">🎄</span><b id="promoLineT">Promos navideñas</b><span class="go">Ver todas ›</span></button>
   <div class="viewbar" role="group" aria-label="Cantidad de columnas">
     <span>Ver de a</span>
     <button type="button" class="vbtn" data-cols="1" aria-label="Una columna"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="8" rx="1.5"/><rect x="5" y="13" width="14" height="8" rx="1.5"/></svg>1</button>
     <button type="button" class="vbtn" data-cols="2" aria-label="Dos columnas"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg>2</button>
+    <button type="button" class="vbtn" data-cols="3" aria-label="Tres columnas"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="5.5" height="8" rx="1.2"/><rect x="9.25" y="3" width="5.5" height="8" rx="1.2"/><rect x="16.5" y="3" width="5.5" height="8" rx="1.2"/><rect x="2" y="13" width="5.5" height="8" rx="1.2"/><rect x="9.25" y="13" width="5.5" height="8" rx="1.2"/><rect x="16.5" y="13" width="5.5" height="8" rx="1.2"/></svg>3</button>
   </div>
   <div class="grid" id="grid"></div>
   <section id="singles" aria-label="Singles" hidden>
-    <div class="s-game" id="sGame" role="group" aria-label="Juego"></div>
+    <div class="s-game" id="sGame" role="group" aria-label="Juego" hidden></div>
     <div class="s-bar">
       <label class="s-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><input id="sQ" type="search" placeholder="Buscar carta por nombre" aria-label="Buscar carta por nombre" autocomplete="off"></label>
       <div class="s-lang" id="sLang" role="group" aria-label="Idioma"></div>
@@ -532,11 +629,20 @@ html[data-cols="1"] .grid,html[data-cols="1"] .offers,html[data-cols="1"] .s-gri
     <div class="s-grid" id="sGrid"></div>
   </section>
 
+  <section class="soon-sec" id="proximamente" aria-labelledby="soon-title">
+    <div class="bf-head">
+      <span class="kicker">Próximamente</span>
+      <h2 id="soon-title">Las cajas que están por llegar</h2>
+      <p>Booster boxes japonesas de Pokémon y One Piece en camino. Los precios los publicamos cuando lleguen; escribinos y te avisamos primero.</p>
+    </div>
+    <div class="grid soon-grid" id="soonGrid"></div>
+  </section>
+
   <div class="rule"><h2>Cómo comprar</h2></div>
   <div class="steps">
     <div class="step"><b>1</b><h3>Armá tu carrito</h3><p>Agregá todo lo que quieras y tocá comprar: te abre WhatsApp o Instagram con el pedido y el total ya escritos.</p></div>
     <div class="step"><b>2</b><h3>Reservá tu caja</h3><p>Te confirmamos el stock y coordinamos el pago y el día de entrega.</p></div>
-    <div class="step"><b>3</b><h3>Retiro o envío</h3><p>Retirás en Palermo o te la mandamos por Correo Pika Pika.</p></div>
+    <div class="step"><b>3</b><h3>Retiro o envío</h3><p>Retirás en Palermo o te lo mandamos: por Uber, sin costo a partir de $100.000; por Correo Pika Pika, a cargo del comprador.</p></div>
   </div>
 
   <div class="rule"><h2>Punto de retiro</h2></div>
@@ -565,21 +671,13 @@ html[data-cols="1"] .grid,html[data-cols="1"] .offers,html[data-cols="1"] .s-gri
       <dl>
         <dt>Horario</dt><dd>Retiros de 10 a 22 hs, a coordinar</dd>
         <dt>WhatsApp</dt><dd><a data-wa href="#" target="_blank" rel="noopener" style="white-space:nowrap">+54 9 387 578-5951</a></dd>
-        <dt>Envíos</dt><dd>De la mano de Correo Pika Pika (@correopikapika)</dd>
-        <dt>Costo</dt><dd>El envío está a cargo del cliente</dd>
+        <dt>Uber</dt><dd>Envío <b>sin costo</b> a partir de $100.000</dd>
+        <dt>Correo</dt><dd>Correo Pika Pika (@correopikapika), a cargo del comprador</dd>
       </dl>
       <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Medrano+y+Costa+Rica,+Palermo,+CABA" target="_blank" rel="noopener">Abrir en Google Maps</a>
     </div>
   </section>
 
-  <section class="soon-sec" id="proximamente" aria-labelledby="soon-title">
-    <div class="bf-head">
-      <span class="kicker">Próximamente</span>
-      <h2 id="soon-title">Las cajas que están por llegar</h2>
-      <p>Booster boxes japonesas de Pokémon y One Piece en camino. Los precios los publicamos cuando lleguen; escribinos y te avisamos primero.</p>
-    </div>
-    <div class="grid soon-grid" id="soonGrid"></div>
-  </section>
 
 </main>
 
@@ -599,6 +697,7 @@ html[data-cols="1"] .grid,html[data-cols="1"] .offers,html[data-cols="1"] .s-gri
   <div class="cart-list" id="cartList"></div>
   <div class="cart-foot" id="cartFoot">
     <div class="cart-total"><span>Total a pagar</span><b id="cartTotal">$0</b></div>
+    <p class="cart-ship" id="cartShip"></p>
     <p class="cart-how">¿Por dónde querés comprar?</p>
     <div class="buys">
       <a class="buy buy-wa" id="buyWa" href="#" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a>
@@ -612,6 +711,15 @@ html[data-cols="1"] .grid,html[data-cols="1"] .offers,html[data-cols="1"] .s-gri
 </aside>
 <div class="toast" id="toast" role="status" aria-live="polite"><span id="toastTxt"></span><button type="button" id="toastBtn">Ver carrito</button></div>
 
+<dialog class="dlg" id="prodDlg" aria-labelledby="pdTitle">
+  <div class="dlg-head"><span class="dlg-k" id="pdKicker"></span><button class="dlg-x" type="button" aria-label="Cerrar" data-close>×</button></div>
+  <div class="dlg-body" id="pdBody"></div>
+</dialog>
+<dialog class="dlg wide" id="promoDlg" aria-labelledby="promoTitle">
+  <div class="dlg-head xmas"><h2 id="promoTitle">Promos navideñas</h2><button class="dlg-x" type="button" aria-label="Cerrar" data-close>×</button></div>
+  <div class="dlg-body"><p class="dlg-sub" id="promoSub"></p><div class="grid" id="promoGrid"></div></div>
+</dialog>
+
 <script src="singles.js"></script>
 <script>
 /* ======================================================
@@ -620,6 +728,9 @@ html[data-cols="1"] .grid,html[data-cols="1"] .offers,html[data-cols="1"] .s-gri
    estado: "disponible" | "agotado" | "proximamente"
    juego:  "Pokémon" | "One Piece"
    precioAntes: (opcional) precio tachado cuando está en oferta
+   media: (opcional) fotos y videos reales, ej. ["v/151-1.mp4"].
+          Para cada video, una foto .webp con el mismo nombre sirve de portada.
+   Las cajas (con "sobres") van en Booster Box; el resto en Booster Packs.
    ====================================================== */
 const PRODUCTOS = [
   {
@@ -632,6 +743,7 @@ const PRODUCTOS = [
     sobres: 20,
     cartasPorSobre: 7,
     imagen: "box-151.webp",
+    media: ["v/151-1.mp4"],
     estado: "disponible"
   },
   {
@@ -695,7 +807,9 @@ const PRODUCTOS = [
 ];
 
 /* ======================================================
-   OFERTAS PROMO NAVIDEÑA: cada una arma un "posteo".
+   PROMOS: cada una arma un "posteo". Sólo se muestran si todo está en stock.
+   Si la promo es del mismo producto solo (1 producto, sin "agrega"),
+   reemplaza a la publicación normal de ese producto en el catálogo.
    productos: ids del catálogo que incluye (1 = oferta simple, 2+ = combo)
    precioAntes: precio normal, para mostrar tachado
    ====================================================== */
@@ -735,6 +849,17 @@ const OFERTAS = [
 ];
 
 /* ======================================================
+   TEMA DE LAS PROMOS: cambiar acá para Año Nuevo, Halloween, etc.
+   nombre: el cartel y el título de la ventana de promos
+   sello:  la etiqueta de cada promo
+   ====================================================== */
+const PROMO_TEMA = {
+  nombre: "Promos navideñas",
+  sello: "Promo navideña",
+  bajada: "Precios especiales para estas fiestas, hasta agotar stock."
+};
+
+/* ======================================================
    PROMOS POR CANTIDAD: llevando "cant" unidades del producto,
    ese grupo cuesta "precio". Se aplica sola en el carrito.
    ====================================================== */
@@ -764,6 +889,7 @@ const PROXIMAMENTE = [
 const JUEGOS = ["Pokémon", "One Piece"];
 const IG = "tistcards_tcg";
 const WA_NUM = "5493875785951";
+const ENVIO_GRATIS = 100000; /* envío por Uber sin costo desde este total */
 /* Instagram: en el celular abre la app directamente (Android e iPhone); en la compu, la web. */
 const UA = navigator.userAgent || "";
 const isAndroid = /Android/i.test(UA);
@@ -783,9 +909,37 @@ const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls)
 const svgUse = (id, cls) => { const ns = "http://www.w3.org/2000/svg"; const s = document.createElementNS(ns, "svg"); s.setAttribute("aria-hidden", "true"); if (cls) s.setAttribute("class", cls); const u = document.createElementNS(ns, "use"); u.setAttribute("href", "#" + id); s.appendChild(u); return s; };
 const byId = id => PRODUCTOS.find(p => p.id === id);
 
+/* ---------- promos activas: sólo las que tienen todo en stock ---------- */
+const PROMOS = () => OFERTAS.filter(o => o.productos.length && o.productos.every(id => { const p = byId(id); return p && p.estado === "disponible"; }));
+/* promo simple = el mismo producto a precio de promo: reemplaza a la publicación original */
+const esSimple = o => o.productos.length === 1 && !(o.agrega && o.agrega.cant > 1);
+const promosDe = id => PROMOS().filter(o => o.productos.includes(id));
+const catOf = p => p.sobres ? "box" : "pack";
+const CATS = [["box", "Booster Box"], ["pack", "Booster Packs"], ["singles", "Singles"]];
+const esVideo = src => /\.(mp4|webm|mov|m4v)$/i.test(src);
+const posterDe = src => src.replace(/\.\w+$/, ".webp");
+
+function mediaBadge(p) {
+  if (!p || !p.media || !p.media.length) return null;
+  const vid = p.media.some(esVideo);
+  const b = el("button", "media-badge"); b.type = "button";
+  b.setAttribute("aria-label", (vid ? "Ver video real de " : "Ver fotos reales de ") + p.nombre);
+  b.append(svgUse(vid ? "i-play" : "i-cam"), el("span", null, vid ? "Video real" : "Fotos reales"));
+  b.addEventListener("click", e => { e.stopPropagation(); openDetail(p.id, 1 + Math.max(0, p.media.findIndex(esVideo))); });
+  return b;
+}
+function moreBtn(id) {
+  const b = el("button", "more", "Ver detalle"); b.type = "button";
+  b.addEventListener("click", e => { e.stopPropagation(); openDetail(id); });
+  return b;
+}
+function clickable(c, id) {
+  c.addEventListener("click", e => { if (e.target.closest("button, a, video")) return; openDetail(id); });
+}
+
 function offerCard(o) {
   const c = el("article", "offer");
-  c.appendChild(el("span", "bf-badge", "PROMO NAVIDEÑA"));
+  c.appendChild(el("span", "bf-badge", PROMO_TEMA.sello.toUpperCase()));
   const pct = Math.round((1 - o.precio / o.precioAntes) * 100);
   if (pct > 0) { const off = el("div", "off"); off.append(document.createTextNode(pct + "%"), el("small", null, "OFF")); c.appendChild(off); }
   c.appendChild(el("h3", null, o.titulo));
@@ -798,6 +952,7 @@ function offerCard(o) {
     const img = el("img"); img.src = p.imagen; img.alt = p.nombre; img.loading = "lazy";
     shot.appendChild(img);
   });
+  const mb = mediaBadge(prods[0]); if (mb) shot.appendChild(mb);
 
   const pr = el("div", "offer-price");
   const s = el("s", null, fmt(o.precioAntes)); s.setAttribute("aria-label", "Antes " + fmt(o.precioAntes));
@@ -808,23 +963,43 @@ function offerCard(o) {
   if (agotada) { cta = el("button", "cta", "Sin stock por ahora"); cta.type = "button"; cta.disabled = true; c.classList.add("is-sold"); }
   else cta = o.agrega ? addBtn(o.agrega.id, o.agrega.cant) : addBtn(o.id || o.productos[0]);
 
-  c.append(shot, pr, cta);
+  c.append(shot, pr);
+  if (prods[0]) { c.appendChild(moreBtn(prods[0].id)); clickable(c, prods[0].id); }
+  c.appendChild(cta);
   return c;
 }
 
-let filtro = "Todos";
-try { const f = localStorage.getItem("tc-filtro"); if (f && (f === "Todos" || f === "Singles" || JUEGOS.includes(f))) filtro = f; } catch (e) {}
+/* ---------- filtros: Todos / One Piece / Pokémon y después el tipo ---------- */
+let juego = "Todos", cat = null;
+const LOGOS = { "Pokémon": "logo-pokemon.webp", "One Piece": "logo-onepiece.webp" };
 
-function renderFilters() {
-  const box = document.getElementById("filters");
+function renderGames() {
+  const box = document.getElementById("games");
   box.textContent = "";
-  ["Todos", ...JUEGOS, "Singles"].forEach(j => {
-    const n = j === "Singles" ? SINGLES.length : PRODUCTOS.filter(p => p.estado === "disponible" && (j === "Todos" || p.juego === j)).length;
+  ["Todos", "One Piece", "Pokémon"].forEach(j => {
+    const b = el("button", "game" + (j === "Todos" ? " all" : ""));
+    b.type = "button";
+    b.setAttribute("aria-pressed", String(juego === j));
+    if (j === "Todos") b.textContent = "Todos";
+    else { b.setAttribute("aria-label", j); const im = el("img"); im.src = LOGOS[j]; im.alt = ""; b.appendChild(im); }
+    b.addEventListener("click", () => { juego = j; cat = null; render(); });
+    box.appendChild(b);
+  });
+}
+
+function renderCats() {
+  const box = document.getElementById("cats");
+  box.textContent = "";
+  box.hidden = juego === "Todos";
+  if (box.hidden) return;
+  box.setAttribute("aria-label", "Productos de " + juego);
+  CATS.forEach(([k, l]) => {
+    const n = k === "singles" ? SINGLES.filter(s => s.juego === juego).length : PRODUCTOS.filter(p => p.juego === juego && p.estado === "disponible" && catOf(p) === k).length;
     const b = el("button", "chip");
-    b.type = "button"; b.id = "f-" + j.replace(/\W/g, "");
-    b.setAttribute("aria-pressed", String(j === filtro));
-    b.append(document.createTextNode(j), el("span", "n", String(n)));
-    b.addEventListener("click", () => { filtro = j; try { localStorage.setItem("tc-filtro", j); } catch (e) {} render(); });
+    b.type = "button";
+    b.setAttribute("aria-pressed", String(cat === k));
+    b.append(document.createTextNode(l), el("span", "n", String(n)));
+    b.addEventListener("click", () => { cat = cat === k ? null : k; render(); });
     box.appendChild(b);
   });
 }
@@ -837,7 +1012,7 @@ function productCard(p) {
   t.appendChild(el("h3", null, p.nombre));
   const meta = el("div", "meta");
   meta.append(el("span", "pill fr", p.juego), el("span", "pill lang", p.idioma));
-  if (p.precioAntes || PACKS[p.id]) meta.appendChild(el("span", "pill bf", "Promo navideña"));
+  if (p.estado === "disponible" && (p.precioAntes || PACKS[p.id])) meta.appendChild(el("span", "pill bf", PROMO_TEMA.sello));
   t.appendChild(meta);
   head.append(logo, t);
 
@@ -853,6 +1028,7 @@ function productCard(p) {
   const shot = el("div", "shot");
   const img = el("img"); img.src = p.imagen; img.alt = p.nombre; img.loading = "lazy";
   shot.appendChild(img);
+  const mb = mediaBadge(p); if (mb) shot.appendChild(mb);
 
   const specs = el("div", "specs");
   const rose = svgUse("rose", "rose"); rose.style.color = "var(--red)";
@@ -865,7 +1041,6 @@ function productCard(p) {
     const s2 = el("div", "spec"); s2.append(el("span", null, p.expansiones));
     specs.append(s1, rose, s2);
   }
-  if (p.foto) { shot.classList.add("photo"); }
 
   let cta;
   if (p.estado === "disponible") cta = addBtn(p.id);
@@ -873,36 +1048,144 @@ function productCard(p) {
 
   c.append(head, status, price, shot, specs);
   if (p.nota) c.appendChild(el("p", "nota", p.nota));
-  c.appendChild(cta);
-  return c;
-}
-
-function soonCard() {
-  const c = el("article", "card soon-card");
-  const r = svgUse("rose", "rose"); r.style.color = "var(--gold)";
-  c.appendChild(r);
-  c.appendChild(el("h3", null, "Se vienen más cajas"));
-  c.appendChild(el("p", null, "Estamos por sumar nuevos productos de Pokémon y One Piece. Seguinos para enterarte primero."));
-  const a = el("a", null, "@" + IG); a.href = "https://www.instagram.com/" + IG + "/"; a.target = "_blank"; a.rel = "noopener";
-  c.appendChild(a);
+  c.append(moreBtn(p.id), cta);
+  clickable(c, p.id);
   return c;
 }
 
 function render() {
-  renderFilters();
+  renderGames();
+  renderCats();
+  document.getElementById("promoLine").hidden = !PROMOS().length;
   const grid = document.getElementById("grid");
   grid.textContent = "";
   if (singlesHook(grid)) return;
   const orden = { disponible: 0, proximamente: 1, agotado: 2 };
-  const lista = PRODUCTOS.filter(p => filtro === "Todos" || p.juego === filtro).sort((a, b) => (orden[a.estado] ?? 3) - (orden[b.estado] ?? 3));
+  const lista = PRODUCTOS.filter(p => (juego === "Todos" || p.juego === juego) && (!cat || catOf(p) === cat))
+    .sort((a, b) => (orden[a.estado] ?? 3) - (orden[b.estado] ?? 3));
   if (!lista.length) {
     const e = el("div", "empty");
-    e.textContent = "Por ahora no tenemos stock de " + filtro + ". Ya estamos trayendo, escribinos y te avisamos cuando entre.";
+    const que = cat ? (CATS.find(x => x[0] === cat) || [, "productos"])[1] : "productos";
+    e.textContent = "Por ahora no tenemos " + que + (juego === "Todos" ? "" : " de " + juego) + ". Ya estamos trayendo, escribinos y te avisamos cuando entre.";
     grid.appendChild(e);
   }
-  lista.forEach(p => grid.appendChild(productCard(p)));
-  grid.appendChild(soonCard());
+  const puestas = new Set();
+  lista.forEach(p => {
+    const ps = promosDe(p.id);
+    if (!ps.some(esSimple)) grid.appendChild(productCard(p));
+    ps.forEach(o => { if (!puestas.has(o)) { puestas.add(o); grid.appendChild(offerCard(o)); } });
+  });
 }
+
+/* ---------- ventana de promos ---------- */
+function openPromos() {
+  const g = document.getElementById("promoGrid");
+  g.textContent = "";
+  PROMOS().forEach(o => g.appendChild(offerCard(o)));
+  const d = document.getElementById("promoDlg");
+  if (!d.open) d.showModal();
+  d.scrollTop = 0;
+}
+
+/* ---------- detalle del producto ---------- */
+function openDetail(id, start) {
+  const p = byId(id); if (!p) return;
+  const dlg = document.getElementById("prodDlg");
+  document.getElementById("pdKicker").textContent = p.juego + " · " + (catOf(p) === "box" ? "Booster Box" : "Booster Pack");
+  const body = document.getElementById("pdBody");
+  dlg.querySelectorAll("video").forEach(v => v.pause());
+  body.textContent = "";
+  const wrap = el("div", "pd");
+
+  const gal = el("div", "pd-gal");
+  const stage = el("div", "pd-stage");
+  const thumbs = el("div", "pd-thumbs");
+  const items = [p.imagen, ...(p.media || [])];
+  const show = i => {
+    stage.querySelectorAll("video").forEach(v => v.pause());
+    stage.textContent = "";
+    const src = items[i];
+    if (esVideo(src)) {
+      const v = el("video"); v.controls = true; v.playsInline = true; v.setAttribute("playsinline", ""); v.preload = "metadata"; v.poster = posterDe(src); v.src = src;
+      stage.classList.add("is-video"); stage.appendChild(v);
+      const pl = v.play(); if (pl && pl.catch) pl.catch(() => {});
+    } else {
+      const im = el("img"); im.src = src; im.alt = p.nombre;
+      stage.classList.remove("is-video"); stage.appendChild(im);
+    }
+    thumbs.querySelectorAll(".pd-th").forEach((b, j) => b.setAttribute("aria-pressed", String(j === i)));
+  };
+  if (items.length > 1) {
+    thumbs.appendChild(el("span", "pd-thumbs-l", "Fotos y videos reales del producto"));
+    items.forEach((src, i) => {
+      const vid = esVideo(src);
+      const b = el("button", "pd-th"); b.type = "button";
+      b.setAttribute("aria-label", vid ? "Ver video" : "Ver foto " + (i + 1));
+      const im = el("img"); im.alt = ""; im.src = vid ? posterDe(src) : src; im.onerror = () => { im.onerror = null; im.src = p.imagen; };
+      b.appendChild(im);
+      if (vid) b.appendChild(svgUse("i-play", "pd-play"));
+      b.addEventListener("click", () => show(i));
+      thumbs.appendChild(b);
+    });
+  }
+  gal.append(stage, thumbs);
+
+  const info = el("div", "pd-info");
+  const h = el("h2", null, p.nombre); h.id = "pdTitle";
+  const meta = el("div", "meta");
+  meta.append(el("span", "pill fr", p.juego), el("span", "pill lang", p.idioma));
+  if (p.estado === "disponible" && (p.precioAntes || PACKS[p.id])) meta.appendChild(el("span", "pill bf", PROMO_TEMA.sello));
+  const st = { disponible: ["status", "En stock"], agotado: ["status sold", "Agotado"], proximamente: ["status soon", "Próximamente"] }[p.estado] || ["status", p.estado];
+  const price = el("div", "price");
+  if (p.precioAntes) price.appendChild(el("s", null, fmt(p.precioAntes)));
+  price.appendChild(document.createTextNode(fmt(p.precio)));
+  if (p.precioAntes && p.estado === "disponible") price.appendChild(el("small", "save-x", "Ahorrás " + fmt(p.precioAntes - p.precio)));
+  info.append(h, meta, el("span", st[0], st[1]), price);
+
+  const extra = p.estado === "disponible" ? promosDe(p.id).filter(o => !esSimple(o)) : [];
+  if (extra.length) {
+    const box = el("div", "pd-promos");
+    extra.forEach(o => {
+      const r = el("div", "pd-promo");
+      const t = el("div");
+      t.append(el("b", null, o.titulo), el("span", null, fmt(o.precio)));
+      if (o.precioAntes) t.appendChild(el("s", null, fmt(o.precioAntes)));
+      r.append(t, o.agrega ? addBtn(o.agrega.id, o.agrega.cant) : addBtn(o.id || o.productos[0]));
+      box.appendChild(r);
+    });
+    info.appendChild(box);
+  }
+
+  const dl = el("dl", "pd-dl");
+  const row = (k, v) => { if (v == null || v === "") return; dl.append(el("dt", null, k), el("dd", null, String(v))); };
+  row("Juego", p.juego);
+  row("Idioma", p.idioma);
+  if (p.sobres) {
+    row("Sobres por caja", p.sobres);
+    row("Cartas por sobre", p.cartasPorSobre);
+    if (p.cartasPorSobre) row("Cartas en total", p.sobres * p.cartasPorSobre);
+    row("Precio por sobre", "≈ " + fmt(Math.round(p.precio / p.sobres)));
+  } else {
+    row("Cartas por sobre", p.cartas);
+    row("Detalle", p.expansiones);
+  }
+  info.appendChild(dl);
+  if (p.nota) info.appendChild(el("p", "nota", p.nota));
+  let cta;
+  if (p.estado === "disponible") cta = addBtn(p.id);
+  else { cta = el("button", "cta", p.estado === "agotado" ? "Sin stock por ahora" : "Próximamente"); cta.type = "button"; cta.disabled = true; }
+  info.appendChild(cta);
+
+  wrap.append(gal, info);
+  body.appendChild(wrap);
+  if (!dlg.open) dlg.showModal();
+  dlg.scrollTop = 0;
+  show(Math.min(start || 0, items.length - 1));
+}
+document.querySelectorAll(".dlg").forEach(d => {
+  d.addEventListener("click", e => { if (e.target === d || e.target.closest("[data-close]")) d.close(); });
+  d.addEventListener("close", () => d.querySelectorAll("video").forEach(v => v.pause()));
+});
 
 /* ======================================================
    CARRITO
@@ -937,8 +1220,16 @@ function cartMsg() {
 function addBtn(k, n) {
   const b = el("button", "cta");
   b.type = "button";
-  b.append(svgUse("i-cart"), document.createTextNode("Agregar al carrito"));
-  b.addEventListener("click", () => addToCart(k, n || 1));
+  const t = el("span", "t");
+  const label = () => { t.textContent = ""; t.append(document.createTextNode("Agregar"), el("span", "t2", " al carrito")); };
+  label();
+  b.append(svgUse("i-cart"), t);
+  b.addEventListener("click", e => {
+    e.stopPropagation();
+    addToCart(k, n || 1);
+    b.classList.add("done"); t.textContent = "¡Agregado!";
+    clearTimeout(b._t); b._t = setTimeout(() => { b.classList.remove("done"); label(); }, 1500);
+  });
   return b;
 }
 
@@ -986,6 +1277,9 @@ function renderCart() {
   });
   $("cartFoot").hidden = !lines.length;
   $("cartTotal").textContent = fmt(cartTotal());
+  const tot = cartTotal(), ship = $("cartShip");
+  ship.className = "cart-ship" + (tot >= ENVIO_GRATIS ? " ok" : "");
+  ship.textContent = tot >= ENVIO_GRATIS ? "🚚 Tenés envío sin costo por Uber." : "Sumá " + fmt(ENVIO_GRATIS - tot) + " más y el envío por Uber es sin costo.";
   const msg = cartMsg();
   $("cartMsg").textContent = msg;
   $("buyWa").href = wa(msg);
@@ -1054,23 +1348,23 @@ function soonItemCard(p) {
 const soonGrid = document.getElementById("soonGrid");
 PROXIMAMENTE.forEach(p => soonGrid.appendChild(soonItemCard(p)));
 
-/* ---------- vista de a 1 o de a 2 ---------- */
-function setCols(n, save) {
+/* ---------- vista de a 1, 2 o 3 (siempre arranca en 2) ---------- */
+function setCols(n) {
   document.documentElement.setAttribute("data-cols", n);
   document.querySelectorAll(".vbtn").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.cols === n)));
-  if (save) { try { localStorage.setItem("tc-cols", n); } catch (e) {} }
 }
-let colsIni = window.innerWidth <= 720 ? "1" : "2";
-try { const s = localStorage.getItem("tc-cols"); if (s === "1" || s === "2") colsIni = s; } catch (e) {}
-setCols(colsIni, false);
-document.querySelectorAll(".vbtn").forEach(b => b.addEventListener("click", () => setCols(b.dataset.cols, true)));
+setCols("2");
+document.querySelectorAll(".vbtn").forEach(b => b.addEventListener("click", () => setCols(b.dataset.cols)));
 
-const offersBox = document.getElementById("offers");
-OFERTAS.forEach(o => offersBox.appendChild(offerCard(o)));
+document.getElementById("promoLineT").textContent = PROMO_TEMA.nombre;
+document.getElementById("promoTitle").textContent = PROMO_TEMA.nombre;
+document.getElementById("promoSub").textContent = PROMO_TEMA.bajada;
+document.getElementById("promoLine").addEventListener("click", openPromos);
 initSingles();
-if (location.hash === "#singles") { filtro = "Singles"; }
+if (location.hash === "#singles") { juego = "Pokémon"; cat = "singles"; }
 render();
 renderCart();
+if (location.hash === "#promos") openPromos();
 </script>
 
 </body></html>
