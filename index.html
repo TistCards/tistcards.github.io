@@ -424,8 +424,6 @@ html[data-cols="3"] .grid,html[data-cols="3"] .s-grid{grid-template-columns:repe
   html[data-cols="3"] .offer-price{padding-top:6px}
   html[data-cols="3"] .offer-price .now{font-size:1.05rem}
   html[data-cols="3"] .offer-price s{font-size:.68rem}
-  html[data-cols="3"] .media-badge{padding:3px;right:2px;bottom:2px}
-  html[data-cols="3"] .media-badge span{display:none}
   html[data-cols="3"] .sc-img{padding:4px}
   html[data-cols="3"] .sc-body{padding:6px 6px 8px;gap:4px}
   html[data-cols="3"] .sc h3{font-size:.76rem}
@@ -471,11 +469,20 @@ html[data-cols="3"] .grid,html[data-cols="3"] .s-grid{grid-template-columns:repe
 /* ---------- foto o video real del producto ---------- */
 .card,.offer{cursor:pointer}
 .offer-shot{position:relative}
-.media-badge{position:absolute;z-index:2;right:4px;bottom:4px;display:inline-flex;align-items:center;gap:5px;border:2px solid var(--paper-3);background:var(--night);color:var(--gold);font:800 .74rem var(--body);padding:4px 10px 4px 5px;border-radius:999px;cursor:pointer;box-shadow:0 4px 10px rgba(0,0,0,.3)}
-.media-badge svg{width:18px;height:18px;flex:none}
 .more{border:0;background:none;font:700 .88rem var(--body);color:var(--red);text-decoration:underline;cursor:pointer;padding:4px;align-self:center}
 .offer .more{color:#c62828}
 .cta.done{background:var(--ok)!important;box-shadow:0 3px 0 #1d4625!important;color:#fff!important}
+
+.packline{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 8px;background:#e7f3ea;border:2px dashed #1b7a3c;border-radius:6px;padding:7px 8px 7px 10px;font-size:.9rem;font-weight:700;color:#14532d;line-height:1.25}
+.packline b{color:#c62828;font-variant-numeric:tabular-nums;white-space:nowrap}
+.packline .cta.mini{width:auto;padding:6px 12px;font-size:.82rem;background:#1b7a3c;color:#fff;box-shadow:0 2px 0 #13652f}
+.packline .cta.mini svg{width:15px;height:15px}
+@media (max-width:720px){
+  html:not([data-cols="1"]) .packline{font-size:.72rem;padding:5px 6px}
+  html:not([data-cols="1"]) .packline .cta.mini{width:100%;font-size:.74rem;padding:6px 4px}
+  html[data-cols="3"] .packline{font-size:.6rem;padding:4px}
+  html[data-cols="3"] .packline .cta.mini{display:none}
+}
 
 /* ---------- ventanas (detalle y promos) ---------- */
 html:has(dialog[open]){overflow:hidden}
@@ -497,7 +504,6 @@ html:has(dialog[open]){overflow:hidden}
 .pd-stage.is-video{background:#000}
 .pd-stage video{width:100%;height:100%;object-fit:contain;background:#000;display:block}
 .pd-thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
-.pd-thumbs-l{flex-basis:100%;font-weight:700;font-size:.85rem;color:var(--ink-soft)}
 .pd-th{position:relative;width:68px;height:68px;border:2px solid var(--ink);background:var(--paper-3);padding:3px;cursor:pointer;border-radius:6px}
 .pd-th img{width:100%;height:100%;object-fit:cover;border-radius:3px;display:block}
 .pd-th[aria-pressed="true"]{border-color:var(--red);box-shadow:0 0 0 3px var(--gold)}
@@ -914,20 +920,32 @@ const PROMOS = () => OFERTAS.filter(o => o.productos.length && o.productos.every
 /* promo simple = el mismo producto a precio de promo: reemplaza a la publicación original */
 const esSimple = o => o.productos.length === 1 && !(o.agrega && o.agrega.cant > 1);
 const promosDe = id => PROMOS().filter(o => o.productos.includes(id));
+/* promo por cantidad del mismo producto (ej. llevando 2): va como línea dentro de su publicación */
+const esCantidad = o => new Set(o.productos).size === 1 && !esSimple(o);
+function packLine(id) {
+  const pk = PACKS[id], p = byId(id);
+  if (!pk || !p || p.estado !== "disponible") return null;
+  const d = el("div", "packline");
+  const t = el("span");
+  t.append(document.createTextNode("Llevando " + pk.cant + " te queda a "), el("b", null, fmt(Math.round(pk.precio / pk.cant))), document.createTextNode(" c/u"));
+  const btn = addBtn(id, pk.cant, "Agregar " + pk.cant); btn.classList.add("mini");
+  d.append(t, btn);
+  return d;
+}
+function addCards(grid, lista) {
+  const puestas = new Set();
+  lista.forEach(p => {
+    const ps = promosDe(p.id).filter(o => !esCantidad(o));
+    const simple = ps.find(esSimple);
+    grid.appendChild(simple ? offerCard(simple) : productCard(p));
+    ps.forEach(o => { if (!esSimple(o) && !puestas.has(o)) { puestas.add(o); grid.appendChild(offerCard(o)); } });
+  });
+}
 const catOf = p => p.sobres ? "box" : "pack";
 const CATS = [["box", "Booster Box"], ["pack", "Booster Packs"], ["singles", "Singles"]];
 const esVideo = src => /\.(mp4|webm|mov|m4v)$/i.test(src);
 const posterDe = src => src.replace(/\.\w+$/, ".webp");
 
-function mediaBadge(p) {
-  if (!p || !p.media || !p.media.length) return null;
-  const vid = p.media.some(esVideo);
-  const b = el("button", "media-badge"); b.type = "button";
-  b.setAttribute("aria-label", (vid ? "Ver video real de " : "Ver fotos reales de ") + p.nombre);
-  b.append(svgUse(vid ? "i-play" : "i-cam"), el("span", null, vid ? "Video real" : "Fotos reales"));
-  b.addEventListener("click", e => { e.stopPropagation(); openDetail(p.id, 1 + Math.max(0, p.media.findIndex(esVideo))); });
-  return b;
-}
 function moreBtn(id) {
   const b = el("button", "more", "Ver detalle"); b.type = "button";
   b.addEventListener("click", e => { e.stopPropagation(); openDetail(id); });
@@ -952,7 +970,6 @@ function offerCard(o) {
     const img = el("img"); img.src = p.imagen; img.alt = p.nombre; img.loading = "lazy";
     shot.appendChild(img);
   });
-  const mb = mediaBadge(prods[0]); if (mb) shot.appendChild(mb);
 
   const pr = el("div", "offer-price");
   const s = el("s", null, fmt(o.precioAntes)); s.setAttribute("aria-label", "Antes " + fmt(o.precioAntes));
@@ -964,6 +981,7 @@ function offerCard(o) {
   else cta = o.agrega ? addBtn(o.agrega.id, o.agrega.cant) : addBtn(o.id || o.productos[0]);
 
   c.append(shot, pr);
+  if (new Set(o.productos).size === 1) { const pl = packLine(o.productos[0]); if (pl) c.appendChild(pl); }
   if (prods[0]) { c.appendChild(moreBtn(prods[0].id)); clickable(c, prods[0].id); }
   c.appendChild(cta);
   return c;
@@ -1023,12 +1041,10 @@ function productCard(p) {
   if (p.precioAntes) price.appendChild(el("s", null, fmt(p.precioAntes)));
   price.appendChild(document.createTextNode(fmt(p.precio)));
   if (p.sobres) price.appendChild(el("small", null, "Sale aprox. " + fmt(Math.round(p.precio / p.sobres)) + " por sobre"));
-  if (PACKS[p.id] && p.estado === "disponible") price.appendChild(el("small", "pack", "Llevando " + PACKS[p.id].cant + ": " + fmt(PACKS[p.id].precio) + " (" + fmt(PACKS[p.id].precio / PACKS[p.id].cant) + " c/u)"));
 
   const shot = el("div", "shot");
   const img = el("img"); img.src = p.imagen; img.alt = p.nombre; img.loading = "lazy";
   shot.appendChild(img);
-  const mb = mediaBadge(p); if (mb) shot.appendChild(mb);
 
   const specs = el("div", "specs");
   const rose = svgUse("rose", "rose"); rose.style.color = "var(--red)";
@@ -1046,7 +1062,9 @@ function productCard(p) {
   if (p.estado === "disponible") cta = addBtn(p.id);
   else { cta = el("button", "cta", p.estado === "agotado" ? "Sin stock por ahora" : "Próximamente"); cta.type = "button"; cta.disabled = true; }
 
-  c.append(head, status, price, shot, specs);
+  c.append(head, status, price);
+  const pl = packLine(p.id); if (pl) c.appendChild(pl);
+  c.append(shot, specs);
   if (p.nota) c.appendChild(el("p", "nota", p.nota));
   c.append(moreBtn(p.id), cta);
   clickable(c, p.id);
@@ -1069,19 +1087,14 @@ function render() {
     e.textContent = "Por ahora no tenemos " + que + (juego === "Todos" ? "" : " de " + juego) + ". Ya estamos trayendo, escribinos y te avisamos cuando entre.";
     grid.appendChild(e);
   }
-  const puestas = new Set();
-  lista.forEach(p => {
-    const ps = promosDe(p.id);
-    if (!ps.some(esSimple)) grid.appendChild(productCard(p));
-    ps.forEach(o => { if (!puestas.has(o)) { puestas.add(o); grid.appendChild(offerCard(o)); } });
-  });
+  addCards(grid, lista);
 }
 
 /* ---------- ventana de promos ---------- */
 function openPromos() {
   const g = document.getElementById("promoGrid");
   g.textContent = "";
-  PROMOS().forEach(o => g.appendChild(offerCard(o)));
+  addCards(g, PRODUCTOS.filter(p => p.estado === "disponible" && (PACKS[p.id] || promosDe(p.id).length)));
   const d = document.getElementById("promoDlg");
   if (!d.open) d.showModal();
   d.scrollTop = 0;
@@ -1116,7 +1129,6 @@ function openDetail(id, start) {
     thumbs.querySelectorAll(".pd-th").forEach((b, j) => b.setAttribute("aria-pressed", String(j === i)));
   };
   if (items.length > 1) {
-    thumbs.appendChild(el("span", "pd-thumbs-l", "Fotos y videos reales del producto"));
     items.forEach((src, i) => {
       const vid = esVideo(src);
       const b = el("button", "pd-th"); b.type = "button";
@@ -1142,7 +1154,8 @@ function openDetail(id, start) {
   if (p.precioAntes && p.estado === "disponible") price.appendChild(el("small", "save-x", "Ahorrás " + fmt(p.precioAntes - p.precio)));
   info.append(h, meta, el("span", st[0], st[1]), price);
 
-  const extra = p.estado === "disponible" ? promosDe(p.id).filter(o => !esSimple(o)) : [];
+  const pl = packLine(p.id); if (pl) info.appendChild(pl);
+  const extra = p.estado === "disponible" ? promosDe(p.id).filter(o => !esSimple(o) && !esCantidad(o)) : [];
   if (extra.length) {
     const box = el("div", "pd-promos");
     extra.forEach(o => {
@@ -1217,11 +1230,11 @@ function cartMsg() {
   return "Hola, buenas! Quisiera comprar estos productos:\n\n" + lines.join("\n") + "\n\nTotal a pagar: " + fmt(cartTotal());
 }
 
-function addBtn(k, n) {
+function addBtn(k, n, txt) {
   const b = el("button", "cta");
   b.type = "button";
   const t = el("span", "t");
-  const label = () => { t.textContent = ""; t.append(document.createTextNode("Agregar"), el("span", "t2", " al carrito")); };
+  const label = () => { t.textContent = ""; if (txt) t.textContent = txt; else t.append(document.createTextNode("Agregar"), el("span", "t2", " al carrito")); };
   label();
   b.append(svgUse("i-cart"), t);
   b.addEventListener("click", e => {
