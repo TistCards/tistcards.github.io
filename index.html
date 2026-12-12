@@ -648,7 +648,7 @@ html:has(dialog[open]){overflow:hidden}
   <div class="steps">
     <div class="step"><b>1</b><h3>Armá tu carrito</h3><p>Agregá todo lo que quieras y tocá comprar: te abre WhatsApp o Instagram con el pedido y el total ya escritos.</p></div>
     <div class="step"><b>2</b><h3>Reservá tu caja</h3><p>Te confirmamos el stock y coordinamos el pago y el día de entrega.</p></div>
-    <div class="step"><b>3</b><h3>Retiro o envío</h3><p>Retirás en Palermo o te lo mandamos: por Uber, sin costo a partir de $100.000; por Correo Pika Pika, a cargo del comprador.</p></div>
+    <div class="step"><b>3</b><h3>Retiro o envío</h3><p>Retirás en Palermo o te lo mandamos: por Uber, sin costo en CABA a partir de $100.000; por Correo Pika Pika, a cargo del comprador.</p></div>
   </div>
 
   <div class="rule"><h2>Punto de retiro</h2></div>
@@ -677,7 +677,7 @@ html:has(dialog[open]){overflow:hidden}
       <dl>
         <dt>Horario</dt><dd>Retiros de 10 a 22 hs, a coordinar</dd>
         <dt>WhatsApp</dt><dd><a data-wa href="#" target="_blank" rel="noopener" style="white-space:nowrap">+54 9 387 578-5951</a></dd>
-        <dt>Uber</dt><dd>Envío <b>sin costo</b> a partir de $100.000</dd>
+        <dt>Uber</dt><dd>Envío <b>sin costo</b> en Capital Federal (CABA) a partir de $100.000</dd>
         <dt>Correo</dt><dd>Correo Pika Pika (@correopikapika), a cargo del comprador</dd>
       </dl>
       <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Medrano+y+Costa+Rica,+Palermo,+CABA" target="_blank" rel="noopener">Abrir en Google Maps</a>
@@ -1292,7 +1292,7 @@ function renderCart() {
   $("cartTotal").textContent = fmt(cartTotal());
   const tot = cartTotal(), ship = $("cartShip");
   ship.className = "cart-ship" + (tot >= ENVIO_GRATIS ? " ok" : "");
-  ship.textContent = tot >= ENVIO_GRATIS ? "🚚 Tenés envío sin costo por Uber." : "Sumá " + fmt(ENVIO_GRATIS - tot) + " más y el envío por Uber es sin costo.";
+  ship.textContent = tot >= ENVIO_GRATIS ? "🚚 Tenés envío sin costo por Uber en CABA." : "Sumá " + fmt(ENVIO_GRATIS - tot) + " más y el envío por Uber en CABA es sin costo.";
   const msg = cartMsg();
   $("cartMsg").textContent = msg;
   $("buyWa").href = wa(msg);
