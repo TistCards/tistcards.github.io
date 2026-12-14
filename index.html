@@ -752,6 +752,18 @@ const PRODUCTOS = [
     estado: "disponible"
   },
   {
+    id: "sobre151",
+    nombre: "Booster Pack 151",
+    juego: "Pokémon",
+    idioma: "Japonés",
+    precio: 28000,
+    cartas: "7",
+    expansiones: "2 holográficas aseguradas",
+    nota: "Sobre suelto de Pokémon Card 151 japonés: 7 cartas, con 2 holográficas aseguradas.",
+    imagen: "sobre-151.webp",
+    estado: "disponible"
+  },
+  {
     id: "storm",
     nombre: "Booster Box Storm Emeralda",
     juego: "Pokémon",
@@ -796,18 +808,6 @@ const PRODUCTOS = [
     nota: "Mix de cartas en japonés e inglés. Los de 5 cartas traen siempre una holográfica; los que no traen holo vienen con 7 cartas.",
     imagen: "mystery-op.webp",
     estado: "disponible"
-  },
-  {
-    id: "sobre151",
-    nombre: "Booster Pack 151",
-    juego: "Pokémon",
-    idioma: "Japonés",
-    precio: 28000,
-    cartas: "7",
-    expansiones: "SV2a · 2 holo seguras",
-    nota: "Sobre suelto de Pokémon Card 151 japonés: 7 cartas, con 2 holográficas aseguradas.",
-    imagen: "sobre-151.webp",
-    estado: "disponible"
   }
 ];
 
@@ -825,6 +825,12 @@ const OFERTAS = [
     productos: ["151"],
     precio: 550000,
     precioAntes: 750000
+  },
+  {
+    titulo: "Booster Pack 151",
+    bajada: "Sobre japonés de 7 cartas, 2 holográficas aseguradas.",
+    productos: ["sobre151"],
+    precio: 28000
   },
   {
     id: "promo-2x151",
@@ -957,7 +963,7 @@ function clickable(c, id) {
 function offerCard(o) {
   const c = el("article", "offer");
   c.appendChild(el("span", "bf-badge", PROMO_TEMA.sello.toUpperCase()));
-  const pct = Math.round((1 - o.precio / o.precioAntes) * 100);
+  const pct = o.precioAntes ? Math.round((1 - o.precio / o.precioAntes) * 100) : 0;
   if (pct > 0) { const off = el("div", "off"); off.append(document.createTextNode(pct + "%"), el("small", null, "OFF")); c.appendChild(off); }
   c.appendChild(el("h3", null, o.titulo));
   if (o.bajada) c.appendChild(el("p", "sub", o.bajada));
@@ -971,8 +977,11 @@ function offerCard(o) {
   });
 
   const pr = el("div", "offer-price");
-  const s = el("s", null, fmt(o.precioAntes)); s.setAttribute("aria-label", "Antes " + fmt(o.precioAntes));
-  pr.append(el("span", "now", fmt(o.precio)), s, el("span", "save", "Ahorrás " + fmt(o.precioAntes - o.precio)));
+  pr.appendChild(el("span", "now", fmt(o.precio)));
+  if (o.precioAntes) {
+    const s = el("s", null, fmt(o.precioAntes)); s.setAttribute("aria-label", "Antes " + fmt(o.precioAntes));
+    pr.append(s, el("span", "save", "Ahorrás " + fmt(o.precioAntes - o.precio)));
+  }
 
   const agotada = prods.some(p => p.estado !== "disponible");
   let cta;
