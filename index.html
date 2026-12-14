@@ -473,6 +473,11 @@ html[data-cols="3"] .grid,html[data-cols="3"] .s-grid{grid-template-columns:repe
 .offer .more{color:#c62828}
 .cta.done{background:var(--ok)!important;box-shadow:0 3px 0 #1d4625!important;color:#fff!important}
 
+.aviso{align-self:flex-start;justify-self:start;display:inline-flex;align-items:center;gap:6px;background:var(--gold);color:var(--night);font-weight:800;font-size:.82rem;padding:3px 10px;border-radius:999px;border:2px solid var(--night);line-height:1.2}
+.aviso::before{content:"";width:8px;height:8px;border-radius:50%;background:#c62828;flex:none;animation:blink 1.2s ease-in-out infinite}
+@keyframes blink{50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.aviso::before{animation:none}}
+@media (max-width:720px){html:not([data-cols="1"]) .aviso{font-size:.66rem;padding:2px 7px;gap:4px}html[data-cols="3"] .aviso{font-size:.56rem;padding:1px 5px}}
 .packline{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 8px;background:#e7f3ea;border:2px dashed #1b7a3c;border-radius:6px;padding:7px 8px 7px 10px;font-size:.9rem;font-weight:700;color:#14532d;line-height:1.25}
 .packline b{color:#c62828;font-variant-numeric:tabular-nums;white-space:nowrap}
 .packline .cta.mini{width:auto;padding:6px 12px;font-size:.82rem;background:#1b7a3c;color:#fff;box-shadow:0 2px 0 #13652f}
@@ -733,6 +738,7 @@ html:has(dialog[open]){overflow:hidden}
    estado: "disponible" | "agotado" | "proximamente"
    juego:  "Pokémon" | "One Piece"
    precioAntes: (opcional) precio tachado cuando está en oferta
+   aviso: (opcional) cartel corto, ej. "Últimas 2 unidades"
    media: (opcional) fotos y videos reales, ej. ["v/151-1.mp4"].
           Para cada video, una foto .webp con el mismo nombre sirve de portada.
    Las cajas (con "sobres") van en Booster Box; el resto en Booster Packs.
@@ -743,8 +749,9 @@ const PRODUCTOS = [
     nombre: "Booster Box Scarlet and Violet 151",
     juego: "Pokémon",
     idioma: "Japonés",
-    precio: 550000,
+    precio: 500000,
     precioAntes: 750000,
+    aviso: "Últimas 2 unidades",
     sobres: 20,
     cartasPorSobre: 7,
     imagen: "box-151.webp",
@@ -823,7 +830,7 @@ const OFERTAS = [
     titulo: "Booster Box 151",
     bajada: "La caja más buscada, a precio de Navidad.",
     productos: ["151"],
-    precio: 550000,
+    precio: 500000,
     precioAntes: 750000
   },
   {
@@ -831,15 +838,6 @@ const OFERTAS = [
     bajada: "Sobre japonés de 7 cartas, 2 holográficas aseguradas.",
     productos: ["sobre151"],
     precio: 28000
-  },
-  {
-    id: "promo-2x151",
-    titulo: "Llevando 2 cajas de 151",
-    bajada: "Te quedan a $500.000 cada una.",
-    productos: ["151", "151"],
-    precio: 1000000,
-    precioAntes: 1500000,
-    agrega: { id: "151", cant: 2 }
   },
   {
     id: "promo-5xsobre151",
@@ -875,7 +873,6 @@ const PROMO_TEMA = {
    ese grupo cuesta "precio". Se aplica sola en el carrito.
    ====================================================== */
 const PACKS = {
-  "151": { cant: 2, precio: 1000000 },
   "sobre151": { cant: 5, precio: 130000 }
 };
 
@@ -967,6 +964,7 @@ function offerCard(o) {
   if (pct > 0) { const off = el("div", "off"); off.append(document.createTextNode(pct + "%"), el("small", null, "OFF")); c.appendChild(off); }
   c.appendChild(el("h3", null, o.titulo));
   if (o.bajada) c.appendChild(el("p", "sub", o.bajada));
+  if (o.productos.length === 1) { const p0 = byId(o.productos[0]); if (p0 && p0.aviso && p0.estado === "disponible") c.appendChild(el("span", "aviso", p0.aviso)); }
 
   const prods = o.productos.map(byId).filter(Boolean);
   const shot = el("div", "offer-shot" + (prods.length > 1 ? " duo" : ""));
@@ -1070,7 +1068,9 @@ function productCard(p) {
   if (p.estado === "disponible") cta = addBtn(p.id);
   else { cta = el("button", "cta", p.estado === "agotado" ? "Sin stock por ahora" : "Próximamente"); cta.type = "button"; cta.disabled = true; }
 
-  c.append(head, status, price);
+  c.append(head, status);
+  if (p.aviso && p.estado === "disponible") c.appendChild(el("span", "aviso", p.aviso));
+  c.appendChild(price);
   const pl = packLine(p.id); if (pl) c.appendChild(pl);
   c.append(shot, specs);
   if (p.nota) c.appendChild(el("p", "nota", p.nota));
@@ -1160,7 +1160,9 @@ function openDetail(id, start) {
   if (p.precioAntes) price.appendChild(el("s", null, fmt(p.precioAntes)));
   price.appendChild(document.createTextNode(fmt(p.precio)));
   if (p.precioAntes && p.estado === "disponible") price.appendChild(el("small", "save-x", "Ahorrás " + fmt(p.precioAntes - p.precio)));
-  info.append(h, meta, el("span", st[0], st[1]), price);
+  info.append(h, meta, el("span", st[0], st[1]));
+  if (p.aviso && p.estado === "disponible") info.appendChild(el("span", "aviso", p.aviso));
+  info.appendChild(price);
 
   const pl = packLine(p.id); if (pl) info.appendChild(pl);
   const extra = p.estado === "disponible" ? promosDe(p.id).filter(o => !esSimple(o) && !esCantidad(o)) : [];
