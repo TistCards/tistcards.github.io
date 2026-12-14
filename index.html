@@ -532,7 +532,22 @@ html:has(dialog[open]){overflow:hidden}
   .dlg-head{padding-top:calc(8px + env(safe-area-inset-top,0px))}
   .dlg-body{padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
 }
-.cart-ship{margin:0;font-size:.85rem;font-weight:700;color:var(--ink-soft)}
+.cart-ship{margin:4px 0 0;font-size:.85rem;font-weight:700;color:var(--ink-soft)}
+.entrega{border:0;margin:0;padding:0;min-width:0;display:grid;gap:8px}
+.entrega legend{font-weight:700;font-size:.92rem;padding:0;margin-bottom:8px}
+.ent-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ent{position:relative;display:flex;align-items:center;justify-content:center;gap:7px;border:2px solid var(--ink);border-radius:8px;padding:9px 6px;font-weight:800;cursor:pointer;background:#fff;color:var(--ink)}
+.ent input{position:absolute;opacity:0;pointer-events:none}
+.ent svg{width:20px;height:20px;flex:none}
+.ent:has(input:checked){background:var(--ink);color:var(--paper-3)}
+.ent:has(input:focus-visible){outline:3px solid var(--gold);outline-offset:2px}
+.ent-info{background:#fff;border:1.5px dashed rgba(26,20,18,.35);border-radius:8px;padding:9px 11px;font-size:.88rem;line-height:1.35}
+.ent-info p{margin:0}
+.ent-map{display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--ink)}
+.ent-map .pin{width:38px;height:38px;flex:none;color:#fff;background:var(--red);border-radius:50%;padding:7px}
+.ent-map b,.ent-map small,.ent-map u{display:block}
+.ent-map small{color:var(--ink-soft)}
+.ent-map u{color:var(--red);font-weight:700;font-size:.82rem}
 .cart-ship.ok{color:var(--ok)}
 @media (prefers-reduced-motion:reduce){.game{transition:none}.game:hover{transform:none}}
 @media (prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
@@ -583,6 +598,17 @@ html:has(dialog[open]){overflow:hidden}
     <symbol id="i-cam" viewBox="0 0 24 24">
       <path d="M4 7h3l2-2.5h6L17 7h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
       <circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/>
+    </symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24">
+      <path d="M12 2.2a7.3 7.3 0 0 0-7.3 7.3c0 5.4 7.3 12.3 7.3 12.3s7.3-6.9 7.3-12.3A7.3 7.3 0 0 0 12 2.2Z" fill="currentColor"/>
+      <circle cx="12" cy="9.5" r="2.8" fill="var(--red)"/>
+    </symbol>
+    <symbol id="i-truck" viewBox="0 0 24 24">
+      <path d="M2.5 6.5h11v9h-11Zm11 3h4l3 3.2v2.8h-7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>
+      <circle cx="6.5" cy="17.5" r="1.9" fill="currentColor"/><circle cx="17" cy="17.5" r="1.9" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-store" viewBox="0 0 24 24">
+      <path d="M3.5 9.5 5 4.5h14l1.5 5M4.5 9.5v10h15v-10M3.5 9.5h17M10 19.5v-5h4v5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>
     </symbol>
   </defs>
 </svg>
@@ -677,14 +703,14 @@ html:has(dialog[open]){overflow:hidden}
     </div>
     <div>
       <h3>Palermo · CABA</h3>
-      <div class="addr">Medrano y Costa Rica</div>
+      <div class="addr">Costa Rica 3979</div>
       <dl>
         <dt>Horario</dt><dd>Retiros de 10 a 22 hs, a coordinar</dd>
         <dt>WhatsApp</dt><dd><a data-wa href="#" target="_blank" rel="noopener" style="white-space:nowrap">+54 9 387 578-5951</a></dd>
         <dt>Uber</dt><dd>Envío <b>sin costo</b> en Capital Federal (CABA) a partir de $100.000</dd>
         <dt>Correo</dt><dd>Correo Pika Pika (@correopikapika), a cargo del comprador</dd>
       </dl>
-      <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Medrano+y+Costa+Rica,+Palermo,+CABA" target="_blank" rel="noopener">Abrir en Google Maps</a>
+      <a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=Costa+Rica+3979,+Palermo,+CABA" target="_blank" rel="noopener">Abrir en Google Maps</a>
     </div>
   </section>
 
@@ -707,7 +733,20 @@ html:has(dialog[open]){overflow:hidden}
   <div class="cart-list" id="cartList"></div>
   <div class="cart-foot" id="cartFoot">
     <div class="cart-total"><span>Total a pagar</span><b id="cartTotal">$0</b></div>
-    <p class="cart-ship" id="cartShip"></p>
+    <fieldset class="entrega">
+      <legend>¿Cómo lo querés recibir?</legend>
+      <div class="ent-opts">
+        <label class="ent"><input type="radio" name="entrega" value="retiro"><svg aria-hidden="true"><use href="#i-store"/></svg>Con retiro</label>
+        <label class="ent"><input type="radio" name="entrega" value="envio"><svg aria-hidden="true"><use href="#i-truck"/></svg>Con envío</label>
+      </div>
+      <div class="ent-info" id="entRetiro" hidden>
+        <a class="ent-map" href="https://www.google.com/maps/search/?api=1&amp;query=Costa+Rica+3979,+Palermo,+CABA" target="_blank" rel="noopener"><svg class="pin" aria-hidden="true"><use href="#i-pin"/></svg><span><b>Costa Rica 3979, Palermo</b><small>Retiros de 10 a 22 hs, a coordinar</small><u>Ver en Google Maps</u></span></a>
+      </div>
+      <div class="ent-info" id="entEnvio" hidden>
+        <p><b>El precio del envío varía según la zona.</b></p>
+        <p class="cart-ship" id="cartShip"></p>
+      </div>
+    </fieldset>
     <p class="cart-how">¿Por dónde querés comprar?</p>
     <div class="buys">
       <a class="buy buy-wa" id="buyWa" href="#" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a>
@@ -1235,9 +1274,15 @@ function lineTotal(l) {
 const packNote = l => { const pk = PACKS[l.k]; return pk && l.q >= pk.cant ? " (promo " + pk.cant + " por " + fmt(pk.precio) + ")" : ""; };
 const cartTotal = () => cartLines().reduce((s, l) => s + lineTotal(l), 0);
 
+let entrega = "";
+try { const e = localStorage.getItem("tc-entrega"); if (e === "retiro" || e === "envio") entrega = e; } catch (e) {}
 function cartMsg() {
   const lines = cartLines().map(l => "• " + l.q + " x " + l.nombre + " — " + (l.q > 1 ? (packNote(l) ? fmt(lineTotal(l)) + packNote(l) : fmt(l.precio) + " c/u = " + fmt(lineTotal(l))) : fmt(l.precio)));
-  return "Hola, buenas! Quisiera comprar estos productos:\n\n" + lines.join("\n") + "\n\nTotal a pagar: " + fmt(cartTotal());
+  const tot = cartTotal();
+  const ent = entrega === "retiro" ? "Con retiro en Costa Rica 3979, Palermo"
+    : entrega === "envio" ? "Con envío" + (tot >= ENVIO_GRATIS ? " (sin costo por Uber si es en CABA)" : " (el precio depende de la zona)")
+    : "A coordinar";
+  return "Hola, buenas! Quisiera comprar estos productos:\n\n" + lines.join("\n") + "\n\nTotal a pagar: " + fmt(tot) + "\nEntrega: " + ent;
 }
 
 function addBtn(k, n, txt) {
@@ -1300,6 +1345,9 @@ function renderCart() {
   });
   $("cartFoot").hidden = !lines.length;
   $("cartTotal").textContent = fmt(cartTotal());
+  document.querySelectorAll('input[name="entrega"]').forEach(r => { r.checked = r.value === entrega; });
+  $("entRetiro").hidden = entrega !== "retiro";
+  $("entEnvio").hidden = entrega !== "envio";
   const tot = cartTotal(), ship = $("cartShip");
   ship.className = "cart-ship" + (tot >= ENVIO_GRATIS ? " ok" : "");
   ship.textContent = tot >= ENVIO_GRATIS ? "🚚 Tenés envío sin costo por Uber en CABA." : "Sumá " + fmt(ENVIO_GRATIS - tot) + " más y el envío por Uber en CABA es sin costo.";
@@ -1324,6 +1372,11 @@ $("toastBtn").addEventListener("click", openCart);
 $("cartClose").addEventListener("click", closeCart);
 $("cartBg").addEventListener("click", closeCart);
 document.addEventListener("keydown", e => { if (e.key === "Escape" && $("cart").classList.contains("open")) closeCart(); });
+document.querySelectorAll('input[name="entrega"]').forEach(r => r.addEventListener("change", () => {
+  entrega = r.value;
+  try { localStorage.setItem("tc-entrega", entrega); } catch (e) {}
+  renderCart();
+}));
 $("cartClear").addEventListener("click", () => { cart = {}; saveCart(); renderCart(); });
 $("buyIg").addEventListener("click", () => {
   const note = $("igNote");
