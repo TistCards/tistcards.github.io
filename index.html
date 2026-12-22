@@ -532,6 +532,11 @@ html:has(dialog[open]){overflow:hidden}
   .dlg-head{padding-top:calc(8px + env(safe-area-inset-top,0px))}
   .dlg-body{padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
 }
+.aviso-top{display:flex;align-items:center;justify-content:center;gap:10px;margin:-2.25rem 0 1.9rem;padding:10px 76px 10px 16px;background:var(--gold);color:var(--night);border-bottom:3px solid var(--red);font-size:.92rem;line-height:1.35}
+.aviso-top svg{width:26px;height:26px;flex:none;color:#9b1c1c;--red:var(--gold)}
+.hero .aviso-top p{margin:0;max-width:62ch;color:var(--night)}
+@media (min-width:1100px){.aviso-top{padding-right:16px}}
+.addr-temp{margin:-.4rem 0 .9rem;background:var(--gold);color:var(--night);font-weight:700;font-size:.9rem;padding:6px 10px;border-radius:6px}
 .cart-ship{margin:4px 0 0;font-size:.85rem;font-weight:700;color:var(--ink-soft)}
 .entrega{border:0;margin:0;padding:0;min-width:0;display:grid;gap:8px}
 .entrega legend{font-weight:700;font-size:.92rem;padding:0;margin-bottom:8px}
@@ -614,6 +619,10 @@ html:has(dialog[open]){overflow:hidden}
 </svg>
 
 <header class="hero">
+  <div class="aviso-top" id="avisoTop" role="note" hidden>
+    <svg aria-hidden="true"><use href="#i-pin"/></svg>
+    <p><b id="avisoTopFechas"></b> el punto de retiro pasa a ser en <b id="avisoTopLugar"></b>, <span id="avisoTopDetalle"></span>.</p>
+  </div>
   <nav class="wrap topbar" aria-label="Redes de TistCards">
     <span class="topbar-l">Seguinos</span>
     <a class="soc-ico" data-ig="perfil" href="https://www.instagram.com/tistcards_tcg/" target="_blank" rel="noopener" aria-label="Instagram"><svg aria-hidden="true"><use href="#i-ig"/></svg></a>
@@ -704,6 +713,7 @@ html:has(dialog[open]){overflow:hidden}
     <div>
       <h3>Palermo · CABA</h3>
       <div class="addr">Costa Rica 3979</div>
+      <p class="addr-temp" id="addrTemp" hidden></p>
       <dl>
         <dt>Horario</dt><dd>Retiros de 10 a 22 hs, a coordinar</dd>
         <dt>WhatsApp</dt><dd><a data-wa href="#" target="_blank" rel="noopener" style="white-space:nowrap">+54 9 387 578-5951</a></dd>
@@ -740,7 +750,7 @@ html:has(dialog[open]){overflow:hidden}
         <label class="ent"><input type="radio" name="entrega" value="envio"><svg aria-hidden="true"><use href="#i-truck"/></svg>Con envío</label>
       </div>
       <div class="ent-info" id="entRetiro" hidden>
-        <a class="ent-map" href="https://www.google.com/maps/search/?api=1&amp;query=Costa+Rica+3979,+Palermo,+CABA" target="_blank" rel="noopener"><svg class="pin" aria-hidden="true"><use href="#i-pin"/></svg><span><b>Costa Rica 3979, Palermo</b><small>Retiros de 10 a 22 hs, a coordinar</small><u>Ver en Google Maps</u></span></a>
+        <a class="ent-map" id="entMap" href="https://www.google.com/maps/search/?api=1&amp;query=Costa+Rica+3979,+Palermo,+CABA" target="_blank" rel="noopener"><svg class="pin" aria-hidden="true"><use href="#i-pin"/></svg><span><b id="entLugar">Costa Rica 3979, Palermo</b><small id="entDetalle">Retiros de 10 a 22 hs, a coordinar</small><u>Ver en Google Maps</u></span></a>
       </div>
       <div class="ent-info" id="entEnvio" hidden>
         <p><b>El precio del envío varía según la zona.</b></p>
@@ -936,6 +946,33 @@ const PROXIMAMENTE = [
 const JUEGOS = ["Pokémon", "One Piece"];
 const IG = "tistcards_tcg";
 const WA_NUM = "5493875785951";
+/* RETIRO TEMPORAL: entre estas fechas el retiro es en otro lugar.
+   El cartel de arriba se ve hasta la fecha "hasta"; después desaparece solo. */
+const RETIRO_TEMP = {
+  desde: "2026-12-23",
+  hasta: "2027-01-19",
+  fechas: "Del 23 de diciembre al 19 de enero",
+  lugar: "Núñez",
+  detalle: "cerca de la estación Congreso de Tucumán (Línea D)",
+  mapa: "Estación Congreso de Tucumán, Línea D, CABA"
+};
+const RETIRO_FIJO = { texto: "Costa Rica 3979, Palermo", detalle: "Retiros de 10 a 22 hs, a coordinar", mapa: "Costa Rica 3979, Palermo, CABA" };
+const hoyISO = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+const enRetiroTemp = () => hoyISO() >= RETIRO_TEMP.desde && hoyISO() <= RETIRO_TEMP.hasta;
+const retiroHoy = () => enRetiroTemp()
+  ? { texto: RETIRO_TEMP.lugar + ", " + RETIRO_TEMP.detalle, detalle: "Retiros de 10 a 22 hs, a coordinar", mapa: RETIRO_TEMP.mapa }
+  : RETIRO_FIJO;
+const mapsUrl = q => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
+(function avisoRetiro() {
+  if (hoyISO() > RETIRO_TEMP.hasta) return;
+  document.getElementById("avisoTopFechas").textContent = RETIRO_TEMP.fechas;
+  document.getElementById("avisoTopLugar").textContent = RETIRO_TEMP.lugar;
+  document.getElementById("avisoTopDetalle").textContent = RETIRO_TEMP.detalle;
+  document.getElementById("avisoTop").hidden = false;
+  const at = document.getElementById("addrTemp");
+  at.textContent = RETIRO_TEMP.fechas + ": retiro en " + RETIRO_TEMP.lugar + ", " + RETIRO_TEMP.detalle + ".";
+  at.hidden = false;
+})();
 const ENVIO_GRATIS = 100000; /* envío por Uber sin costo desde este total */
 /* Instagram: en el celular abre la app directamente (Android e iPhone); en la compu, la web. */
 const UA = navigator.userAgent || "";
@@ -1279,7 +1316,7 @@ try { const e = localStorage.getItem("tc-entrega"); if (e === "retiro" || e === 
 function cartMsg() {
   const lines = cartLines().map(l => "• " + l.q + " x " + l.nombre + " — " + (l.q > 1 ? (packNote(l) ? fmt(lineTotal(l)) + packNote(l) : fmt(l.precio) + " c/u = " + fmt(lineTotal(l))) : fmt(l.precio)));
   const tot = cartTotal();
-  const ent = entrega === "retiro" ? "Con retiro en Costa Rica 3979, Palermo"
+  const ent = entrega === "retiro" ? "Con retiro en " + retiroHoy().texto
     : entrega === "envio" ? "Con envío" + (tot >= ENVIO_GRATIS ? " (sin costo por Uber si es en CABA)" : " (el precio depende de la zona)")
     : "A coordinar";
   return "Hola, buenas! Quisiera comprar estos productos:\n\n" + lines.join("\n") + "\n\nTotal a pagar: " + fmt(tot) + "\nEntrega: " + ent;
@@ -1347,6 +1384,8 @@ function renderCart() {
   $("cartTotal").textContent = fmt(cartTotal());
   document.querySelectorAll('input[name="entrega"]').forEach(r => { r.checked = r.value === entrega; });
   $("entRetiro").hidden = entrega !== "retiro";
+  const rt = retiroHoy();
+  $("entLugar").textContent = rt.texto; $("entDetalle").textContent = rt.detalle; $("entMap").href = mapsUrl(rt.mapa);
   $("entEnvio").hidden = entrega !== "envio";
   const tot = cartTotal(), ship = $("cartShip");
   ship.className = "cart-ship" + (tot >= ENVIO_GRATIS ? " ok" : "");
