@@ -788,6 +788,7 @@ html:has(dialog[open]){overflow:hidden}
    juego:  "Pokémon" | "One Piece"
    precioAntes: (opcional) precio tachado cuando está en oferta
    aviso: (opcional) cartel corto, ej. "Últimas 2 unidades"
+   nuevo: true = va primero y muestra "Nuevo ingreso"
    media: (opcional) fotos y videos reales, ej. ["v/151-1.mp4"].
           Para cada video, una foto .webp con el mismo nombre sirve de portada.
    Las cajas (con "sobres") van en Booster Box; el resto en Booster Packs.
@@ -798,8 +799,7 @@ const PRODUCTOS = [
     nombre: "Booster Box Scarlet and Violet 151",
     juego: "Pokémon",
     idioma: "Japonés",
-    precio: 500000,
-    precioAntes: 750000,
+    precio: 650000,
     aviso: "Últimas 2 unidades",
     sobres: 20,
     cartasPorSobre: 7,
@@ -835,11 +835,48 @@ const PRODUCTOS = [
     nombre: "Booster Box The World's Strongest Warriors (OP-17)",
     juego: "One Piece",
     idioma: "Japonés",
-    precio: 300000,
+    precio: 250000,
     sobres: 24,
     cartasPorSobre: 6,
     imagen: "box-op17.webp",
-    estado: "agotado"
+    nuevo: true,
+    estado: "disponible"
+  },
+  {
+    id: "op16",
+    nombre: "Booster Box The Time of Battle (OP-16)",
+    juego: "One Piece",
+    idioma: "Japonés",
+    precio: 230000,
+    sobres: 24,
+    cartasPorSobre: 6,
+    imagen: "box-op16.webp",
+    nuevo: true,
+    estado: "disponible"
+  },
+  {
+    id: "op18",
+    nombre: "Booster Box The Dominion of God (OP-18)",
+    juego: "One Piece",
+    idioma: "Japonés",
+    precio: 220000,
+    sobres: 24,
+    cartasPorSobre: 6,
+    imagen: "box-op18.webp",
+    nuevo: true,
+    estado: "disponible"
+  },
+  {
+    id: "eb05",
+    nombre: "Booster Box Heroines Edition 2.0 (EB-05)",
+    juego: "One Piece",
+    idioma: "Japonés",
+    precio: 220000,
+    sobres: 24,
+    cartasPorSobre: 6,
+    imagen: "box-eb06.webp",
+    nuevo: true,
+    estado: "disponible"
   },
   {
     id: "eb04",
@@ -847,7 +884,6 @@ const PRODUCTOS = [
     juego: "One Piece",
     idioma: "Japonés",
     precio: 200000,
-    precioAntes: 250000,
     sobres: 24,
     cartasPorSobre: 6,
     imagen: "box-eb04.webp",
@@ -874,37 +910,7 @@ const PRODUCTOS = [
    productos: ids del catálogo que incluye (1 = oferta simple, 2+ = combo)
    precioAntes: precio normal, para mostrar tachado
    ====================================================== */
-const OFERTAS = [
-  {
-    titulo: "Booster Box 151",
-    bajada: "La caja más buscada, a precio de Navidad.",
-    productos: ["151"],
-    precio: 500000,
-    precioAntes: 750000
-  },
-  {
-    titulo: "Booster Pack 151",
-    bajada: "Sobre japonés de 7 cartas, 2 holográficas aseguradas.",
-    productos: ["sobre151"],
-    precio: 28000
-  },
-  {
-    id: "promo-5xsobre151",
-    titulo: "Llevando 5 sobres de 151",
-    bajada: "Te quedan a $26.000 cada uno.",
-    productos: ["sobre151"],
-    precio: 130000,
-    precioAntes: 140000,
-    agrega: { id: "sobre151", cant: 5 }
-  },
-  {
-    titulo: "Egghead Crisis (EB-04)",
-    bajada: "Booster box One Piece japonesa.",
-    productos: ["eb04"],
-    precio: 200000,
-    precioAntes: 250000
-  }
-];
+const OFERTAS = [];
 
 /* ======================================================
    TEMA DE LAS PROMOS: cambiar acá para Año Nuevo, Halloween, etc.
@@ -921,9 +927,7 @@ const PROMO_TEMA = {
    PROMOS POR CANTIDAD: llevando "cant" unidades del producto,
    ese grupo cuesta "precio". Se aplica sola en el carrito.
    ====================================================== */
-const PACKS = {
-  "sobre151": { cant: 5, precio: 130000 }
-};
+const PACKS = {};
 
 /* ======================================================
    PRÓXIMAMENTE: cajas que están por llegar (sin precio).
@@ -937,10 +941,7 @@ const PROXIMAMENTE = [
   { nombre: "Booster Box Black Bolt", codigo: "SV11B", imagen: "box-sv11b.webp", juego: "Pokémon", idioma: "Japonés", c1: "#3f3f46", c2: "#0a0a0a" },
   { nombre: "Booster Box Glory of Team Rocket", codigo: "SV10", imagen: "box-sv10.webp", juego: "Pokémon", idioma: "Japonés", c1: "#b91c1c", c2: "#111111" },
   { nombre: "Booster Box Terastal Festival ex", codigo: "SV8A", imagen: "box-sv8a.webp", juego: "Pokémon", idioma: "Japonés", c1: "#14b8a6", c2: "#6d28d9" },
-  { nombre: "Booster Box 30th Celebration", codigo: "M6A", imagen: "box-m6a.webp", juego: "Pokémon", idioma: "Japonés", c1: "#facc15", c2: "#92400e" },
-  { nombre: "Booster Box OP-16", codigo: "OP-16", imagen: "box-op16.webp", juego: "One Piece", idioma: "Japonés", c1: "#3f3f46", c2: "#7f1d1d" },
-  { nombre: "Booster Box The Dominance of God OP-18", codigo: "OP-18", imagen: "box-op18.webp", juego: "One Piece", idioma: "Japonés", c1: "#e5e7eb", c2: "#991b1b" },
-  { nombre: "Booster Box Heroines Edition 2 EB-05", codigo: "EB-05", imagen: "box-eb06.webp", juego: "One Piece", idioma: "Japonés", c1: "#f9a8d4", c2: "#be185d" }
+  { nombre: "Booster Box 30th Celebration", codigo: "M6A", imagen: "box-m6a.webp", juego: "Pokémon", idioma: "Japonés", c1: "#facc15", c2: "#92400e" }
 ];
 
 const JUEGOS = ["Pokémon", "One Piece"];
@@ -1020,6 +1021,7 @@ function addCards(grid, lista) {
   });
 }
 const catOf = p => p.sobres ? "box" : "pack";
+const etiqueta = p => p.estado !== "disponible" ? "" : p.aviso || (p.nuevo ? "Nuevo ingreso" : "");
 const CATS = [["box", "Booster Box"], ["pack", "Booster Packs"], ["singles", "Singles"]];
 const esVideo = src => /\.(mp4|webm|mov|m4v)$/i.test(src);
 const posterDe = src => src.replace(/\.\w+$/, ".webp");
@@ -1040,7 +1042,7 @@ function offerCard(o) {
   if (pct > 0) { const off = el("div", "off"); off.append(document.createTextNode(pct + "%"), el("small", null, "OFF")); c.appendChild(off); }
   c.appendChild(el("h3", null, o.titulo));
   if (o.bajada) c.appendChild(el("p", "sub", o.bajada));
-  if (o.productos.length === 1) { const p0 = byId(o.productos[0]); if (p0 && p0.aviso && p0.estado === "disponible") c.appendChild(el("span", "aviso", p0.aviso)); }
+  if (o.productos.length === 1) { const p0 = byId(o.productos[0]); if (p0 && etiqueta(p0)) c.appendChild(el("span", "aviso", etiqueta(p0))); }
 
   const prods = o.productos.map(byId).filter(Boolean);
   const shot = el("div", "offer-shot" + (prods.length > 1 ? " duo" : ""));
@@ -1145,7 +1147,7 @@ function productCard(p) {
   else { cta = el("button", "cta", p.estado === "agotado" ? "Sin stock por ahora" : "Próximamente"); cta.type = "button"; cta.disabled = true; }
 
   c.append(head, status);
-  if (p.aviso && p.estado === "disponible") c.appendChild(el("span", "aviso", p.aviso));
+  if (etiqueta(p)) c.appendChild(el("span", "aviso", etiqueta(p)));
   c.appendChild(price);
   const pl = packLine(p.id); if (pl) c.appendChild(pl);
   c.append(shot, specs);
@@ -1164,7 +1166,7 @@ function render() {
   if (singlesHook(grid)) return;
   const orden = { disponible: 0, proximamente: 1, agotado: 2 };
   const lista = PRODUCTOS.filter(p => (juego === "Todos" || p.juego === juego) && (!cat || catOf(p) === cat))
-    .sort((a, b) => (orden[a.estado] ?? 3) - (orden[b.estado] ?? 3));
+    .sort((a, b) => (orden[a.estado] ?? 3) - (orden[b.estado] ?? 3) || (b.estado === "disponible" && b.nuevo ? 1 : 0) - (a.estado === "disponible" && a.nuevo ? 1 : 0));
   if (!lista.length) {
     const e = el("div", "empty");
     const que = cat ? (CATS.find(x => x[0] === cat) || [, "productos"])[1] : "productos";
@@ -1237,7 +1239,7 @@ function openDetail(id, start) {
   price.appendChild(document.createTextNode(fmt(p.precio)));
   if (p.precioAntes && p.estado === "disponible") price.appendChild(el("small", "save-x", "Ahorrás " + fmt(p.precioAntes - p.precio)));
   info.append(h, meta, el("span", st[0], st[1]));
-  if (p.aviso && p.estado === "disponible") info.appendChild(el("span", "aviso", p.aviso));
+  if (etiqueta(p)) info.appendChild(el("span", "aviso", etiqueta(p)));
   info.appendChild(price);
 
   const pl = packLine(p.id); if (pl) info.appendChild(pl);
